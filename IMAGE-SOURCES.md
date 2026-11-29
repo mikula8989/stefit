@@ -1,3 +1,3 @@
 # Exercise illustrations
 
-Sources: [Workout App](https://github.com/mikula8989/workout-app), [Exercise Images (CC0)](https://github.com/MarvinNazari/exercise-images), [Free Exercise DB](https://github.com/yuhonas/free-exercise-db), [RepDB](https://github.com/RepDB/exercise-dataset) (attributed in app). Images are remotely hosted, not guaranteed offline. Some uncommon movements have explicitly labeled similar-position illustrations, with technique cues.
+Selected illustrations are bundled in the app for offline use. Sources: [Workout App](https://github.com/mikula8989/workout-app), [Exercise Images (CC0)](https://github.com/MarvinNazari/exercise-images), [Free Exercise DB (public domain)](https://github.com/yuhonas/free-exercise-db), [Exercise data by RepDB (repdb.co)](https://repdb.co/) (free-tier in-app use). Some uncommon movements use labeled similar-position illustrations, with technique cues. Rotary Torso is a schematic.
