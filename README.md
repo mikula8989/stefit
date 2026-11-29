@@ -1,15 +1,15 @@
-# FLOW — workout PWA (V4, v1.0)
+# STEFIT — workout PWA (V4, v1.0)
 
-Mobile-first Lithuanian web app; no server or API keys. Exercise names stay in English. Data is saved locally, under a separate storage key (`flow.app.v1`), not to GitHub. Do not copy this over the original workout-app repository.
+Mobile-first Lithuanian web app; no server or API keys. Exercise names stay in English. Data is saved locally, under a separate storage key (`stefit.app.v1`), not to GitHub. Do not copy this over the original workout-app repository.
 
 ## GitHub Pages
 1. Create a new repository at https://github.com/new, named `stefit`. For free GitHub Pages, use Public visibility (no personal logs are stored in the repository).
-2. Unzip the package and upload the **contents** of the flow-app folder to the repository root, not the folder itself.
+2. Unzip the package and upload the **contents** of the stefit folder to the repository root, not the folder itself.
 3. Commit to main. In Settings → Pages, select Deploy from a branch → main → / (root) → Save.
 4. Open the published URL shown by GitHub Pages. On iOS Safari use Share → Add to Home Screen; on Android Chrome use menu → Install app / Add to Home screen. The first successful load needs internet. Offline installation and browser support vary.
 
 ## Local testing
-From the extracted folder: `python -m http.server 8000`, then open `http://localhost:8000`. Or open index.html directly for basic use; service workers require HTTP localhost or HTTPS. The separate FLOW-preview.html is a single-file preview for quick inspection, not an installable PWA. Its local storage may differ from the deployed site. Export/import via settings to transfer records.
+From the extracted folder: `python -m http.server 8000`, then open `http://localhost:8000`. Or open index.html directly for basic use; service workers require HTTP localhost or HTTPS. The separate STEFIT-preview.html is a single-file preview for quick inspection, not an installable PWA. Its local storage may differ from the deployed site. Export/import via settings to transfer records.
 
 ## Behavior
 - The first two weeks default to a gradual restart. Select Pilna V4 programa in settings to use the full 200 min target from day one. These are adjustable program defaults, not medical prescriptions.
