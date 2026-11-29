@@ -1,115 +1,462 @@
-/* Original exercise diagrams. Consistent 4:3 canvas, locally rendered SVG.
-   Geometry uses head, shoulder, pelvis, elbows/wrists and knees/ankles. */
-const P=s=>s.trim().split(/\s+/).map(v=>v.split(',').map(Number));
-const V=(a,b=null,equipment='',view='')=>({a:P(a),b:b?P(b):null,equipment,view});
-const U='80,22 80,41 80,89 67,63 65,86 93,63 95,86 73,121 69,154 87,121 91,154';
-const SUP='27,128 45,136 91,140 62,116 76,100 61,140 82,142 112,103 144,152 113,105 146,152';
-const QUAD='38,82 52,94 103,99 53,124 54,153 59,124 63,153 103,132 135,153 110,132 141,153';
-const SQUAT='70,44 81,57 99,99 57,69 39,79 64,72 46,83 72,115 69,154 89,118 94,154';
-const LUNGE='76,27 77,46 82,90 65,67 63,91 89,68 91,91 54,113 49,154 113,139 143,151';
-const HINGE='38,58 55,67 100,88 66,91 73,122 72,91 79,123 100,120 108,154 110,121 117,154';
-const RDL='32,59 50,68 93,89 63,94 75,126 69,95 81,126 93,119 100,154 106,121 112,154';
-const DOG='42,112 51,100 91,54 33,127 20,154 43,130 31,154 114,100 139,154 121,102 148,154';
-const UPDOG='40,48 52,67 92,132 40,105 36,153 50,108 47,153 119,143 145,153 125,145 151,153';
-const CHILD='40,122 55,118 102,112 35,137 12,151 48,140 22,151 77,149 111,151 84,148 119,151';
-const SPHINX='43,74 56,91 95,140 47,133 16,142 54,134 24,142 121,144 150,151 127,145 156,151';
-const PIGEON='78,48 82,65 84,112 60,102 48,149 99,104 111,149 53,132 83,151 120,139 153,151';
-const HALF='67,53 76,70 103,104 49,111 35,150 63,115 46,150 63,124 15,150 110,149 141,152';
-const HAM='66,57 80,71 100,103 53,98 32,126 63,100 42,126 62,113 21,119 100,132 102,154';
-const BIKE='66,40 77,54 91,92 99,71 119,78 105,72 124,80 110,117 91,137 79,122 99,144';
-const SEAT='76,29 78,48 78,91 64,70 65,94 91,70 92,94 112,91 112,145 119,96 119,145';
-const PRONE='27,126 43,136 88,140 25,145 7,150 32,145 13,152 119,142 149,151 125,145 156,152';
-const ROW='64,39 75,56 84,92 92,70 130,74 97,74 133,78 120,112 147,149 124,118 152,150';
-const PLANK='35,75 49,89 103,104 47,121 40,154 57,122 52,154 125,128 149,153 132,131 156,153';
-const M={
-'Stationary Bike / Elliptical':V(BIKE,null,'bike'),
-'Standing Leg Swings':V(U,'80,22 80,41 80,89 66,62 59,75 96,62 110,75 75,122 73,154 109,108 137,120','rail'),
-'Bodyweight Squats':V(U,SQUAT),
-'Leg Press':V('50,77 61,94 78,126 68,110 78,126 75,108 88,122 112,91 139,83 118,98 145,90','50,77 61,94 78,126 68,110 78,126 75,108 88,122 116,119 151,109 121,124 156,114','legpress'),
-'Seated Leg Curl':V('65,28 67,48 68,90 56,71 70,90 80,71 90,91 111,94 151,94 117,100 157,100','65,28 67,48 68,90 56,71 70,90 80,71 90,91 111,94 91,138 117,100 98,144','legcurl'),
-'Arm Circles':V('80,22 80,41 80,89 48,42 17,42 112,42 143,42 73,121 69,154 87,121 91,154','80,22 80,41 80,89 61,16 52,3 99,16 108,3 73,121 69,154 87,121 91,154','','Iš priekio'),
-'Assisted Pull-ups / Lat Pulldown':V('80,44 80,62 80,102 57,35 48,11 103,35 112,11 65,128 75,143 95,128 85,143','80,20 80,39 80,79 57,62 48,11 103,62 112,11 65,111 75,133 95,111 85,133','pullup','Iš priekio'),
-'Machine Chest Press':V('64,28 65,47 67,91 51,61 80,66 81,61 101,66 108,96 108,153 116,98 116,153','64,28 65,47 67,91 96,54 132,57 99,64 135,66 108,96 108,153 116,98 116,153','chest'),
-'Rotary Torso Machine':V('80,28 80,48 80,91 56,67 78,73 104,67 82,73 60,110 60,152 100,110 100,152','96,28 94,48 80,91 83,69 111,65 115,58 130,65 60,110 60,152 100,110 100,152','rotary','Iš priekio'),
-'Dynamic Reverse Lunges':V(U,LUNGE),
-'Bodyweight Good Mornings':V('80,22 80,41 80,89 54,46 73,28 106,46 87,28 73,121 69,154 87,121 91,154','37,58 54,67 100,88 32,83 35,60 48,90 47,69 100,120 108,154 110,121 117,154'),
-'Dumbbell Reverse Lunges':V(U,LUNGE,'dumbbells'),
-'Barbell / Dumbbell Romanian Deadlift':V(U,RDL,'dumbbells'),
-'Seated Cable Row':V('64,39 75,56 84,92 105,66 139,76 108,73 142,81 120,112 147,149 124,118 152,150','64,39 75,56 84,92 52,73 83,77 59,77 89,82 120,112 147,149 124,118 152,150','row'),
-'Machine Shoulder Press':V('80,30 80,50 80,92 50,62 50,36 110,62 110,36 62,112 62,153 98,112 98,153','80,30 80,50 80,92 57,27 55,5 103,27 105,5 62,112 62,153 98,112 98,153','shoulder','Iš priekio'),
-'Captain’s Chair Knee Raises':V('80,23 80,43 80,87 54,65 67,65 106,65 93,65 72,119 72,151 88,119 88,151','80,23 80,43 80,87 54,65 67,65 106,65 93,65 62,88 72,119 98,88 88,119','captain','Iš priekio'),
-'Cat-Cow':V('37,77 53,91 103,95 54,124 54,153 62,124 62,153 103,132 135,153 110,132 141,153','38,110 52,79 103,90 53,118 54,153 61,118 63,153 103,129 135,153 110,129 141,153'),
-'90/90 Hip Switches':V('80,41 80,61 80,111 59,87 44,141 101,87 116,141 44,130 28,107 119,132 94,149','80,41 80,61 80,111 59,87 44,141 101,87 116,141 41,132 66,149 116,130 132,107','','Iš priekio'),
-'World’s Greatest Stretch':V('40,79 54,94 103,95 45,124 40,153 60,124 58,153 63,126 32,151 130,126 153,153','58,67 66,86 103,95 45,123 40,153 72,43 85,12 63,126 32,151 130,126 153,153'),
-'Adductor Rockbacks':V('41,84 54,96 101,101 54,126 54,153 62,126 63,153 96,131 118,153 137,112 153,119','38,99 54,108 112,120 40,137 32,153 52,138 44,153 99,147 125,153 139,121 155,123'),
-'Active Hamstring Stretch':V('25,135 43,140 88,140 62,115 90,91 65,119 94,97 88,89 122,105 120,143 151,152','25,135 43,140 88,140 62,115 90,91 65,119 94,97 88,89 88,45 120,143 151,152'),
-'Wall Slides':V('80,24 80,44 80,91 48,58 48,29 112,58 112,29 73,122 72,154 87,122 88,154','80,24 80,44 80,91 58,26 50,7 102,26 110,7 73,122 72,154 87,122 88,154','wallFront','Iš priekio'),
-'Open Book Rotations':V('31,132 48,139 95,140 61,123 78,112 68,122 85,111 116,115 143,132 121,120 148,136','31,132 48,139 95,140 61,123 78,112 41,105 30,74 116,115 143,132 121,120 148,136'),
-'Dead Bug':V('28,135 46,141 90,140 47,104 47,77 55,106 55,78 90,97 126,97 99,100 135,100','28,135 46,141 90,140 25,122 8,113 55,106 55,78 90,97 126,97 122,130 153,143'),
-'Side Plank':V('35,71 47,89 96,114 42,126 35,153 62,105 82,118 125,133 148,153 130,137 153,153',null),
-'Bird Dog':V(QUAD,'38,82 52,94 103,99 36,86 7,80 58,124 63,153 103,132 135,153 132,95 156,93'),
-'Single Leg Balance & Reach':V(U,'35,71 52,81 94,96 38,106 14,118 48,105 24,118 96,124 100,154 126,86 154,75'),
-'Standing Elevated Hamstring Stretch':V('64,44 79,61 92,101 58,91 36,110 72,89 48,108 86,129 83,154 124,105 153,105',null,'bench105'),
-'Knee-to-Wall Ankle Mobilization':V('85,23 88,41 88,88 111,62 139,65 112,71 139,77 110,119 107,154 61,122 36,154','94,24 98,44 100,91 116,65 139,65 118,75 139,77 134,119 107,154 66,122 42,154','wall'),
-'Quadruped Hip CARs':V(QUAD,'38,82 52,94 103,99 53,124 54,153 59,124 63,153 103,132 135,153 136,78 146,111'),
-'Prone Thoracic Extension':V(PRONE,'31,93 48,111 91,140 28,119 18,108 41,123 33,113 121,143 150,151 127,145 156,152'),
-'Half-Kneeling Hip Flexor Stretch':V('76,28 77,46 85,94 62,72 59,107 90,70 93,107 48,107 44,153 110,151 146,151',null),
-'Supine Hamstring Stretch':V('25,135 43,140 87,140 61,112 89,84 65,116 95,88 89,84 90,24 121,144 151,152',null),
-'Butterfly Stretch':V('80,41 80,61 80,111 56,91 71,137 104,91 89,137 40,130 76,149 120,130 84,149',null,'','Iš priekio'),
-'Doorway Chest Stretch':V('80,24 80,44 80,90 49,48 49,19 111,48 111,19 68,121 64,154 92,120 96,154',null,'door','Iš priekio'),
-'Child’s Pose with Side Reach':V(CHILD,'42,126 57,119 103,112 32,137 9,135 45,140 21,136 77,149 111,151 84,148 119,151'),
-'Downward Dog':V(DOG,null),
-'Supported Cossack Squats':V('80,25 80,43 80,89 56,61 29,71 104,61 131,71 51,122 21,154 109,122 139,154','48,54 53,71 59,111 40,94 29,71 72,87 90,71 37,125 21,154 102,132 150,151','railFront','Iš priekio'),
-'Hamstring Sweeps':V(U,'47,54 64,71 89,101 42,100 21,122 56,103 36,129 86,129 83,154 45,130 16,149'),
-'Thread the Needle':V(QUAD,'31,133 44,135 103,99 34,149 6,151 63,123 69,153 103,132 135,153 110,132 141,153'),
-'Shoulder CARs':V(U,'80,22 80,41 80,89 57,18 49,3 93,63 95,86 73,121 69,154 87,121 91,154','','Iš priekio'),
-'Downward Dog to Upward Dog Flow':V(DOG,UPDOG),
-'Reverse Crunch':V('25,135 43,140 88,140 61,142 79,144 67,146 86,147 88,103 128,103 96,108 136,108','25,135 43,140 78,126 61,142 79,144 67,146 86,147 58,93 94,74 65,97 101,78'),
-'Bear Plank Shoulder Taps':V('38,77 52,91 101,96 51,123 51,153 63,123 63,153 100,134 129,153 112,135 141,153','38,77 52,91 101,96 51,123 51,153 73,111 52,91 100,134 129,153 112,135 141,153'),
-'Supported Hip Airplane':V('35,69 52,80 93,96 28,101 14,119 42,104 24,122 95,125 99,154 125,91 151,83','35,69 52,80 93,96 28,101 14,119 42,104 24,122 95,125 99,154 113,65 145,49','support'),
-'Pilates Swimming':V(PRONE,'27,113 44,130 88,140 24,118 5,109 34,145 15,150 120,124 153,110 125,145 156,152'),
-'Seated Single Leg Hamstring Stretch':V('64,62 76,79 100,137 48,105 21,146 62,106 32,146 60,145 15,151 115,111 125,146',null),
-'Half Split Stretch':V(HALF,null),
-'Standing Quad Stretch':V('80,22 80,41 80,89 60,66 56,90 99,72 114,102 75,121 73,154 95,119 114,102',null,'rail'),
-'Pigeon Stretch':V(PIGEON,null),
-'Standing Calf Stretch':V('94,26 100,45 99,88 119,63 139,65 121,73 139,77 118,118 110,154 63,120 30,154',null,'wall'),
-'Standing Side Bend Stretch':V('60,24 69,44 80,91 39,19 55,7 90,67 91,91 72,123 67,154 88,122 94,154',null,'','Iš priekio'),
-'Diaphragmatic Breathing':V('25,135 43,140 88,140 57,123 77,133 64,122 87,133 110,104 140,153 118,105 148,153',null),
-'Supine Windshield Wipers':V('80,25 80,46 80,96 48,57 24,57 112,57 136,57 63,125 75,151 97,125 85,151','80,25 80,46 80,96 48,57 24,57 112,57 136,57 103,111 112,145 122,114 129,147','','Vaizdas iš viršaus'),
-'Supine Figure Four Stretch':V('25,135 43,140 88,140 65,116 105,98 70,121 111,104 117,98 135,129 87,101 119,98',null),
-'Happy Baby Pose':V('80,30 80,50 80,100 47,61 35,133 113,61 125,133 35,111 35,133 125,111 125,133',null,'','Vaizdas iš viršaus'),
-'Puppy Pose':V('37,129 54,120 103,83 32,142 9,151 44,142 21,151 102,133 135,153 110,133 143,153',null),
-'Sphinx Pose':V(SPHINX,null),
-'Legs Up the Wall':V('31,135 48,140 110,140 33,149 12,150 60,148 82,150 110,91 110,32 119,91 119,32',null,'wallLegs'),
-'Kardio':V(BIKE,null,'bike')
+/* v12: sourced demonstration images; no synthetic stick figures */
+const EXERCISE_MEDIA={
+  "Stationary Bike / Elliptical": {
+    "images": [
+      "./assets/exercises/v12/stationary-bike-main.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/stationary-bike/"
+  },
+  "Standing Leg Swings": {
+    "images": [
+      "./assets/exercises/v12/leg-swing-front-to-back-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/leg-swing-front-to-back/"
+  },
+  "Bodyweight Squats": {
+    "images": [
+      "./assets/exercises/v12/bodyweight-squat-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/bodyweight-squat/"
+  },
+  "Leg Press": {
+    "images": [
+      "./assets/exercises/v12/leg-press-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/leg-press/"
+  },
+  "Seated Leg Curl": {
+    "images": [
+      "./assets/exercises/v12/seated-leg-curl-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/seated-leg-curl/"
+  },
+  "Arm Circles": {
+    "images": [
+      "https://wellnessed.com/wp-content/uploads/2021/12/arm-circles-dynamic-warm-up-exercise.png"
+    ],
+    "source": "Internetinis atlikimo pavyzdys",
+    "ref": "https://wellnessed.com/warm-up-exercises/",
+    "fallback": [
+      "./assets/exercises/v12/arm-circles-start.webp",
+      "./assets/exercises/05.webp"
+    ]
+  },
+  "Assisted Pull-ups / Lat Pulldown": {
+    "images": [
+      "./assets/exercises/v12/assisted-pull-ups-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/assisted-pull-ups/"
+  },
+  "Machine Chest Press": {
+    "images": [
+      "./assets/exercises/v12/chest-press-machine-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/chest-press-machine/"
+  },
+  "Rotary Torso Machine": {
+    "images": [
+      "https://strengthwarehouseusa.com/cdn/shop/products/MuscleDFitnessMDE-18EliteLineRotaryTorsoMiddle4.jpg?v=1643540360&width=1000"
+    ],
+    "source": "Internetinis atlikimo pavyzdys",
+    "ref": "https://strengthwarehouseusa.com/products/muscle-d-fitness-mde-18-rotary-torso",
+    "fallback": []
+  },
+  "Dynamic Reverse Lunges": {
+    "images": [
+      "./assets/exercises/v12/bodyweight-reverse-lunge-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/bodyweight-reverse-lunge/"
+  },
+  "Bodyweight Good Mornings": {
+    "images": [
+      "./assets/exercises/v12/bodyweight-good-morning-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/bodyweight-good-morning/"
+  },
+  "Dumbbell Reverse Lunges": {
+    "images": [
+      "./assets/exercises/v12/reverse-lunge-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/reverse-lunge/"
+  },
+  "Barbell / Dumbbell Romanian Deadlift": {
+    "images": [
+      "./assets/exercises/v12/dumbbell-romanian-deadlift-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/dumbbell-romanian-deadlift/"
+  },
+  "Seated Cable Row": {
+    "images": [
+      "./assets/exercises/v12/seated-cable-row-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/seated-cable-row/"
+  },
+  "Machine Shoulder Press": {
+    "images": [
+      "./assets/exercises/v12/machine-shoulder-press-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/machine-shoulder-press/"
+  },
+  "Captain’s Chair Knee Raises": {
+    "images": [
+      "./assets/exercises/v12/captains-chair-knee-raise-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/captains-chair-knee-raise/"
+  },
+  "Cat-Cow": {
+    "images": [
+      "./assets/exercises/v12/cat-cow-start.webp",
+      "./assets/exercises/16.webp"
+    ],
+    "source": "Exercise Images (CC0)",
+    "ref": "https://github.com/MarvinNazari/exercise-images/tree/main/images/cat-cow"
+  },
+  "90/90 Hip Switches": {
+    "images": [
+      "./assets/exercises/v12/90-90-switch-start.webp",
+      "./assets/exercises/v12/90-90-switch-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/90-90-switch/"
+  },
+  "World’s Greatest Stretch": {
+    "images": [
+      "./assets/exercises/18.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/worlds-greatest-stretch/"
+  },
+  "Adductor Rockbacks": {
+    "images": [
+      "./assets/exercises/19.webp"
+    ],
+    "source": "Exercise Images (CC0)",
+    "ref": "https://github.com/MarvinNazari/exercise-images/tree/main/images/adductor-rock-backs"
+  },
+  "Active Hamstring Stretch": {
+    "images": [
+      "./assets/exercises/20.jpg"
+    ],
+    "source": "Free Exercise DB",
+    "ref": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/90_90_Hamstring"
+  },
+  "Wall Slides": {
+    "images": [
+      "./assets/exercises/21.webp"
+    ],
+    "source": "Workout App",
+    "ref": "https://github.com/mikula8989/workout-app/blob/main/assets/exercises/wall_slides.webp"
+  },
+  "Open Book Rotations": {
+    "images": [
+      "./assets/exercises/22.webp"
+    ],
+    "source": "Workout App",
+    "ref": "https://github.com/mikula8989/workout-app/blob/main/assets/exercises/open_book.webp"
+  },
+  "Dead Bug": {
+    "images": [
+      "./assets/exercises/v12/dead-bug-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/dead-bug/"
+  },
+  "Side Plank": {
+    "images": [
+      "./assets/exercises/v12/side-plank-main.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/side-plank/"
+  },
+  "Bird Dog": {
+    "images": [
+      "./assets/exercises/v12/bird-dog-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/bird-dog/"
+  },
+  "Single Leg Balance & Reach": {
+    "images": [
+      "https://www.mensjournal.com/.image/c_fill%2Cw_1080%2Ch_920%2Cg_faces%3Acenter/MTk2MTM3MTQ4OTE3ODE4ODg1/reach.jpg"
+    ],
+    "source": "Internetinis atlikimo pavyzdys",
+    "ref": "https://www.mensjournal.com/health-fitness/best-bodyweight-exercises-to-do-on-vacation-mens-journal",
+    "fallback": [
+      "./assets/exercises/57.webp"
+    ],
+    "note": "Atlik be hantelio."
+  },
+  "Standing Elevated Hamstring Stretch": {
+    "images": [
+      "./assets/exercises/26.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/bench-hamstring-stretch/"
+  },
+  "Knee-to-Wall Ankle Mobilization": {
+    "images": [
+      "./assets/exercises/27.webp"
+    ],
+    "source": "Workout App",
+    "ref": "https://github.com/mikula8989/workout-app/blob/main/assets/exercises/ankle_rocks.webp"
+  },
+  "Quadruped Hip CARs": {
+    "images": [
+      "https://s3assets.skimble.com/assets/1756691/image_iphone.jpg"
+    ],
+    "source": "Internetinis atlikimo pavyzdys",
+    "ref": "https://www.skimble.com/exercises/44209-quadruped-hip-car-how-to-do-exercise",
+    "fallback": [
+      "./assets/exercises/58.webp"
+    ],
+    "note": "Suk visą ratą, ne tik kelk kelį į šoną."
+  },
+  "Prone Thoracic Extension": {
+    "images": [
+      "https://fs-thb03.getcourse.ru/fileservice/file/thumbnail/h/ad451b780dc7f05b42ecaafd131ff7d7.jpg/s/s1200x/a/75350/sc/376"
+    ],
+    "source": "Internetinis atlikimo pavyzdys",
+    "ref": "https://theprehabguys.com/vimeo-video/prone-thoracic-extension-hands-behind-head/",
+    "fallback": []
+  },
+  "Half-Kneeling Hip Flexor Stretch": {
+    "images": [
+      "./assets/exercises/v12/kneeling-hip-flexor-stretch-main.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/kneeling-hip-flexor-stretch/"
+  },
+  "Supine Hamstring Stretch": {
+    "images": [
+      "https://images.squarespace-cdn.com/content/v1/670dbf05046f4e0324f0553e/f9a8d4d0-ec6a-4af2-a1b9-c495ef91fe7b/hamstring-stretch.png?format=750w"
+    ],
+    "source": "Internetinis atlikimo pavyzdys",
+    "ref": "https://www.duckerphysio.com.au/blog/stretching-exercises-for-hamstring-tightness",
+    "fallback": [
+      "./assets/exercises/30.webp"
+    ],
+    "note": "Galvą palik ant kilimėlio."
+  },
+  "Butterfly Stretch": {
+    "images": [
+      "./assets/exercises/v12/butterfly-stretch-main.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/butterfly-stretch/"
+  },
+  "Doorway Chest Stretch": {
+    "images": [
+      "./assets/exercises/32.webp"
+    ],
+    "source": "Exercise Images (CC0)",
+    "ref": "https://github.com/MarvinNazari/exercise-images/tree/main/images/doorway-chest-stretch"
+  },
+  "Child’s Pose with Side Reach": {
+    "images": [
+      "https://images.squarespace-cdn.com/content/v1/5e1de9bd85d6d83067c217ae/1629733630387-5RS7HCQS6PMFGJ1YVA82/2.png"
+    ],
+    "source": "Internetinis atlikimo pavyzdys",
+    "ref": "https://www.bfreeyogaaustin.com/blog/69dyu9m9dtsgxuliffy5qsfajj1287",
+    "fallback": [
+      "./assets/exercises/v12/childs-pose-main.webp"
+    ],
+    "note": "Abi rankas perkelk į tą pačią pusę."
+  },
+  "Downward Dog": {
+    "images": [
+      "./assets/exercises/v12/downward-dog-main.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/downward-dog/"
+  },
+  "Supported Cossack Squats": {
+    "images": [
+      "https://tommorrison.uk/storage/HOgc2n4IeZ9bT62DKEyJWhUTa3lPtnMG3HorSHE5.jpeg"
+    ],
+    "source": "Internetinis atlikimo pavyzdys",
+    "ref": "https://tommorrison.uk/blog/the-best-way-to-increase-your-flexibility",
+    "fallback": [
+      "./assets/exercises/v12/cossack-squat-peak.webp"
+    ],
+    "note": "Laikykis stabilios atramos."
+  },
+  "Hamstring Sweeps": {
+    "images": [
+      "./assets/exercises/36.webp"
+    ],
+    "source": "Workout App",
+    "ref": "https://github.com/mikula8989/workout-app/blob/main/assets/exercises/hamstring_sweeps.webp"
+  },
+  "Thread the Needle": {
+    "images": [
+      "./assets/exercises/37.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/thread-the-needle/"
+  },
+  "Shoulder CARs": {
+    "images": [
+      "https://images.squarespace-cdn.com/content/v1/57e06e9ce4fcb52ffb9fb035/13d45019-071e-42cd-840f-7d052d0b4797/FRC-Stretch.jpg"
+    ],
+    "source": "Internetinis atlikimo pavyzdys",
+    "ref": "https://www.thegapphysio.com.au/cars-blog",
+    "fallback": []
+  },
+  "Downward Dog to Upward Dog Flow": {
+    "images": [
+      "./assets/exercises/v12/downward-dog-to-upward-dog-start.webp",
+      "./assets/exercises/39.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/downward-dog-to-upward-dog/"
+  },
+  "Reverse Crunch": {
+    "images": [
+      "./assets/exercises/v12/reverse-crunches-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/reverse-crunches/"
+  },
+  "Bear Plank Shoulder Taps": {
+    "images": [
+      "https://gomarathon.ru/images/sport/core-exercises-3-1.webp"
+    ],
+    "source": "Internetinis atlikimo pavyzdys",
+    "ref": "https://physiowinnipeg.com/exercise-library/",
+    "fallback": [
+      "./assets/exercises/v12/bear-plank-hold-main.webp"
+    ],
+    "note": "Pakaitomis ranka paliesk priešingą petį."
+  },
+  "Supported Hip Airplane": {
+    "images": [
+      "./assets/exercises/42.webp"
+    ],
+    "source": "Workout App",
+    "ref": "https://github.com/mikula8989/workout-app/blob/main/assets/exercises/hip_airplanes.webp"
+  },
+  "Pilates Swimming": {
+    "images": [
+      "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2024/8/19/boi-tai-cho-17240396121441902694519.jpg"
+    ],
+    "source": "Internetinis atlikimo pavyzdys",
+    "ref": "https://suckhoedoisong.vn/bai-tap-pilates-tieu-mo-va-giup-vong-2-thon-gon-169240819110016669.htm",
+    "fallback": []
+  },
+  "Seated Single Leg Hamstring Stretch": {
+    "images": [
+      "./assets/exercises/v12/head-to-knee-pose-main.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/head-to-knee-pose/"
+  },
+  "Half Split Stretch": {
+    "images": [
+      "./assets/exercises/45.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/low-lunge-to-half-split/"
+  },
+  "Standing Quad Stretch": {
+    "images": [
+      "./assets/exercises/v12/standing-quad-stretch-main.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/standing-quad-stretch/"
+  },
+  "Pigeon Stretch": {
+    "images": [
+      "./assets/exercises/v12/pigeon-stretch-main.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/pigeon-stretch/"
+  },
+  "Standing Calf Stretch": {
+    "images": [
+      "./assets/exercises/48.webp"
+    ],
+    "source": "Exercise Images (CC0)",
+    "ref": "https://github.com/MarvinNazari/exercise-images/tree/main/images/wall-calf-stretch"
+  },
+  "Standing Side Bend Stretch": {
+    "images": [
+      "./assets/exercises/v12/standing-side-bend-main.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/standing-side-bend/"
+  },
+  "Diaphragmatic Breathing": {
+    "images": [
+      "./assets/exercises/50.webp"
+    ],
+    "source": "Workout App",
+    "ref": "https://github.com/mikula8989/workout-app/blob/main/assets/exercises/breathing.webp"
+  },
+  "Supine Windshield Wipers": {
+    "images": [
+      "https://centenoschultz.com/wp-content/uploads/degenerative-disc-disease-exercises-lower-trunk-rotation-exercise.png"
+    ],
+    "source": "Internetinis atlikimo pavyzdys",
+    "ref": "https://centenoschultz.com/degenerative-disc-disease-exercises/",
+    "fallback": []
+  },
+  "Supine Figure Four Stretch": {
+    "images": [
+      "./assets/exercises/52.webp"
+    ],
+    "source": "Exercise Images (CC0)",
+    "ref": "https://github.com/MarvinNazari/exercise-images/tree/main/images/figure-four-stretch"
+  },
+  "Happy Baby Pose": {
+    "images": [
+      "./assets/exercises/53.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/happy-baby/"
+  },
+  "Puppy Pose": {
+    "images": [
+      "./assets/exercises/54.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/puppy-pose/"
+  },
+  "Sphinx Pose": {
+    "images": [
+      "./assets/exercises/55.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/sphinx-pose/"
+  },
+  "Legs Up the Wall": {
+    "images": [
+      "https://photos.cdn-outlet.com/yo-images/userfiles/guide/image/yogapose.jpg"
+    ],
+    "source": "Internetinis atlikimo pavyzdys",
+    "ref": "https://www.everydayyoga.com/blogs/guides/how-to-do-legs-up-the-wall-in-yoga",
+    "fallback": [
+      "./assets/exercises/56.webp"
+    ]
+  },
+  "Kardio": {
+    "images": [
+      "./assets/exercises/v12/stationary-bike-main.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/stationary-bike/"
+  }
 };
-const SESC=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function svgLine(a,b,c,w){return '<path d="M'+a.join(' ')+'L'+b.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'}
-function equipmentSvg(kind,p){const line=(a,b,w=4)=>svgLine(a,b,'#9aa8a0',w),rect=(x,y,w,h,fill='#cbd3cc')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+fill+'"/>',circle=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="#9aa8a0" stroke-width="4"/>';
-let s='';switch(kind){
-case 'wall':s=line([141,15],[141,155],5);break;case 'wallLegs':s=line([128,12],[128,155],5);break;
-case 'wallFront':s=rect(23,8,114,147,'#e1e6e1');break;
-case 'door':s=line([45,8],[45,155],5)+line([115,8],[115,155],5)+line([45,8],[115,8],5);break;
-case 'rail':s=line([111,74],[149,74])+line([149,74],[149,155]);break;
-case 'railFront':s=line([23,71],[137,71])+line([23,71],[23,155])+line([137,71],[137,155]);break;
-case 'support':s=rect(5,118,29,5)+line([10,123],[10,155])+line([30,123],[30,155]);break;
-case 'bench105':s=rect(131,105,26,6)+line([134,111],[134,155])+line([154,111],[154,155]);break;
-case 'bike':s=circle(97,133,19)+line([55,151],[137,151])+line([97,133],[92,93])+line([97,133],[124,79])+line([124,79],[113,77])+line([92,93],[78,93],6)+line([97,133],[113,138]);break;
-case 'legpress':s=line([29,155],[29,68])+line([29,68],[49,74])+line([49,80],[78,132],9)+line([78,132],[98,132],9)+line([97,153],[155,81],4)+line([133,70],[159,110],8);break;
-case 'legcurl':s=rect(48,87,63,7)+rect(51,42,7,48)+line([57,95],[57,155])+line([100,95],[100,155])+circle(111,94,5)+line([111,94],[p[8][0],p[8][1]],4)+circle(p[8][0],p[8][1],6);break;
-case 'pullup':s=line([34,155],[34,11])+line([126,155],[126,11])+line([34,11],[126,11],5)+rect(57,p[8][1]+4,46,6)+line([80,p[8][1]+10],[80,155],3);break;
-case 'chest':s=rect(50,45,7,48)+rect(51,90,54,7)+line([55,97],[55,155])+line([103,97],[103,155])+line([144,155],[144,28])+line([144,28],[p[4][0],p[4][1]],3)+line([p[4][0],p[4][1]-5],[p[4][0],p[4][1]+5],5);break;
-case 'rotary':s=rect(44,91,72,8)+rect(51,45,8,48)+rect(101,45,8,48)+line([53,99],[53,155])+line([107,99],[107,155])+line([35,155],[35,52])+line([35,52],[53,52])+line([107,52],[125,52])+line([125,52],[125,155]);break;
-case 'row':s=rect(63,93,41,7)+line([73,100],[73,155])+line([139,155],[153,131],5)+line([153,130],[153,45])+line([153,77],p[4],2);break;
-case 'shoulder':s=rect(51,91,58,7)+rect(71,46,18,45)+line([56,98],[56,155])+line([104,98],[104,155])+line([27,155],[27,27])+line([133,155],[133,27])+line([27,27],p[4],4)+line([133,27],p[6],4);break;
-case 'captain':s=rect(68,39,24,49)+line([43,155],[43,65])+line([117,155],[117,65])+rect(43,65,28,8)+rect(89,65,28,8)+line([43,155],[72,155])+line([117,155],[88,155]);break;
-}return s}
-function personSvg(p,eq){const [h,s,hip,e1,w1,e2,w2,k1,f1,k2,f2]=p;const limb=(a,b,c,w=8)=>svgLine(a,b,c,w);const far='#8fa79c',near='#476d60',skin='#c78f6c',pants='#46685d';let out=equipmentSvg(eq,p);
-out+=limb(hip,k2,far,12)+limb(k2,f2,far,9)+limb(s,e2,far,10)+limb(e2,w2,far,8);
-out+=limb(s,hip,'#789b88',24)+limb(hip,k1,pants,13)+limb(k1,f1,pants,10)+limb(s,e1,near,11)+limb(e1,w1,skin,8);
-out+='<circle cx="'+h[0]+'" cy="'+h[1]+'" r="9" fill="#d2a080" stroke="#57766b" stroke-width="1.2"/><path d="M'+(h[0]-8)+' '+(h[1]-3)+'Q'+h[0]+' '+(h[1]-13)+' '+(h[0]+8)+' '+(h[1]-3)+'" fill="none" stroke="#38534a" stroke-width="4" stroke-linecap="round"/>';
-out+=limb(f1,[f1[0]+(f1[0]<hip[0]?-8:8),f1[1]],'#304b40',5)+limb(f2,[f2[0]+(f2[0]<hip[0]?-8:8),f2[1]],'#82998f',4);
-if(eq==='dumbbells')for(const w of [w1,w2])out+='<rect x="'+(w[0]-8)+'" y="'+(w[1]-3)+'" width="16" height="6" rx="2" fill="#35443e"/><rect x="'+(w[0]-9)+'" y="'+(w[1]-6)+'" width="4" height="12" rx="1" fill="#35443e"/><rect x="'+(w[0]+5)+'" y="'+(w[1]-6)+'" width="4" height="12" rx="1" fill="#35443e"/>';
-return out}
-function exerciseDiagram(name){const v=M[name];if(!v)return '';const top=v.view||'';const panel=(p,x,y,scale,label)=>'<g transform="translate('+x+' '+y+') scale('+scale+')">'+(v.view==='Vaizdas iš viršaus'?'':'<path d="M5 156H155" stroke="#c6d1c8" stroke-width="2" stroke-linecap="round"/>')+personSvg(p,v.equipment)+'</g><text x="'+(x+80*scale)+'" y="249" text-anchor="middle" fill="#526b60" font-size="12" font-weight="600">'+label+'</text>';
-return '<svg class="exercise-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" role="img" aria-label="'+SESC(name)+' – pratimo schema"><rect width="360" height="270" rx="14" fill="#f3f5ef"/>'+(top?'<text x="180" y="19" text-anchor="middle" fill="#526b60" font-size="11">'+SESC(top)+'</text>':'')+(v.b?'<path d="M180 31V230" stroke="#dce4db" stroke-width="1"/>'+panel(v.a,4,42,1.05,'Pradžia')+panel(v.b,188,42,1.05,'Pabaiga')+'<path d="M167 118h21m-7-6 7 6-7 6" fill="none" stroke="#789b88" stroke-width="2" stroke-linecap="round"/>':panel(v.a,80,30,1.25,'Padėtis'))+'</svg>'}

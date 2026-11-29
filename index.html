@@ -16,4 +16,16 @@ body.playing main{padding:8px 14px max(8px,env(safe-area-inset-bottom));max-widt
 .compact-session .exercise-media{flex:0 1 auto;aspect-ratio:4/3;width:min(100%,42dvh * 4 / 3);max-height:34dvh;min-height:0;background:#f6f7f2;border-radius:12px;overflow:hidden}.compact-session .exercise-media figure{aspect-ratio:4/3;width:100%;height:100%}.compact-session .exercise-media img{width:100%;height:100%;object-fit:contain}
 
 .exercise-media{display:block;width:100%;aspect-ratio:4/3;max-height:none;overflow:hidden;background:#f3f5ef;border-radius:12px}.exercise-media figure{margin:0;width:100%;height:100%;background:#f3f5ef}.exercise-diagram{display:block;width:100%;height:100%;max-height:none;font-family:system-ui,sans-serif}.compact-session .exercise-media{flex:none;width:min(100%,calc(34dvh * 4 / 3));height:auto;aspect-ratio:4/3;max-height:34dvh}.compact-session .exercise-media figure{height:100%;width:100%}.compact-session .exercise-diagram{max-height:34dvh}
-</style></head><body><main id="app"></main><nav class="nav" id="nav"><button data-tab="today"><b>☀</b>Šiandien</button><button data-tab="week"><b>▥</b>Savaitė</button><button data-tab="food"><b>◉</b>Maistas</button></nav><div id="modal"></div><script src="data.js?v=11"></script><script src="visuals.js?v=11"></script><script src="app.js?v=11"></script></body></html>
+
+/* Fixed size photo field, preserving the full anatomy without cropping. */
+.exercise-media.photo-media{display:grid;grid-template-columns:1fr;aspect-ratio:4/3;width:100%;height:auto;max-height:none;overflow:hidden;background:#e8eef0;border-radius:12px;gap:0;align-items:stretch}
+.exercise-media.photo-media.two-frames{grid-template-columns:1fr 1fr}
+.exercise-media.photo-media figure{margin:0;min-width:0;width:100%;height:100%;aspect-ratio:auto;background:#e8eef0;display:grid;place-items:center;overflow:hidden}
+.exercise-media.photo-media img{width:100%;height:100%;min-height:0;max-height:100%;object-fit:contain;display:block}
+.exercise-media.photo-media img[hidden],.picture-unavailable[hidden]{display:none}
+.picture-unavailable{font-size:13px;text-align:center;padding:12px}
+.media-source{font-size:11px;color:var(--muted);margin:8px 0}
+.compact-session .exercise-media.photo-media{flex:none;width:min(100%,calc(34dvh * 4 / 3));height:auto;aspect-ratio:4/3;max-height:34dvh;min-height:0}
+.compact-session .exercise-media.photo-media figure{height:100%;width:100%;aspect-ratio:auto}
+.compact-session .exercise-media.photo-media img{max-height:100%;width:100%;height:100%;object-fit:contain}
+</style></head><body><main id="app"></main><nav class="nav" id="nav"><button data-tab="today"><b>☀</b>Šiandien</button><button data-tab="week"><b>▥</b>Savaitė</button><button data-tab="food"><b>◉</b>Maistas</button></nav><div id="modal"></div><script src="data.js?v=12"></script><script src="visuals.js?v=12"></script><script src="app.js?v=12"></script></body></html>
