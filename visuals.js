@@ -1,4 +1,4 @@
-/* v15: original and matching blue exercise illustrations */
+/* v18: all active exercise artwork is local color anatomical illustration */
 const EXERCISE_MEDIA={
   "Stationary Bike / Elliptical": {
     "images": [
@@ -253,10 +253,10 @@ const EXERCISE_MEDIA={
   },
   "Doorway Chest Stretch": {
     "images": [
-      "./assets/exercises/32.webp"
+      "./assets/exercises/generated/doorway-chest-stretch.webp"
     ],
-    "source": "Exercise Images (CC0)",
-    "ref": "https://github.com/MarvinNazari/exercise-images/tree/main/images/doorway-chest-stretch"
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/generated/doorway-chest-stretch.webp"
   },
   "Child’s Pose with Side Reach": {
     "images": [
@@ -283,10 +283,10 @@ const EXERCISE_MEDIA={
   },
   "Hamstring Sweeps": {
     "images": [
-      "./assets/exercises/36.webp"
+      "./assets/exercises/generated/hamstring-sweeps.webp"
     ],
-    "source": "Workout App",
-    "ref": "https://github.com/mikula8989/workout-app/blob/main/assets/exercises/hamstring_sweeps.webp"
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/generated/hamstring-sweeps.webp"
   },
   "Thread the Needle": {
     "images": [
@@ -328,10 +328,10 @@ const EXERCISE_MEDIA={
   },
   "Supported Hip Airplane": {
     "images": [
-      "./assets/exercises/42.webp"
+      "./assets/exercises/generated/supported-hip-airplane.webp"
     ],
-    "source": "Workout App",
-    "ref": "https://github.com/mikula8989/workout-app/blob/main/assets/exercises/hip_airplanes.webp"
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/generated/supported-hip-airplane.webp"
   },
   "Pilates Swimming": {
     "images": [
@@ -386,10 +386,10 @@ const EXERCISE_MEDIA={
   },
   "Diaphragmatic Breathing": {
     "images": [
-      "./assets/exercises/50.webp"
+      "./assets/exercises/generated/diaphragmatic-breathing.webp"
     ],
-    "source": "Workout App",
-    "ref": "https://github.com/mikula8989/workout-app/blob/main/assets/exercises/breathing.webp"
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/generated/diaphragmatic-breathing.webp"
   },
   "Supine Windshield Wipers": {
     "images": [
