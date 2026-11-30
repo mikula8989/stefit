@@ -28,4 +28,12 @@ body.playing main{padding:8px 14px max(8px,env(safe-area-inset-bottom));max-widt
 .compact-session .exercise-media.photo-media{flex:none;width:min(100%,calc(34dvh * 4 / 3));height:auto;aspect-ratio:4/3;max-height:34dvh;min-height:0}
 .compact-session .exercise-media.photo-media figure{height:100%;width:100%;aspect-ratio:auto}
 .compact-session .exercise-media.photo-media img{max-height:100%;width:100%;height:100%;object-fit:contain}
-</style></head><body><main id="app"></main><nav class="nav" id="nav"><button data-tab="today"><b>☀</b>Šiandien</button><button data-tab="week"><b>▥</b>Savaitė</button><button data-tab="food"><b>◉</b>Maistas</button></nav><div id="modal"></div><script src="data.js?v=15"></script><script src="visuals.js?v=15"></script><script src="app.js?v=15"></script></body></html>
+
+.change-plan{margin-top:12px;min-height:44px}
+.swap-options{display:grid;gap:8px;margin:12px 0}
+.swap-option{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;padding:12px;gap:4px;min-height:54px}
+.swap-option small,.swap-preview small{display:block;color:var(--muted);font-size:12px;line-height:1.35}
+.swap-preview{display:grid;gap:5px;margin:12px 0}
+.swap-preview .row{padding:9px 10px;border-radius:9px;background:var(--surface,#f2f4ef)}
+.swap-preview .swap-changed{border:1px solid var(--green);background:rgba(65,125,85,.12)}
+</style></head><body><main id="app"></main><nav class="nav" id="nav"><button data-tab="today"><b>☀</b>Šiandien</button><button data-tab="week"><b>▥</b>Savaitė</button><button data-tab="food"><b>◉</b>Maistas</button></nav><div id="modal"></div><script src="data.js?v=16"></script><script src="visuals.js?v=16"></script><script src="app.js?v=16"></script></body></html>
