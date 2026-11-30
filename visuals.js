@@ -1,4 +1,4 @@
-/* v19: reviewed movement pairs and corrected technique cues; remaining illustrations pending */
+/* V20: all 24 reviewed entries addressed, including 4 V19 assets. */
 const EXERCISE_MEDIA={
   "Stationary Bike / Elliptical": {
     "images": [
@@ -38,7 +38,7 @@ const EXERCISE_MEDIA={
   },
   "Arm Circles": {
     "images": [
-      "./assets/exercises/generated/arm-circles.webp"
+      "./assets/exercises/v20/arm-circles.webp"
     ],
     "source": "STEFIT originali iliustracija",
     "ref": "https://wellnessed.com/warm-up-exercises/",
@@ -54,19 +54,19 @@ const EXERCISE_MEDIA={
   },
   "Machine Chest Press": {
     "images": [
-      "./assets/exercises/v12/chest-press-machine-peak.webp"
+      "./assets/exercises/v20/chest-press.webp"
     ],
-    "source": "RepDB",
-    "ref": "https://www.technogym.com/en-CA/stories/training-with-the-chest-press-machine/",
-    "note": "Sureguliuok sėdynę, kad rankenos būtų krūtinės vidurio aukštyje. Nugara prie atlošo; stumk rankenas pirmyn. Iliustracijoje treniruoklio konstrukcija supaprastinta; reikalingas tikslesnis vaizdas."
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://www.technogym.com/en-GB/product/selection-700-chest-press_MNFC.html",
+    "note": "Sėdimas krūtinės spaudimo treniruoklis: rankenos krūtinės aukštyje, nugara prie atlošo; stumk rankenas pirmyn. Rankenų ir svirties konstrukcija gali skirtis pagal treniruoklio modelį."
   },
   "Rotary Torso Machine": {
     "images": [
-      "./assets/exercises/generated/rotary-torso-machine.webp"
+      "./assets/exercises/v20/rotary-torso.webp"
     ],
     "source": "STEFIT originali iliustracija",
     "ref": "https://www.technogym.com/en-INT/product/selection-900-rotary-torso_MNYP.html",
-    "note": "Paveiksle parodyta sėdėjimo ir rankų padėtis; konkretaus treniruoklio padus bei judesio kryptį nustatyk pagal jo instrukciją."
+    "note": "Sėdėk stabiliai, sureguliuok atramas. Lėtai suk liemenį; konkretaus treniruoklio judesį nustatyk pagal jo instrukciją."
   },
   "Dynamic Reverse Lunges": {
     "images": [
@@ -119,11 +119,11 @@ const EXERCISE_MEDIA={
   },
   "Cat-Cow": {
     "images": [
-      "./assets/exercises/generated/cat-cow.webp"
+      "./assets/exercises/v20/cat-cow.webp"
     ],
     "source": "STEFIT originali iliustracija",
     "ref": "https://www.nasm.org/resource-center/exercise-library/",
-    "note": "Pakaitomis švelniai įgaubk ir suapvalink nugarą."
+    "note": "Viename paveiksle – suapvalinta ir įgaubta nugara. Judėk lėtai."
   },
   "90/90 Hip Switches": {
     "images": [
@@ -142,7 +142,7 @@ const EXERCISE_MEDIA={
   },
   "Adductor Rockbacks": {
     "images": [
-      "./assets/exercises/generated/adductor-rockbacks.webp"
+      "./assets/exercises/v20/adductor-rockbacks.webp"
     ],
     "source": "STEFIT originali iliustracija",
     "ref": "https://www.physioprint.org/en/exercise/adductor-rock-back",
@@ -150,7 +150,7 @@ const EXERCISE_MEDIA={
   },
   "Active Hamstring Stretch": {
     "images": [
-      "./assets/exercises/generated/active-hamstring-stretch.webp"
+      "./assets/exercises/v20/active-hamstring-stretch.webp"
     ],
     "source": "STEFIT originali iliustracija",
     "ref": "https://leedscommunityhealthcare.nhs.uk/our-services-a-z/physiotherapy-ican/physiotherapy-exercises-ican-physio/",
@@ -158,7 +158,7 @@ const EXERCISE_MEDIA={
   },
   "Wall Slides": {
     "images": [
-      "./assets/exercises/generated/wall-slides.webp"
+      "./assets/exercises/v20/wall-slides.webp"
     ],
     "source": "STEFIT originali iliustracija",
     "ref": "https://sportsrehab.ucsf.edu/content/shoulder-mobile",
@@ -166,7 +166,7 @@ const EXERCISE_MEDIA={
   },
   "Open Book Rotations": {
     "images": [
-      "./assets/exercises/generated/open-book-rotations.webp"
+      "./assets/exercises/v20/open-book.webp"
     ],
     "source": "STEFIT originali iliustracija",
     "ref": "https://homephysiotherapyexercises.com/home-exercises-for-shoulder-strengthening/",
@@ -174,11 +174,11 @@ const EXERCISE_MEDIA={
   },
   "Dead Bug": {
     "images": [
-      "./assets/exercises/v19/dead-bug-start.webp"
+      "./assets/exercises/v20/dead-bug-diagram.svg"
     ],
-    "source": "RepDB",
-    "ref": "https://www.healthline.com/health/exercise-fitness/dead-bug-exercise",
-    "note": "Rodoma pradinė padėtis. Tiesk KAIRĘ ranką ir DEŠINĘ koją; grįžk ir keisk puses."
+    "source": "STEFIT judesio schema",
+    "ref": "https://www.nasm.org/resource-center/exercise-library/dead-bug",
+    "note": "Schema iš viršaus: kairė ranka ir dešinė koja tiesiamos kartu. Grįžk į pradinę padėtį, tada dešinė ranka ir kairė koja. Neatkelk juosmens."
   },
   "Side Plank": {
     "images": [
@@ -196,7 +196,7 @@ const EXERCISE_MEDIA={
   },
   "Single Leg Balance & Reach": {
     "images": [
-      "./assets/exercises/generated/single-leg-balance-reach.webp"
+      "./assets/exercises/v20/single-leg-balance-reach.webp"
     ],
     "source": "STEFIT originali iliustracija",
     "ref": "https://www.ohio.edu/wellworks/movement-library",
@@ -211,7 +211,7 @@ const EXERCISE_MEDIA={
   },
   "Knee-to-Wall Ankle Mobilization": {
     "images": [
-      "./assets/exercises/generated/knee-to-wall-ankle-mobilization.webp"
+      "./assets/exercises/v20/knee-to-wall.webp"
     ],
     "source": "STEFIT originali iliustracija",
     "ref": "https://physiowinnipeg.com/exercise-library/",
@@ -219,7 +219,7 @@ const EXERCISE_MEDIA={
   },
   "Quadruped Hip CARs": {
     "images": [
-      "./assets/exercises/generated/quadruped-hip-cars.webp"
+      "./assets/exercises/v20/quadruped-hip-cars.webp"
     ],
     "source": "STEFIT originali iliustracija",
     "ref": "https://www.skimble.com/exercises/44209-quadruped-hip-car-how-to-do-exercise",
@@ -227,7 +227,7 @@ const EXERCISE_MEDIA={
   },
   "Prone Thoracic Extension": {
     "images": [
-      "./assets/exercises/generated/prone-thoracic-extension.webp"
+      "./assets/exercises/v20/prone-thoracic-extension.webp"
     ],
     "source": "STEFIT originali iliustracija",
     "ref": "https://theprehabguys.com/vimeo-video/prone-thoracic-extension-hands-behind-head/",
@@ -257,18 +257,19 @@ const EXERCISE_MEDIA={
   },
   "Doorway Chest Stretch": {
     "images": [
-      "./assets/exercises/generated/doorway-chest-stretch.webp"
+      "./assets/exercises/v20/doorway-chest-stretch.webp"
     ],
     "source": "STEFIT originali iliustracija",
-    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/generated/doorway-chest-stretch.webp"
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v20/doorway-chest-stretch.webp",
+    "note": "Dilbį atremk į durų staktą, ženk viena koja pirmyn ir švelniai pasuk krūtinę nuo atramos."
   },
   "Child’s Pose with Side Reach": {
     "images": [
-      "./assets/exercises/generated/child-side-reach.webp"
+      "./assets/exercises/v20/child-side-reach.webp"
     ],
     "source": "STEFIT originali iliustracija",
-    "ref": "https://theprehabguys.com/vimeo-video/childs-pose-sideways-reach/",
-    "note": "Abi rankas slink ta pačia kryptimi; dubuo lieka ant kulnų."
+    "ref": "https://library.sheffieldchildrens.nhs.uk/spinal-mobility-exercises/",
+    "note": "Pradėk vaiko pozoje; rodyklės nurodo, kur slinkti abiem rankomis kartu. Dubuo lieka ant kulnų."
   },
   "Downward Dog": {
     "images": [
@@ -279,11 +280,11 @@ const EXERCISE_MEDIA={
   },
   "Supported Cossack Squats": {
     "images": [
-      "./assets/exercises/generated/supported-cossack-squats.webp"
+      "./assets/exercises/v20/supported-cossack.webp"
     ],
     "source": "STEFIT originali iliustracija",
     "ref": "https://tommorrison.uk/blog/the-best-way-to-increase-your-flexibility",
-    "note": "Laikykis stabilios atramos, svorį perkelk ant sulenktos kojos."
+    "note": "Laikykis stabilios atramos priešais save. Dubenį perkelk virš sulenktos kojos, kitą tiesk šonan."
   },
   "Hamstring Sweeps": {
     "images": [
@@ -301,7 +302,7 @@ const EXERCISE_MEDIA={
   },
   "Shoulder CARs": {
     "images": [
-      "./assets/exercises/generated/shoulder-cars.webp"
+      "./assets/exercises/v20/shoulder-cars.webp"
     ],
     "source": "STEFIT originali iliustracija",
     "ref": "https://www.physioprint.org/en/exercise/shoulder-controlled-articular-rotations",
@@ -375,7 +376,7 @@ const EXERCISE_MEDIA={
   },
   "Standing Calf Stretch": {
     "images": [
-      "./assets/exercises/generated/calf-stretch.webp"
+      "./assets/exercises/v20/calf-stretch.webp"
     ],
     "source": "STEFIT originali iliustracija",
     "ref": "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848",
@@ -397,19 +398,19 @@ const EXERCISE_MEDIA={
   },
   "Supine Windshield Wipers": {
     "images": [
-      "./assets/exercises/generated/supine-windshield-wipers.webp"
+      "./assets/exercises/v20/windshield-wipers.webp"
     ],
     "source": "STEFIT originali iliustracija",
-    "ref": "https://www.strengthlog.com/lying-windshield-wiper-with-bent-knees/",
-    "note": "Šiai atsigavimo programai skirtas lengvesnis variantas: sulenkti keliai, pėdos ant grindų. Pakeltos tiesios kojos – sunkesnė jėgos variacija."
+    "ref": "https://www.physioprint.org/en/exercise/supine-knee-rocking",
+    "note": "Lengvas atsigavimo variantas: sulenktus kelius nuleisk į šonus, pėdos remiasi į grindis. Tiesios pakeltos kojos yra sunkesnė variacija, jos šioje poilsio programoje nereikia."
   },
   "Supine Figure Four Stretch": {
     "images": [
-      "./assets/exercises/generated/figure-four.webp"
+      "./assets/exercises/v20/figure-four-diagram.svg"
     ],
-    "source": "STEFIT originali iliustracija",
+    "source": "STEFIT judesio schema",
     "ref": "https://orthop.washington.edu/patient-care/articles/sports/stretching-exercises-lower-limbs-and-back.html",
-    "note": "Gulėdama ant nugaros dešinę čiurną uždėk ant kairės šlaunies virš kelio. Abiem rankomis suimk kairės šlaunies galą ir trauk ją link krūtinės. Keisk pusę."
+    "note": "Čiurną uždėk ant priešingos šlaunies virš kelio. Pakelk atraminę pėdą, rankomis suimk atraminę šlaunį iš galo, švelniai trauk link krūtinės. Nespausk sukryžiuoto kelio."
   },
   "Happy Baby Pose": {
     "images": [

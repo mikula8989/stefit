@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="576" viewBox="0 0 768 576">
+<defs><marker id="ar" markerWidth="6" markerHeight="6" refX="8" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#125778"/></marker></defs>
+<rect width="768" height="576" fill="#d5ecf8"/>
+<text x="384" y="50" font-family="Arial,sans-serif" font-size="25" font-weight="bold" text-anchor="middle" fill="#173f59">Priešinga ranka ir koja</text>
+<rect x="46" y="119" width="676" height="324" rx="25" fill="#9cb8c9" opacity=".55"/>
+<g stroke="#344b5a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<!-- left leg: bent 90 degrees, foreshortened thigh and raised calf -->
+<path d="M420 238 Q450 223 468 205 Q476 190 489 174 Q505 160 525 173 L572 188 Q581 194 578 209 Q573 219 559 217 L518 208 Q506 206 497 219 L459 270Z" fill="#f2b58a"/>
+<path d="M564 188 L580 181 Q592 177 601 186 L608 203 Q609 217 596 221 L576 218 Q565 212 564 188Z" fill="#f5f7f7"/>
+<path d="M423 237 Q454 224 473 204 L494 226 L457 272Z" fill="#20415b"/>
+<!-- neck and head -->
+<path d="M176 259 L210 251 222 304 192 329 173 314Z" fill="#edb48e"/>
+<path d="M143 235 Q172 231 186 252 Q204 268 200 287 Q202 309 182 328 Q158 345 133 328 Q113 316 109 291 Q104 266 120 249Z" fill="#f5bf98"/>
+<path d="M143 235 Q115 235 108 264 Q101 286 112 310 Q122 328 140 332 Q127 310 131 293 Q119 282 131 271 Q136 260 151 260 Q162 256 172 244 Q161 235 143 235Z" fill="#583e31"/>
+<!-- right leg: extended along floor -->
+<path d="M452 307 Q484 307 521 322 Q546 332 571 332 L656 335 Q672 335 674 350 Q674 365 659 368 L567 370 Q538 373 507 359 L445 344Z" fill="#f1b58b"/>
+<path d="M659 334 Q674 327 680 313 Q687 307 699 315 Q707 324 704 338 L699 360 Q696 372 681 372 L660 368Z" fill="#f7fafb"/>
+<path d="M437 299 Q464 299 493 311 L487 354 Q459 355 435 342Z" fill="#21425e"/>
+<!-- torso and shorts -->
+<path d="M213 237 Q251 228 284 238 Q333 248 371 248 L421 241 Q442 239 453 260 L454 312 Q450 341 421 347 L363 339 Q328 337 286 351 Q247 361 218 344 Q199 332 197 304 L196 272 Q197 250 213 237Z" fill="#199dcd"/>
+<path d="M372 248 Q402 237 429 241 Q458 244 469 269 L466 322 Q464 343 442 354 L373 340 Q386 296 372 248Z" fill="#23425f"/>
+<path d="M211 252 Q226 264 229 280 M226 335 Q264 346 293 337 M391 255 Q402 291 390 335" fill="none" opacity=".35"/>
+<!-- left arm: reach overhead on upper side of body -->
+<path d="M221 251 Q209 236 191 220 Q170 201 143 195 L71 188 Q61 188 57 177 Q53 166 62 159 Q68 153 81 156 L151 161 Q190 167 224 199 Q242 217 243 234 Q243 248 221 251Z" fill="#f6bf94"/>
+<path d="M72 157 Q49 151 35 159 Q26 165 32 173 L58 187 Q66 190 78 184Z" fill="#f6bf94"/>
+<!-- right arm vertical: visible upper arm and foreshortened wrist/hand above shoulder -->
+<path d="M219 327 Q235 307 254 310 Q270 311 277 328 L285 352 Q288 366 278 377 Q263 385 249 374 L231 361 Q213 348 219 327Z" fill="#f5be94"/>
+<path d="M256 332 Q246 316 251 297 L254 282 Q256 276 263 277 Q270 277 270 285 L270 291 Q282 282 293 288 Q303 293 300 308 L298 324 Q295 338 283 345 Q266 350 256 332Z" fill="#f7c59f"/>
+</g>
+<!-- clear labels and direction -->
+<g fill="#173f59" font-family="Arial,sans-serif" font-size="22" font-weight="bold"><text x="55" y="104">KAIRĖ RANKA</text><text x="55" y="130" font-weight="normal" font-size="18">tiesiama virš galvos</text><text x="713" y="477" text-anchor="end">DEŠINĖ KOJA</text><text x="713" y="502" text-anchor="end" font-weight="normal" font-size="18">tiesiama pirmyn</text><text x="384" y="543" font-size="19" text-anchor="middle" font-weight="normal">Grįžk į pradžią ir sukeisk puses.</text></g>
+<g stroke="#125778" stroke-width="5" fill="none" marker-end="url(#ar)" stroke-linecap="round"><path d="M180 145L79 145"/><path d="M525 402L660 402"/></g>
+</svg>

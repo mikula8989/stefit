@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="576" viewBox="0 0 768 576">
+<defs><marker id="ar" markerWidth="6" markerHeight="6" refX="8" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#145c80"/></marker></defs><rect width="768" height="576" fill="#d5ecf8"/>
+<text x="384" y="54" font-family="Arial,sans-serif" font-size="25" font-weight="bold" text-anchor="middle" fill="#173f59">Figure Four – tempimo padėtis</text>
+<ellipse cx="390" cy="406" rx="290" ry="23" fill="#b4ccd9"/>
+<g stroke="#344b5a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<!-- supporting thigh and bent lower leg; supporting foot is raised off mat -->
+<path d="M405 344 Q397 307 378 271 L345 214 Q335 195 345 177 Q357 160 377 165 Q395 170 407 194 L446 274 Q463 314 457 353Z" fill="#f3bb93"/>
+<path d="M348 180 Q359 162 380 165 Q410 169 439 180 L535 196 Q551 198 553 213 Q550 228 534 229 L437 219 Q402 219 369 207 Q349 199 348 180Z" fill="#f5c29a"/>
+<path d="M532 197 Q544 186 548 169 Q554 158 567 164 Q581 171 579 186 L574 215 Q570 232 553 232 L534 229Z" fill="#f9fcff"/>
+<path d="M405 344 Q398 319 386 291 L437 264 Q459 307 458 350Z" fill="#23435d"/>
+<!-- far arm reaching behind supporting thigh -->
+<path d="M232 314 Q246 285 274 265 L344 234 Q354 230 361 240 Q368 251 356 258 L301 290 Q286 309 263 335Z" fill="#e6a980"/>
+<!-- head, neck, body -->
+<path d="M178 340 L212 333 227 378 193 391 173 376Z" fill="#eeb68c"/>
+<path d="M135 323 Q165 316 182 336 Q199 347 197 369 Q196 392 172 402 Q147 414 121 397 Q98 380 103 351 Q108 331 135 323Z" fill="#f5c19b"/>
+<path d="M132 323 Q109 328 103 349 Q98 375 117 394 Q128 406 147 405 Q131 393 130 378 Q113 369 125 356 Q135 348 153 346 Q164 337 172 331 Q150 319 132 323Z" fill="#5a4034"/>
+<path d="M215 330 Q253 315 296 325 Q339 338 377 332 L414 330 Q442 329 452 356 L452 383 Q446 400 421 404 L369 401 Q332 390 285 399 L232 399 Q208 396 203 374 Q199 349 215 330Z" fill="#179bc9"/>
+<path d="M378 332 Q414 325 441 338 Q463 350 467 370 Q464 392 443 404 L369 401 Q381 366 378 332Z" fill="#244561"/>
+<!-- crossed leg: knee points away, ankle lies on the other thigh above knee -->
+<path d="M425 353 Q459 326 489 297 L514 274 Q530 256 524 240 Q516 220 496 223 Q475 228 457 245 L393 300 Q373 322 382 345 Q391 369 425 353Z" fill="#f2b68b"/>
+<path d="M423 354 Q454 330 475 310 L438 266 Q415 280 394 302 Q377 323 384 346 Q394 367 423 354Z" fill="#23415b"/>
+<path d="M503 225 Q525 222 531 240 Q536 256 522 268 Q509 279 492 270 L390 208 Q378 201 384 185 Q391 172 404 180 L491 227 Q497 225 503 225Z" fill="#f6bf95"/>
+<path d="M388 183 Q379 176 375 163 Q370 154 358 154 Q345 155 343 168 Q343 182 358 196 L379 209 Q391 214 401 204 Q404 195 388 183Z" fill="#f9fbfc"/>
+<!-- near arm encircles behind support thigh; hands meet at back of thigh -->
+<path d="M222 356 Q238 343 254 352 Q265 360 281 365 Q304 370 320 350 L355 272 Q361 258 370 264 Q383 269 377 283 L350 364 Q337 393 306 399 Q271 404 238 388 Q211 375 222 356Z" fill="#f7c29a"/>
+<path d="M355 272 L358 253 Q361 243 371 243 Q378 243 379 249 L376 255 L386 249 Q395 249 398 255 Q400 262 392 267 L380 280 Q367 288 359 280Z" fill="#f7c29a"/>
+<path d="M354 245 Q360 237 370 238 L380 242 Q386 245 385 252 Q385 258 377 258 L369 255 Q359 261 351 257Z" fill="#e8ab83"/>
+</g>
+<g fill="#173f59" font-family="Arial,sans-serif"><text x="384" y="107" text-anchor="middle" font-size="22" font-weight="bold">Čiurna ant priešingos šlaunies</text><text x="384" y="475" text-anchor="middle" font-size="22" font-weight="bold">Suimk atraminę šlaunį iš galo</text><text x="384" y="507" text-anchor="middle" font-size="20">Švelniai trauk kelį link krūtinės.</text></g>
+<g fill="none" stroke="#145c80" stroke-width="5" marker-end="url(#ar)" stroke-linecap="round"><path d="M320 135Q278 161 284 209"/><path d="M383 125L380 155"/><path d="M409 442Q427 400 390 287"/></g>
+</svg>
