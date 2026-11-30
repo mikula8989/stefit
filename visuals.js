@@ -1,4 +1,4 @@
-/* v18: all active exercise artwork is local color anatomical illustration */
+/* v19: reviewed movement pairs and corrected technique cues; remaining illustrations pending */
 const EXERCISE_MEDIA={
   "Stationary Bike / Elliptical": {
     "images": [
@@ -9,10 +9,11 @@ const EXERCISE_MEDIA={
   },
   "Standing Leg Swings": {
     "images": [
-      "./assets/exercises/v12/leg-swing-front-to-back-peak.webp"
+      "./assets/exercises/v19/leg-swings.svg"
     ],
     "source": "RepDB",
-    "ref": "https://exercise-dataset.com/exercise/leg-swing-front-to-back/"
+    "ref": "https://exercise-dataset.com/exercise/leg-swing-front-to-back/",
+    "note": "Koją kontroliuojamai judink atgal ir pirmyn; laikykis atramos."
   },
   "Bodyweight Squats": {
     "images": [
@@ -45,17 +46,19 @@ const EXERCISE_MEDIA={
   },
   "Assisted Pull-ups / Lat Pulldown": {
     "images": [
-      "./assets/exercises/v12/assisted-pull-ups-peak.webp"
+      "./assets/exercises/v19/lat-pulldown-start.webp"
     ],
     "source": "RepDB",
-    "ref": "https://exercise-dataset.com/exercise/assisted-pull-ups/"
+    "ref": "https://exercise-dataset.com/exercise/lat-pulldown/",
+    "note": "Pavaizduota Lat Pulldown alternatyva iš nugaros: sėdėk veidu į treniruoklį, rankeną trauk link krūtinės. Assisted pull-up atliekamas atsiklaupus ant judančios atramos, taip pat veidu į treniruoklį."
   },
   "Machine Chest Press": {
     "images": [
       "./assets/exercises/v12/chest-press-machine-peak.webp"
     ],
     "source": "RepDB",
-    "ref": "https://exercise-dataset.com/exercise/chest-press-machine/"
+    "ref": "https://www.technogym.com/en-CA/stories/training-with-the-chest-press-machine/",
+    "note": "Sureguliuok sėdynę, kad rankenos būtų krūtinės vidurio aukštyje. Nugara prie atlošo; stumk rankenas pirmyn. Iliustracijoje treniruoklio konstrukcija supaprastinta; reikalingas tikslesnis vaizdas."
   },
   "Rotary Torso Machine": {
     "images": [
@@ -124,11 +127,11 @@ const EXERCISE_MEDIA={
   },
   "90/90 Hip Switches": {
     "images": [
-      "./assets/exercises/v12/90-90-switch-start.webp",
-      "./assets/exercises/v12/90-90-switch-peak.webp"
+      "./assets/exercises/v19/hip-switches.svg"
     ],
     "source": "RepDB",
-    "ref": "https://exercise-dataset.com/exercise/90-90-switch/"
+    "ref": "https://exercise-dataset.com/exercise/90-90-switch/",
+    "note": "Abu judesio galai vienoje iliustracijoje; keisk puses lėtai."
   },
   "World’s Greatest Stretch": {
     "images": [
@@ -171,10 +174,11 @@ const EXERCISE_MEDIA={
   },
   "Dead Bug": {
     "images": [
-      "./assets/exercises/v12/dead-bug-peak.webp"
+      "./assets/exercises/v19/dead-bug-start.webp"
     ],
     "source": "RepDB",
-    "ref": "https://exercise-dataset.com/exercise/dead-bug/"
+    "ref": "https://www.healthline.com/health/exercise-fitness/dead-bug-exercise",
+    "note": "Rodoma pradinė padėtis. Tiesk KAIRĘ ranką ir DEŠINĘ koją; grįžk ir keisk puses."
   },
   "Side Plank": {
     "images": [
@@ -305,11 +309,11 @@ const EXERCISE_MEDIA={
   },
   "Downward Dog to Upward Dog Flow": {
     "images": [
-      "./assets/exercises/v12/downward-dog-to-upward-dog-start.webp",
-      "./assets/exercises/39.webp"
+      "./assets/exercises/v19/dog-flow.svg"
     ],
     "source": "RepDB",
-    "ref": "https://exercise-dataset.com/exercise/downward-dog-to-upward-dog/"
+    "ref": "https://exercise-dataset.com/exercise/downward-dog-to-upward-dog/",
+    "note": "Abi pozos vienoje iliustracijoje."
   },
   "Reverse Crunch": {
     "images": [
@@ -396,8 +400,8 @@ const EXERCISE_MEDIA={
       "./assets/exercises/generated/supine-windshield-wipers.webp"
     ],
     "source": "STEFIT originali iliustracija",
-    "ref": "https://centenoschultz.com/degenerative-disc-disease-exercises/",
-    "note": "Sulenk kelius, pėdos ant grindų, pečiai lieka ant kilimėlio."
+    "ref": "https://www.strengthlog.com/lying-windshield-wiper-with-bent-knees/",
+    "note": "Šiai atsigavimo programai skirtas lengvesnis variantas: sulenkti keliai, pėdos ant grindų. Pakeltos tiesios kojos – sunkesnė jėgos variacija."
   },
   "Supine Figure Four Stretch": {
     "images": [
@@ -405,7 +409,7 @@ const EXERCISE_MEDIA={
     ],
     "source": "STEFIT originali iliustracija",
     "ref": "https://orthop.washington.edu/patient-care/articles/sports/stretching-exercises-lower-limbs-and-back.html",
-    "note": "Pavaizduota sukryžiuotų kojų padėtis. Rankomis suimk atraminę šlaunį ir švelniai pritrauk."
+    "note": "Gulėdama ant nugaros dešinę čiurną uždėk ant kairės šlaunies virš kelio. Abiem rankomis suimk kairės šlaunies galą ir trauk ją link krūtinės. Keisk pusę."
   },
   "Happy Baby Pose": {
     "images": [

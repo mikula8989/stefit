@@ -64,3 +64,12 @@ RepDB attribution: [Exercise data by RepDB (repdb.co)](https://repdb.co/).
 - Sphinx Pose: RepDB — ./assets/exercises/55.webp
 - Legs Up the Wall: STEFIT originali iliustracija — ./assets/exercises/generated/legs-up-the-wall.webp
 - Kardio: RepDB — ./assets/exercises/v12/stationary-bike-main.webp
+
+## V19 review pass
+
+- Standing Leg Swings, 90/90 Hip Switches, Downward Dog to Upward Dog Flow: both library poses are displayed in a single SVG container, with source image pixels unmodified.
+- Assisted Pull-ups / Lat Pulldown: rear-view Lat Pulldown start position, not the kneeling assisted pull-up; remaining assisted pull-up illustration pending.
+- Dead Bug: inaccurate end position removed; correct starting position and explicit opposite-limb cue; new end position pending.
+- Chest Press: manufacturer technique reference and cue updated; replacement illustration pending.
+- Windshield Wipers: bent-knee recovery variation intentionally retained; straight-leg version is more demanding.
+- Other requested style and technique fixes remain open; no mismatched new drawings were accepted.
