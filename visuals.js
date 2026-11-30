@@ -1,4 +1,4 @@
-/* v13: consistent blue exercise illustrations where matching references exist */
+/* v14: inspected original illustrations with local assets */
 const EXERCISE_MEDIA={
   "Stationary Bike / Elliptical": {
     "images": [
@@ -37,14 +37,11 @@ const EXERCISE_MEDIA={
   },
   "Arm Circles": {
     "images": [
-      "https://wellnessed.com/wp-content/uploads/2021/12/arm-circles-dynamic-warm-up-exercise.png"
+      "./assets/exercises/generated/arm-circles.webp"
     ],
-    "source": "Internetinis atlikimo pavyzdys",
+    "source": "STEFIT originali iliustracija",
     "ref": "https://wellnessed.com/warm-up-exercises/",
-    "fallback": [
-      "./assets/exercises/v12/arm-circles-start.webp",
-      "./assets/exercises/05.webp"
-    ]
+    "note": "Rankas suk per petį, abiem kryptimis."
   },
   "Assisted Pull-ups / Lat Pulldown": {
     "images": [
@@ -119,11 +116,11 @@ const EXERCISE_MEDIA={
   },
   "Cat-Cow": {
     "images": [
-      "./assets/exercises/v12/cat-cow-start.webp",
-      "./assets/exercises/16.webp"
+      "./assets/exercises/generated/cat-cow.webp"
     ],
-    "source": "Exercise Images (CC0)",
-    "ref": "https://github.com/MarvinNazari/exercise-images/tree/main/images/cat-cow"
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://www.nasm.org/resource-center/exercise-library/",
+    "note": "Pakaitomis švelniai įgaubk ir suapvalink nugarą."
   },
   "90/90 Hip Switches": {
     "images": [
@@ -142,31 +139,35 @@ const EXERCISE_MEDIA={
   },
   "Adductor Rockbacks": {
     "images": [
-      "./assets/exercises/19.webp"
+      "./assets/exercises/generated/adductor-rockbacks.webp"
     ],
-    "source": "Exercise Images (CC0)",
-    "ref": "https://github.com/MarvinNazari/exercise-images/tree/main/images/adductor-rock-backs"
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://www.physioprint.org/en/exercise/adductor-rock-back",
+    "note": "Dubenį stumk link kulno ir grįžk."
   },
   "Active Hamstring Stretch": {
     "images": [
-      "./assets/exercises/20.jpg"
+      "./assets/exercises/generated/active-hamstring-stretch.webp"
     ],
-    "source": "Free Exercise DB",
-    "ref": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/90_90_Hamstring"
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://leedscommunityhealthcare.nhs.uk/our-services-a-z/physiotherapy-ican/physiotherapy-exercises-ican-physio/",
+    "note": "Laikyk šlaunį ir pakaitomis tiesk bei sulenk kelį."
   },
   "Wall Slides": {
     "images": [
-      "./assets/exercises/21.webp"
+      "./assets/exercises/generated/wall-slides.webp"
     ],
-    "source": "Workout App",
-    "ref": "https://github.com/mikula8989/workout-app/blob/main/assets/exercises/wall_slides.webp"
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://sportsrehab.ucsf.edu/content/shoulder-mobile",
+    "note": "Nuo parodytos W padėties slink rankomis aukštyn ir žemyn."
   },
   "Open Book Rotations": {
     "images": [
-      "./assets/exercises/22.webp"
+      "./assets/exercises/generated/open-book-rotations.webp"
     ],
-    "source": "Workout App",
-    "ref": "https://github.com/mikula8989/workout-app/blob/main/assets/exercises/open_book.webp"
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://homephysiotherapyexercises.com/home-exercises-for-shoulder-strengthening/",
+    "note": "Keliai lieka kartu, suk krūtinės ląstą."
   },
   "Dead Bug": {
     "images": [
@@ -191,14 +192,11 @@ const EXERCISE_MEDIA={
   },
   "Single Leg Balance & Reach": {
     "images": [
-      "https://www.mensjournal.com/.image/c_fill%2Cw_1080%2Ch_920%2Cg_faces%3Acenter/MTk2MTM3MTQ4OTE3ODE4ODg1/reach.jpg"
+      "./assets/exercises/generated/single-leg-balance-reach.webp"
     ],
-    "source": "Internetinis atlikimo pavyzdys",
-    "ref": "https://www.mensjournal.com/health-fitness/best-bodyweight-exercises-to-do-on-vacation-mens-journal",
-    "fallback": [
-      "./assets/exercises/57.webp"
-    ],
-    "note": "Atlik be hantelio."
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://www.ohio.edu/wellworks/movement-library",
+    "note": "Siek pirmyn, stovėdama ant vienos kojos."
   },
   "Standing Elevated Hamstring Stretch": {
     "images": [
@@ -209,29 +207,27 @@ const EXERCISE_MEDIA={
   },
   "Knee-to-Wall Ankle Mobilization": {
     "images": [
-      "./assets/exercises/27.webp"
+      "./assets/exercises/generated/knee-to-wall-ankle-mobilization.webp"
     ],
-    "source": "Workout App",
-    "ref": "https://github.com/mikula8989/workout-app/blob/main/assets/exercises/ankle_rocks.webp"
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://physiowinnipeg.com/exercise-library/",
+    "note": "Priekinės pėdos kulnas lieka ant grindų."
   },
   "Quadruped Hip CARs": {
     "images": [
-      "https://s3assets.skimble.com/assets/1756691/image_iphone.jpg"
+      "./assets/exercises/generated/quadruped-hip-cars.webp"
     ],
-    "source": "Internetinis atlikimo pavyzdys",
+    "source": "STEFIT originali iliustracija",
     "ref": "https://www.skimble.com/exercises/44209-quadruped-hip-car-how-to-do-exercise",
-    "fallback": [
-      "./assets/exercises/58.webp"
-    ],
-    "note": "Suk visą ratą, ne tik kelk kelį į šoną."
+    "note": "Vaizdas rodo vieną rato fazę; suk klubą per visą patogią amplitudę."
   },
   "Prone Thoracic Extension": {
     "images": [
-      "https://fs-thb03.getcourse.ru/fileservice/file/thumbnail/h/ad451b780dc7f05b42ecaafd131ff7d7.jpg/s/s1200x/a/75350/sc/376"
+      "./assets/exercises/generated/prone-thoracic-extension.webp"
     ],
-    "source": "Internetinis atlikimo pavyzdys",
+    "source": "STEFIT originali iliustracija",
     "ref": "https://theprehabguys.com/vimeo-video/prone-thoracic-extension-hands-behind-head/",
-    "fallback": []
+    "note": "Krūtinę pakelk tik šiek tiek; neperlenk juosmens."
   },
   "Half-Kneeling Hip Flexor Stretch": {
     "images": [
@@ -282,14 +278,11 @@ const EXERCISE_MEDIA={
   },
   "Supported Cossack Squats": {
     "images": [
-      "https://tommorrison.uk/storage/HOgc2n4IeZ9bT62DKEyJWhUTa3lPtnMG3HorSHE5.jpeg"
+      "./assets/exercises/generated/supported-cossack-squats.webp"
     ],
-    "source": "Internetinis atlikimo pavyzdys",
+    "source": "STEFIT originali iliustracija",
     "ref": "https://tommorrison.uk/blog/the-best-way-to-increase-your-flexibility",
-    "fallback": [
-      "./assets/exercises/v12/cossack-squat-peak.webp"
-    ],
-    "note": "Laikykis stabilios atramos."
+    "note": "Laikykis stabilios atramos, svorį perkelk ant sulenktos kojos."
   },
   "Hamstring Sweeps": {
     "images": [
@@ -307,11 +300,11 @@ const EXERCISE_MEDIA={
   },
   "Shoulder CARs": {
     "images": [
-      "https://images.squarespace-cdn.com/content/v1/57e06e9ce4fcb52ffb9fb035/13d45019-071e-42cd-840f-7d052d0b4797/FRC-Stretch.jpg"
+      "./assets/exercises/generated/shoulder-cars.webp"
     ],
-    "source": "Internetinis atlikimo pavyzdys",
-    "ref": "https://www.thegapphysio.com.au/cars-blog",
-    "fallback": []
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://www.physioprint.org/en/exercise/shoulder-controlled-articular-rotations",
+    "note": "Lėtai suk ranką pirmyn, virš galvos, atgal ir žemyn, nejudindama liemens."
   },
   "Downward Dog to Upward Dog Flow": {
     "images": [
@@ -348,11 +341,11 @@ const EXERCISE_MEDIA={
   },
   "Pilates Swimming": {
     "images": [
-      "https://suckhoedoisong.qltns.mediacdn.vn/324455921873985536/2024/8/19/boi-tai-cho-17240396121441902694519.jpg"
+      "./assets/exercises/generated/pilates-swimming.webp"
     ],
-    "source": "Internetinis atlikimo pavyzdys",
-    "ref": "https://suckhoedoisong.vn/bai-tap-pilates-tieu-mo-va-giup-vong-2-thon-gon-169240819110016669.htm",
-    "fallback": []
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://fisioterapiauniversal.com/en/herramientas/planes/",
+    "note": "Pakaitomis kelk priešingą ranką ir koją, maža amplitude."
   },
   "Seated Single Leg Hamstring Stretch": {
     "images": [
@@ -405,11 +398,11 @@ const EXERCISE_MEDIA={
   },
   "Supine Windshield Wipers": {
     "images": [
-      "https://centenoschultz.com/wp-content/uploads/degenerative-disc-disease-exercises-lower-trunk-rotation-exercise.png"
+      "./assets/exercises/generated/supine-windshield-wipers.webp"
     ],
-    "source": "Internetinis atlikimo pavyzdys",
+    "source": "STEFIT originali iliustracija",
     "ref": "https://centenoschultz.com/degenerative-disc-disease-exercises/",
-    "fallback": []
+    "note": "Sulenk kelius, pėdos ant grindų, pečiai lieka ant kilimėlio."
   },
   "Supine Figure Four Stretch": {
     "images": [
@@ -441,11 +434,11 @@ const EXERCISE_MEDIA={
   },
   "Legs Up the Wall": {
     "images": [
-      "./assets/exercises/56.webp"
+      "./assets/exercises/generated/legs-up-the-wall.webp"
     ],
-    "source": "RepDB",
-    "ref": "https://github.com/RepDB/exercise-dataset/blob/main/images/flat/legs-up-the-wall-main.webp",
-    "note": "Iliustracijoje siena nepavaizduota; kojas atremk į sieną."
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://www.everydayyoga.com/blogs/guides/how-to-do-legs-up-the-wall-in-yoga",
+    "note": "Kojos remiasi į sieną; atpalaiduok liemenį."
   },
   "Kardio": {
     "images": [
