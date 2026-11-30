@@ -1,4 +1,4 @@
-/* v14: inspected original illustrations with local assets */
+/* v15: original and matching blue exercise illustrations */
 const EXERCISE_MEDIA={
   "Stationary Bike / Elliptical": {
     "images": [
@@ -59,11 +59,11 @@ const EXERCISE_MEDIA={
   },
   "Rotary Torso Machine": {
     "images": [
-      "https://strengthwarehouseusa.com/cdn/shop/products/MuscleDFitnessMDE-18EliteLineRotaryTorsoMiddle4.jpg?v=1643540360&width=1000"
+      "./assets/exercises/generated/rotary-torso-machine.webp"
     ],
-    "source": "Internetinis atlikimo pavyzdys",
-    "ref": "https://strengthwarehouseusa.com/products/muscle-d-fitness-mde-18-rotary-torso",
-    "fallback": []
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://www.technogym.com/en-INT/product/selection-900-rotary-torso_MNYP.html",
+    "note": "Paveiksle parodyta sėdėjimo ir rankų padėtis; konkretaus treniruoklio padus bei judesio kryptį nustatyk pagal jo instrukciją."
   },
   "Dynamic Reverse Lunges": {
     "images": [
@@ -260,14 +260,11 @@ const EXERCISE_MEDIA={
   },
   "Child’s Pose with Side Reach": {
     "images": [
-      "https://images.squarespace-cdn.com/content/v1/5e1de9bd85d6d83067c217ae/1629733630387-5RS7HCQS6PMFGJ1YVA82/2.png"
+      "./assets/exercises/generated/child-side-reach.webp"
     ],
-    "source": "Internetinis atlikimo pavyzdys",
-    "ref": "https://www.bfreeyogaaustin.com/blog/69dyu9m9dtsgxuliffy5qsfajj1287",
-    "fallback": [
-      "./assets/exercises/v12/childs-pose-main.webp"
-    ],
-    "note": "Abi rankas perkelk į tą pačią pusę."
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://theprehabguys.com/vimeo-video/childs-pose-sideways-reach/",
+    "note": "Abi rankas slink ta pačia kryptimi; dubuo lieka ant kulnų."
   },
   "Downward Dog": {
     "images": [
@@ -323,14 +320,11 @@ const EXERCISE_MEDIA={
   },
   "Bear Plank Shoulder Taps": {
     "images": [
-      "https://gomarathon.ru/images/sport/core-exercises-3-1.webp"
-    ],
-    "source": "Internetinis atlikimo pavyzdys",
-    "ref": "https://physiowinnipeg.com/exercise-library/",
-    "fallback": [
       "./assets/exercises/v12/bear-plank-hold-main.webp"
     ],
-    "note": "Pakaitomis ranka paliesk priešingą petį."
+    "source": "RepDB",
+    "ref": "https://theprehabguys.com/vimeo-video/bear-position-shoulder-tap/",
+    "note": "Pavaizduota pradinė padėtis. Kelius laikyk ore, pakaitomis paliesk priešingą petį, dubuo stabilus."
   },
   "Supported Hip Airplane": {
     "images": [
@@ -377,10 +371,11 @@ const EXERCISE_MEDIA={
   },
   "Standing Calf Stretch": {
     "images": [
-      "./assets/exercises/48.webp"
+      "./assets/exercises/generated/calf-stretch.webp"
     ],
-    "source": "Exercise Images (CC0)",
-    "ref": "https://github.com/MarvinNazari/exercise-images/tree/main/images/wall-calf-stretch"
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848",
+    "note": "Galinė koja tiesi, jos kulnas ant grindų. Rankos atremtos į sieną."
   },
   "Standing Side Bend Stretch": {
     "images": [
@@ -406,10 +401,11 @@ const EXERCISE_MEDIA={
   },
   "Supine Figure Four Stretch": {
     "images": [
-      "./assets/exercises/52.webp"
+      "./assets/exercises/generated/figure-four.webp"
     ],
-    "source": "Exercise Images (CC0)",
-    "ref": "https://github.com/MarvinNazari/exercise-images/tree/main/images/figure-four-stretch"
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://orthop.washington.edu/patient-care/articles/sports/stretching-exercises-lower-limbs-and-back.html",
+    "note": "Pavaizduota sukryžiuotų kojų padėtis. Rankomis suimk atraminę šlaunį ir švelniai pritrauk."
   },
   "Happy Baby Pose": {
     "images": [

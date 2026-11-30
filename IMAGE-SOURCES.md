@@ -1,6 +1,6 @@
-# STEFIT exercise media V14
+# STEFIT exercise media V15
 
-RepDB: [Exercise data by RepDB (repdb.co)](https://repdb.co/). Original generated images have been cropped to 480 × 360, visually reviewed for recognizable pose, and uploaded as verified WebP blobs. Illustrations are educational, not clinician-certified. Remaining other styles have not been replaced by unrelated poses.
+RepDB: [Exercise data by RepDB (repdb.co)](https://repdb.co/). Original generated images have been cropped to 480 × 360, visually reviewed for recognizable pose, and uploaded as verified WebP blobs. Some dynamic movements show only a setup or one phase, explicitly noted. Illustrations are educational, not clinician-certified. Remaining other styles have not been replaced by unrelated poses. A second independent reference review is not complete for every exercise.
 
 | Exercise | Source | Reference | Image | Cue |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@ RepDB: [Exercise data by RepDB (repdb.co)](https://repdb.co/). Original generate
 | Arm Circles | STEFIT originali iliustracija | [Reference](https://wellnessed.com/warm-up-exercises/) | ./assets/exercises/generated/arm-circles.webp | Rankas suk per petį, abiem kryptimis. |
 | Assisted Pull-ups / Lat Pulldown | RepDB | [Reference](https://exercise-dataset.com/exercise/assisted-pull-ups/) | ./assets/exercises/v12/assisted-pull-ups-peak.webp |  |
 | Machine Chest Press | RepDB | [Reference](https://exercise-dataset.com/exercise/chest-press-machine/) | ./assets/exercises/v12/chest-press-machine-peak.webp |  |
-| Rotary Torso Machine | Internetinis atlikimo pavyzdys | [Reference](https://strengthwarehouseusa.com/products/muscle-d-fitness-mde-18-rotary-torso) | https://strengthwarehouseusa.com/cdn/shop/products/MuscleDFitnessMDE-18EliteLineRotaryTorsoMiddle4.jpg?v=1643540360&width=1000 |  |
+| Rotary Torso Machine | STEFIT originali iliustracija | [Reference](https://www.technogym.com/en-INT/product/selection-900-rotary-torso_MNYP.html) | ./assets/exercises/generated/rotary-torso-machine.webp | Paveiksle parodyta sėdėjimo ir rankų padėtis; konkretaus treniruoklio padus bei judesio kryptį nustatyk pagal jo instrukciją. |
 | Dynamic Reverse Lunges | RepDB | [Reference](https://exercise-dataset.com/exercise/bodyweight-reverse-lunge/) | ./assets/exercises/v12/bodyweight-reverse-lunge-peak.webp |  |
 | Bodyweight Good Mornings | RepDB | [Reference](https://exercise-dataset.com/exercise/bodyweight-good-morning/) | ./assets/exercises/v12/bodyweight-good-morning-peak.webp |  |
 | Dumbbell Reverse Lunges | RepDB | [Reference](https://exercise-dataset.com/exercise/reverse-lunge/) | ./assets/exercises/v12/reverse-lunge-peak.webp |  |
@@ -39,7 +39,7 @@ RepDB: [Exercise data by RepDB (repdb.co)](https://repdb.co/). Original generate
 | Supine Hamstring Stretch | RepDB | [Reference](https://github.com/RepDB/exercise-dataset/blob/main/images/flat/banded-hamstring-stretch-main.webp) | ./assets/exercises/30.webp | Galvą palik ant kilimėlio; naudok rankšluostį ar diržą. |
 | Butterfly Stretch | RepDB | [Reference](https://exercise-dataset.com/exercise/butterfly-stretch/) | ./assets/exercises/v12/butterfly-stretch-main.webp |  |
 | Doorway Chest Stretch | Exercise Images (CC0) | [Reference](https://github.com/MarvinNazari/exercise-images/tree/main/images/doorway-chest-stretch) | ./assets/exercises/32.webp |  |
-| Child’s Pose with Side Reach | Internetinis atlikimo pavyzdys | [Reference](https://www.bfreeyogaaustin.com/blog/69dyu9m9dtsgxuliffy5qsfajj1287) | https://images.squarespace-cdn.com/content/v1/5e1de9bd85d6d83067c217ae/1629733630387-5RS7HCQS6PMFGJ1YVA82/2.png | Abi rankas perkelk į tą pačią pusę. |
+| Child’s Pose with Side Reach | STEFIT originali iliustracija | [Reference](https://theprehabguys.com/vimeo-video/childs-pose-sideways-reach/) | ./assets/exercises/generated/child-side-reach.webp | Abi rankas slink ta pačia kryptimi; dubuo lieka ant kulnų. |
 | Downward Dog | RepDB | [Reference](https://exercise-dataset.com/exercise/downward-dog/) | ./assets/exercises/v12/downward-dog-main.webp |  |
 | Supported Cossack Squats | STEFIT originali iliustracija | [Reference](https://tommorrison.uk/blog/the-best-way-to-increase-your-flexibility) | ./assets/exercises/generated/supported-cossack-squats.webp | Laikykis stabilios atramos, svorį perkelk ant sulenktos kojos. |
 | Hamstring Sweeps | Workout App | [Reference](https://github.com/mikula8989/workout-app/blob/main/assets/exercises/hamstring_sweeps.webp) | ./assets/exercises/36.webp |  |
@@ -47,18 +47,18 @@ RepDB: [Exercise data by RepDB (repdb.co)](https://repdb.co/). Original generate
 | Shoulder CARs | STEFIT originali iliustracija | [Reference](https://www.physioprint.org/en/exercise/shoulder-controlled-articular-rotations) | ./assets/exercises/generated/shoulder-cars.webp | Lėtai suk ranką pirmyn, virš galvos, atgal ir žemyn, nejudindama liemens. |
 | Downward Dog to Upward Dog Flow | RepDB | [Reference](https://exercise-dataset.com/exercise/downward-dog-to-upward-dog/) | ./assets/exercises/v12/downward-dog-to-upward-dog-start.webp, ./assets/exercises/39.webp |  |
 | Reverse Crunch | RepDB | [Reference](https://exercise-dataset.com/exercise/reverse-crunches/) | ./assets/exercises/v12/reverse-crunches-peak.webp |  |
-| Bear Plank Shoulder Taps | Internetinis atlikimo pavyzdys | [Reference](https://physiowinnipeg.com/exercise-library/) | https://gomarathon.ru/images/sport/core-exercises-3-1.webp | Pakaitomis ranka paliesk priešingą petį. |
+| Bear Plank Shoulder Taps | RepDB | [Reference](https://theprehabguys.com/vimeo-video/bear-position-shoulder-tap/) | ./assets/exercises/v12/bear-plank-hold-main.webp | Pavaizduota pradinė padėtis. Kelius laikyk ore, pakaitomis paliesk priešingą petį, dubuo stabilus. |
 | Supported Hip Airplane | Workout App | [Reference](https://github.com/mikula8989/workout-app/blob/main/assets/exercises/hip_airplanes.webp) | ./assets/exercises/42.webp |  |
 | Pilates Swimming | STEFIT originali iliustracija | [Reference](https://fisioterapiauniversal.com/en/herramientas/planes/) | ./assets/exercises/generated/pilates-swimming.webp | Pakaitomis kelk priešingą ranką ir koją, maža amplitude. |
 | Seated Single Leg Hamstring Stretch | RepDB | [Reference](https://exercise-dataset.com/exercise/head-to-knee-pose/) | ./assets/exercises/v12/head-to-knee-pose-main.webp |  |
 | Half Split Stretch | RepDB | [Reference](https://exercise-dataset.com/exercise/low-lunge-to-half-split/) | ./assets/exercises/45.webp |  |
 | Standing Quad Stretch | RepDB | [Reference](https://exercise-dataset.com/exercise/standing-quad-stretch/) | ./assets/exercises/v12/standing-quad-stretch-main.webp |  |
 | Pigeon Stretch | RepDB | [Reference](https://exercise-dataset.com/exercise/pigeon-stretch/) | ./assets/exercises/v12/pigeon-stretch-main.webp |  |
-| Standing Calf Stretch | Exercise Images (CC0) | [Reference](https://github.com/MarvinNazari/exercise-images/tree/main/images/wall-calf-stretch) | ./assets/exercises/48.webp |  |
+| Standing Calf Stretch | STEFIT originali iliustracija | [Reference](https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848) | ./assets/exercises/generated/calf-stretch.webp | Galinė koja tiesi, jos kulnas ant grindų. Rankos atremtos į sieną. |
 | Standing Side Bend Stretch | RepDB | [Reference](https://exercise-dataset.com/exercise/standing-side-bend/) | ./assets/exercises/v12/standing-side-bend-main.webp |  |
 | Diaphragmatic Breathing | Workout App | [Reference](https://github.com/mikula8989/workout-app/blob/main/assets/exercises/breathing.webp) | ./assets/exercises/50.webp |  |
 | Supine Windshield Wipers | STEFIT originali iliustracija | [Reference](https://centenoschultz.com/degenerative-disc-disease-exercises/) | ./assets/exercises/generated/supine-windshield-wipers.webp | Sulenk kelius, pėdos ant grindų, pečiai lieka ant kilimėlio. |
-| Supine Figure Four Stretch | Exercise Images (CC0) | [Reference](https://github.com/MarvinNazari/exercise-images/tree/main/images/figure-four-stretch) | ./assets/exercises/52.webp |  |
+| Supine Figure Four Stretch | STEFIT originali iliustracija | [Reference](https://orthop.washington.edu/patient-care/articles/sports/stretching-exercises-lower-limbs-and-back.html) | ./assets/exercises/generated/figure-four.webp | Pavaizduota sukryžiuotų kojų padėtis. Rankomis suimk atraminę šlaunį ir švelniai pritrauk. |
 | Happy Baby Pose | RepDB | [Reference](https://exercise-dataset.com/exercise/happy-baby/) | ./assets/exercises/53.webp |  |
 | Puppy Pose | RepDB | [Reference](https://exercise-dataset.com/exercise/puppy-pose/) | ./assets/exercises/54.webp |  |
 | Sphinx Pose | RepDB | [Reference](https://exercise-dataset.com/exercise/sphinx-pose/) | ./assets/exercises/55.webp |  |
