@@ -1,4 +1,4 @@
-/* v12: sourced demonstration images; no synthetic stick figures */
+/* v13: consistent blue exercise illustrations where matching references exist */
 const EXERCISE_MEDIA={
   "Stationary Bike / Elliptical": {
     "images": [
@@ -242,14 +242,11 @@ const EXERCISE_MEDIA={
   },
   "Supine Hamstring Stretch": {
     "images": [
-      "https://images.squarespace-cdn.com/content/v1/670dbf05046f4e0324f0553e/f9a8d4d0-ec6a-4af2-a1b9-c495ef91fe7b/hamstring-stretch.png?format=750w"
-    ],
-    "source": "Internetinis atlikimo pavyzdys",
-    "ref": "https://www.duckerphysio.com.au/blog/stretching-exercises-for-hamstring-tightness",
-    "fallback": [
       "./assets/exercises/30.webp"
     ],
-    "note": "Galvą palik ant kilimėlio."
+    "source": "RepDB",
+    "ref": "https://github.com/RepDB/exercise-dataset/blob/main/images/flat/banded-hamstring-stretch-main.webp",
+    "note": "Galvą palik ant kilimėlio; naudok rankšluostį ar diržą."
   },
   "Butterfly Stretch": {
     "images": [
@@ -444,13 +441,11 @@ const EXERCISE_MEDIA={
   },
   "Legs Up the Wall": {
     "images": [
-      "https://photos.cdn-outlet.com/yo-images/userfiles/guide/image/yogapose.jpg"
-    ],
-    "source": "Internetinis atlikimo pavyzdys",
-    "ref": "https://www.everydayyoga.com/blogs/guides/how-to-do-legs-up-the-wall-in-yoga",
-    "fallback": [
       "./assets/exercises/56.webp"
-    ]
+    ],
+    "source": "RepDB",
+    "ref": "https://github.com/RepDB/exercise-dataset/blob/main/images/flat/legs-up-the-wall-main.webp",
+    "note": "Iliustracijoje siena nepavaizduota; kojas atremk į sieną."
   },
   "Kardio": {
     "images": [

@@ -64,3 +64,7 @@ All V11 hand-coded human diagrams are replaced. RepDB free-tier in-app illustrat
 | Sphinx Pose | [RepDB](https://exercise-dataset.com/exercise/sphinx-pose/) | ./assets/exercises/55.webp |   |
 | Legs Up the Wall | [Internetinis atlikimo pavyzdys](https://www.everydayyoga.com/blogs/guides/how-to-do-legs-up-the-wall-in-yoga) | Remote photo | ./assets/exercises/56.webp  |
 | Kardio | [RepDB](https://exercise-dataset.com/exercise/stationary-bike/) | ./assets/exercises/v12/stationary-bike-main.webp |   |
+
+## V13 partial update
+
+Supine Hamstring Stretch and Legs Up the Wall use the matching RepDB blue illustrations. The latter does not depict the wall; follow the existing cue. 23 entries still use other styles; they have not been replaced by unrelated poses.
