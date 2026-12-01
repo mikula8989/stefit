@@ -1,4 +1,4 @@
-/* V20: all 24 reviewed entries addressed, including 4 V19 assets. */
+/* V22: GYM A alternatives; existing media preserved. */
 const EXERCISE_MEDIA={
   "Stationary Bike / Elliptical": {
     "images": [
@@ -447,5 +447,83 @@ const EXERCISE_MEDIA={
     ],
     "source": "RepDB",
     "ref": "https://exercise-dataset.com/exercise/stationary-bike/"
+  },
+  "Hack Squat": {
+    "images": [
+      "./assets/exercises/v22/hack-squat-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/hack-squat/"
+  },
+  "Goblet Squat": {
+    "images": [
+      "./assets/exercises/v22/db-goblet-squat-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/db-goblet-squat/"
+  },
+  "Lying Leg Curl": {
+    "images": [
+      "./assets/exercises/v22/leg-curl-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/leg-curl/"
+  },
+  "Swiss Ball Leg Curl": {
+    "images": [
+      "./assets/exercises/v22/ball-leg-curl-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/ball-leg-curl/"
+  },
+  "Lat Pulldown": {
+    "images": [
+      "./assets/exercises/v22/lat-pulldown-start.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/lat-pulldown/"
+  },
+  "Single-Arm Cable Pulldown": {
+    "images": [
+      "./assets/exercises/v22/one-arm-lat-pulldown-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/one-arm-lat-pulldown/"
+  },
+  "Smith Machine Bench Press": {
+    "images": [
+      "./assets/exercises/v22/smith-machine-bench-press-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/smith-machine-bench-press/"
+  },
+  "Dumbbell Bench Press": {
+    "images": [
+      "./assets/exercises/v22/db-bench-press-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/db-bench-press/"
+  },
+  "Cable Torso Rotation": {
+    "images": [
+      "./assets/exercises/v22/cable-torso-rotation.webp"
+    ],
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://seto.fit/exercises/cable-horizontal-woodchop/"
+  },
+  "Dumbbell Woodchop": {
+    "images": [
+      "./assets/exercises/v22/dumbbell-woodchop.webp"
+    ],
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://www.acefitness.org/resources/everyone/exercise-library/108/standing-wood-chop/"
+  },
+  "Assisted Pull-ups": {
+    "images": [
+      "./assets/exercises/v12/assisted-pull-ups-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/assisted-pull-ups/",
+    "note": "Atsiklaupk ant judančios atramos veidu į treniruoklį; trauk alkūnes žemyn."
   }
 };

@@ -46,4 +46,12 @@ body.playing main{padding:8px 14px max(8px,env(safe-area-inset-bottom));max-widt
 .gym-session .gym-block-clock .timer{font-size:clamp(34px,7vh,54px);line-height:1.05}
 .gym-session .controls button{font-size:13px;padding:8px 6px}
 .gym-timing .exercise{gap:12px}.gym-timing .exercise span{white-space:nowrap;font-variant-numeric:tabular-nums}
-</style></head><body><main id="app"></main><nav class="nav" id="nav"><button data-tab="today"><b>☀</b>Šiandien</button><button data-tab="week"><b>▥</b>Savaitė</button><button data-tab="food"><b>◉</b>Maistas</button></nav><div id="modal"></div><script src="data.js?v=21"></script><script src="visuals.js?v=21"></script><script src="app.js?v=21"></script></body></html>
+
+.gym-alt-options{display:grid;gap:8px;margin:12px 0}
+.gym-alt-option{display:grid;grid-template-columns:78px minmax(0,1fr) 18px;gap:10px;align-items:center;width:100%;text-align:left;padding:8px}
+.gym-alt-option img{width:78px;height:70px;object-fit:contain;background:#d6ecf7;border-radius:8px}
+.gym-alt-option span{min-width:0;display:grid;gap:3px}.gym-alt-option small{font-size:11px;opacity:.8}.gym-alt-option b{font-size:14px;line-height:1.2}
+.gym-alt-option.selected{border:2px solid var(--green);box-shadow:0 0 0 1px var(--green)}
+.gym-alt-trigger{font-size:14px;min-height:40px}.gym-timing .exercise b small{display:block;font-weight:400;font-size:11px;opacity:.75}
+.gym-preview-alts h3{margin-top:12px}
+</style></head><body><main id="app"></main><nav class="nav" id="nav"><button data-tab="today"><b>☀</b>Šiandien</button><button data-tab="week"><b>▥</b>Savaitė</button><button data-tab="food"><b>◉</b>Maistas</button></nav><div id="modal"></div><script src="data.js?v=22"></script><script src="visuals.js?v=22"></script><script src="app.js?v=22"></script></body></html>
