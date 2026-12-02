@@ -688,3 +688,7 @@ Object.assign(EXERCISE_MEDIA,{
     "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/lying-knee-raises.svg"
   }
 });
+
+// V30: new Gym B names reuse the matching exercise illustrations.
+EXERCISE_MEDIA['Dumbbell Romanian Deadlift']={...EXERCISE_MEDIA['Barbell / Dumbbell Romanian Deadlift']};
+EXERCISE_MEDIA['Step-ups']={...EXERCISE_MEDIA['Dumbbell Step-ups'],note:'Pavaizduotas variantas su hanteliais; pradėk be svorio, jeigu taip patogiau.'};
