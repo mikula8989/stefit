@@ -621,3 +621,70 @@ const EXERCISE_MEDIA={
     "note": "Atsiklaupk ant judančios atramos veidu į treniruoklį; trauk alkūnes žemyn."
   }
 };
+
+// Two-phase schematic cards for GYM B substitutions.
+Object.assign(EXERCISE_MEDIA,{
+  "Dumbbell Step-ups": {
+    "images": [
+      "./assets/exercises/v29/dumbbell-step-ups.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/dumbbell-step-ups.svg"
+  },
+  "Supported Split Squat": {
+    "images": [
+      "./assets/exercises/v29/supported-split-squat.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/supported-split-squat.svg"
+  },
+  "Cable Pull-through": {
+    "images": [
+      "./assets/exercises/v29/cable-pull-through.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/cable-pull-through.svg"
+  },
+  "Supported Single-Leg RDL": {
+    "images": [
+      "./assets/exercises/v29/supported-single-leg-rdl.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/supported-single-leg-rdl.svg"
+  },
+  "Chest-Supported Dumbbell Row": {
+    "images": [
+      "./assets/exercises/v29/chest-supported-dumbbell-row.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/chest-supported-dumbbell-row.svg"
+  },
+  "Single-Arm Dumbbell Row": {
+    "images": [
+      "./assets/exercises/v29/single-arm-dumbbell-row.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/single-arm-dumbbell-row.svg"
+  },
+  "Seated Dumbbell Shoulder Press": {
+    "images": [
+      "./assets/exercises/v29/seated-dumbbell-shoulder-press.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/seated-dumbbell-shoulder-press.svg"
+  },
+  "Standing Dumbbell Shoulder Press": {
+    "images": [
+      "./assets/exercises/v29/standing-dumbbell-shoulder-press.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/standing-dumbbell-shoulder-press.svg"
+  },
+  "Lying Knee Raises": {
+    "images": [
+      "./assets/exercises/v29/lying-knee-raises.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/lying-knee-raises.svg"
+  }
+});

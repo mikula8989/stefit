@@ -139,3 +139,128 @@ const GYM_A_ALTERNATIVES={
     }
   ]
 };
+
+// GYM B substitutes preserve the current planned slot and session history.
+const GYM_B_ALTERNATIVES={...{
+  "Dumbbell Reverse Lunges": [
+    {
+      "name": "Dumbbell Step-ups",
+      "sets": 2,
+      "reps": "8–10",
+      "side": true,
+      "cue": "Naudok stabilią neaukštą pakylą. Užlipk per visą priekinę pėdą, nesistumk galine koja. Lėtai nulipk.",
+      "kind": "strength",
+      "seconds": 0,
+      "duration": 0,
+      "rest": false
+    },
+    {
+      "name": "Supported Split Squat",
+      "sets": 2,
+      "reps": "8–10",
+      "side": true,
+      "cue": "Stovėk išžergusi kojas pirmyn ir atgal, viena ranka laikykis atramos. Leiskis vertikaliai, priekinį kelį laikyk pėdos kryptimi.",
+      "kind": "strength",
+      "seconds": 0,
+      "duration": 0,
+      "rest": false
+    }
+  ],
+  "Barbell / Dumbbell Romanian Deadlift": [
+    {
+      "name": "Cable Pull-through",
+      "sets": 2,
+      "reps": "10–12",
+      "side": false,
+      "cue": "Stovėk nugara į žemą trosą, rankena tarp kojų. Minkšti keliai, dubenį stumk atgal; atsitiesk per klubus, ne per juosmenį.",
+      "kind": "strength",
+      "seconds": 0,
+      "duration": 0,
+      "rest": false
+    },
+    {
+      "name": "Supported Single-Leg RDL",
+      "sets": 2,
+      "reps": "8–10",
+      "side": true,
+      "cue": "Viena ranka laikykis atramos, kitoje lengvas hantelis. Atraminis kelis minkštas, lenkis per klubą, laisvą koją tiesk atgal. Dubuo tiesus.",
+      "kind": "strength",
+      "seconds": 0,
+      "duration": 0,
+      "rest": false
+    }
+  ],
+  "Seated Cable Row": [
+    {
+      "name": "Chest-Supported Dumbbell Row",
+      "sets": 3,
+      "reps": "10–12",
+      "side": false,
+      "cue": "Krūtine atsigulk ant įstrižo suoliuko, pėdos ant grindų. Trauk hantelius link šonkaulių, pečių nekelk.",
+      "kind": "strength",
+      "seconds": 0,
+      "duration": 0,
+      "rest": false
+    },
+    {
+      "name": "Single-Arm Dumbbell Row",
+      "sets": 3,
+      "reps": "10–12",
+      "side": true,
+      "cue": "Viena ranka atsiremk į stabilų suoliuką, nugara neutrali. Kita ranka trauk hantelį link klubo, nesuk liemens.",
+      "kind": "strength",
+      "seconds": 0,
+      "duration": 0,
+      "rest": false
+    }
+  ],
+  "Machine Shoulder Press": [
+    {
+      "name": "Seated Dumbbell Shoulder Press",
+      "sets": 2,
+      "reps": "10–12",
+      "side": false,
+      "cue": "Sėdėk ant suoliuko su atlošu. Hantelius laikyk pečių aukštyje, spausk aukštyn nesiriečiant per juosmenį.",
+      "kind": "strength",
+      "seconds": 0,
+      "duration": 0,
+      "rest": false
+    },
+    {
+      "name": "Standing Dumbbell Shoulder Press",
+      "sets": 2,
+      "reps": "10–12",
+      "side": false,
+      "cue": "Pėdos klubų plotyje, šonkauliai virš dubens. Lengvus hantelius spausk virš galvos, neatsilošk.",
+      "kind": "strength",
+      "seconds": 0,
+      "duration": 0,
+      "rest": false
+    }
+  ],
+  "Captain’s Chair Knee Raises": [
+    {
+      "name": "Reverse Crunch",
+      "sets": 2,
+      "reps": "10–15",
+      "side": false,
+      "cue": "Gulėdama sulenk kelius ir švelniai atkelk dubenį nuo kilimėlio. Lėtai nuleisk, nenaudok inercijos.",
+      "kind": "strength",
+      "seconds": 0,
+      "duration": 0,
+      "rest": false
+    },
+    {
+      "name": "Lying Knee Raises",
+      "sets": 2,
+      "reps": "10–15",
+      "side": false,
+      "cue": "Gulėdama sulenk kelius ir kelk šlaunis link vertikalės. Lėtai nuleisk, neleisk juosmeniui išsiriesti.",
+      "kind": "strength",
+      "seconds": 0,
+      "duration": 0,
+      "rest": false
+    }
+  ]
+}, 'Machine Chest Press':GYM_A_ALTERNATIVES['Machine Chest Press']};
+const GYM_ALTERNATIVES={A:GYM_A_ALTERNATIVES,B:GYM_B_ALTERNATIVES};
