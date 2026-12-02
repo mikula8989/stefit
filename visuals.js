@@ -1,4 +1,4 @@
-/* V25: original anatomical exercise imagery restored; phase references reviewed. */
+/* V26: three new paired anatomical illustrations. */
 const EXERCISE_MEDIA={
   "Stationary Bike / Elliptical": {
     "images": [
@@ -303,39 +303,37 @@ const EXERCISE_MEDIA={
   },
   "Butterfly Stretch": {
     "images": [
-      "./assets/exercises/v12/butterfly-stretch-main.webp"
+      "./assets/exercises/v26/butterfly.webp"
     ],
     "labels": [
-      "Galutinė padėtis"
+      "1. Sėdėk tiesiai → 2. Švelniai palink pirmyn"
     ],
-    "note": "Pradėk sėdėdama, sulenk kelius ir suglausk pėdų padus. Leisk keliams laisvai nusileisti į šonus, sėdėk aukštai; jei patogu, švelniai lenkis pirmyn per klubus. Nespausk kelių.",
-    "phaseStatus": "one",
+    "note": "Sėdėk ant grindų, suglausk pėdų padus ir laikyk pėdas rankomis. Leisk keliams atsipalaiduoti į šonus; švelniai palink pirmyn per klubus, išlaikydama ilgą nugarą. Nespausk kelių ir nespyruok.",
+    "phaseStatus": "two",
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://www.arthritis.org/health-wellness/healthy-living/physical-activity/success-strategies/lower-body-stretches",
     "refs": [
-      "https://chtc.sites.uiowa.edu/lower-body-stretches",
       "https://www.arthritis.org/health-wellness/healthy-living/physical-activity/success-strategies/lower-body-stretches",
-      "https://www.nasm.org/resource-center/exercise-library/static-butterfly-stretch"
-    ],
-    "source": "RepDB",
-    "ref": "https://chtc.sites.uiowa.edu/lower-body-stretches"
+      "https://www.nasm.org/resource-center/exercise-library/static-butterfly-stretch",
+      "https://www.physioprint.org/en/exercise/butterfly-stretch"
+    ]
   },
   "Doorway Chest Stretch": {
     "images": [
-      "./assets/exercises/generated/doorway-chest-stretch.webp",
-      "./assets/exercises/v20/doorway-chest-stretch.webp"
+      "./assets/exercises/v26/doorway-chest.webp"
     ],
     "labels": [
-      "Dilbis prie staktos",
-      "Ženk pirmyn"
+      "1. Dilbis ant staktos → 2. Ženk pro angą"
     ],
-    "note": "Vienas dilbis ant staktos, alkūnė maždaug peties aukštyje. Ženk mažą žingsnį pirmyn ir lengvai pasuk krūtinę nuo atramos. Tempimas švelnus, peties neturi skaudėti.",
+    "note": "Atsistok durų angoje, vieną dilbį atremk į staktą, alkūnė maždaug peties aukštyje. Dilbio nejudink. Ženk pirmyn pro angą ir švelniai perkelk krūtinę pirmyn, kol pajusi tempimą krūtinėje. Peties nespausk. Laikyk, po signalo keisk pusę.",
     "phaseStatus": "two",
-    "refs": [
-      "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=ad1512",
-      "https://sunderlandims.co.uk/exercises/pectoral-stretch-in-doorway/",
-      "https://rebalancept.com/physical-therapy-exercises/featured-exercise-doorway-chestpectoralis-stretch/"
-    ],
     "source": "STEFIT originali iliustracija",
-    "ref": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=ad1512"
+    "ref": "https://sunderlandims.co.uk/exercises/pectoral-stretch-in-doorway/",
+    "refs": [
+      "https://sunderlandims.co.uk/exercises/pectoral-stretch-in-doorway/",
+      "https://innercompas.ch/en/body-movement/doorway-chest-stretch",
+      "https://procaryote.com/en/exercises/shoulder/doorway-pectoral-stretch/"
+    ]
   },
   "Child’s Pose with Side Reach": {
     "images": [
@@ -385,10 +383,20 @@ const EXERCISE_MEDIA={
   },
   "Hamstring Sweeps": {
     "images": [
-      "./assets/exercises/generated/hamstring-sweeps.webp"
+      "./assets/exercises/v26/hamstring-sweeps.webp"
     ],
+    "labels": [
+      "1. Kulnas pirmyn → 2. Pasilenk ir atsitiesk"
+    ],
+    "note": "Pradėk stovėdama, vieną kulną pastatyk priekyje, pirštai aukštyn. Galinį kelį šiek tiek sulenk, dubenį stumk atgal, abiem rankomis brauk link priekinės pėdos, tada atsitiesk. Kartok pakaitomis; nesiek grindų per jėgą.",
+    "phaseStatus": "two",
     "source": "STEFIT originali iliustracija",
-    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/generated/hamstring-sweeps.webp"
+    "ref": "https://support.runna.com/en/articles/8791654-hamstring-sweeps-exercise-tutorial",
+    "refs": [
+      "https://support.runna.com/en/articles/8791654-hamstring-sweeps-exercise-tutorial",
+      "https://rehab.hartfordhospital.org/services/sports-medicine/conditions-treatments/dynamic-stretch-warmup",
+      "https://www.polar.com/blog/dynamic-stretches-before-running/"
+    ]
   },
   "Thread the Needle": {
     "images": [

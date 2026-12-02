@@ -123,3 +123,10 @@ V24 simplified vector figures are no longer active. Original anatomical blue-clo
 - Visuals: ./assets/exercises/v25/bird-dog-start.webp, ./assets/exercises/v12/downward-dog-main.webp
 - Phase coverage: two
 - Technique references: https://health.clevelandclinic.org/downward-dog-adho-mukha-svanasana · https://www.artofliving.org/us-en/yoga/yoga-poses/downward-facing-dog-adho-mukha-svanasana · https://www.connecticutchildrens.org/specialties-conditions/sports-medicine/home-exercise-programs/upper-extremity-stretching-home-exercise-program
+
+
+## V26
+Supine Hamstring Stretch in Full Body Flexibility replaced by equipment-free Hamstring Sweeps (same exercise also used in Mobility & Pilates). Three new matched two-phase illustrations, generated and visually reviewed. Technique sources:
+- Hamstring Sweeps: https://support.runna.com/en/articles/8791654-hamstring-sweeps-exercise-tutorial · https://rehab.hartfordhospital.org/services/sports-medicine/conditions-treatments/dynamic-stretch-warmup · https://www.polar.com/blog/dynamic-stretches-before-running/
+- Doorway Chest Stretch: https://sunderlandims.co.uk/exercises/pectoral-stretch-in-doorway/ · https://innercompas.ch/en/body-movement/doorway-chest-stretch · https://procaryote.com/en/exercises/shoulder/doorway-pectoral-stretch/
+- Butterfly Stretch: https://www.arthritis.org/health-wellness/healthy-living/physical-activity/success-strategies/lower-body-stretches · https://www.nasm.org/resource-center/exercise-library/static-butterfly-stretch · https://www.physioprint.org/en/exercise/butterfly-stretch
