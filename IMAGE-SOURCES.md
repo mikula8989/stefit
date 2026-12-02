@@ -130,3 +130,8 @@ Supine Hamstring Stretch in Full Body Flexibility replaced by equipment-free Ham
 - Hamstring Sweeps: https://support.runna.com/en/articles/8791654-hamstring-sweeps-exercise-tutorial · https://rehab.hartfordhospital.org/services/sports-medicine/conditions-treatments/dynamic-stretch-warmup · https://www.polar.com/blog/dynamic-stretches-before-running/
 - Doorway Chest Stretch: https://sunderlandims.co.uk/exercises/pectoral-stretch-in-doorway/ · https://innercompas.ch/en/body-movement/doorway-chest-stretch · https://procaryote.com/en/exercises/shoulder/doorway-pectoral-stretch/
 - Butterfly Stretch: https://www.arthritis.org/health-wellness/healthy-living/physical-activity/success-strategies/lower-body-stretches · https://www.nasm.org/resource-center/exercise-library/static-butterfly-stretch · https://www.physioprint.org/en/exercise/butterfly-stretch
+
+
+## V28 – all nine approved anatomical illustrations
+
+User-approved generated images, with highlighted target regions, cropped to remove duplicate headings and compressed to WebP for mobile. Highlights are illustrative, not an instruction to exercise through pain. All nine have local image assets; Hip CARs shows three representative positions. Existing technique references retained.

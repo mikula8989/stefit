@@ -1,4 +1,4 @@
-/* V26: three new paired anatomical illustrations. */
+/* V28: all nine approved anatomical cards with highlighted target areas. */
 const EXERCISE_MEDIA={
   "Stationary Bike / Elliptical": {
     "images": [
@@ -228,31 +228,27 @@ const EXERCISE_MEDIA={
   },
   "Quadruped Hip CARs": {
     "images": [
-      "./assets/exercises/v25/bird-dog-start.webp",
-      "./assets/exercises/v20/quadruped-hip-cars.webp",
-      "./assets/exercises/v25/fire-hydrant-peak.webp"
+      "./assets/exercises/v27/quadruped-hip-cars.webp"
     ],
     "labels": [
-      "Pradžia: keturiomis",
-      "Atverk klubą į šoną",
-      "Nuvesk šlaunį atgal"
+      "1. Keturiomis → 2. Kelis į šoną → 3. Atgal"
     ],
-    "note": "Pakelk sulenktą kelį, trauk jį pirmyn po pilvu, atverk šonan, pasuk šlaunį ir nuvesk atgal; grįžk po klubu. Dubuo stabilus. Pakartok priešinga kryptimi. Iliustracijos rodo tris orientacines pozicijas, o ne visą ratą.",
+    "note": "Keturpėsčioje padėtyje pakelk sulenktą kelį, trauk jį pirmyn po pilvu, atverk šonan, pasuk šlaunį atgal ir grįžk po klubu. Dubuo stabilus. Paveiksle parodytos trys orientacinės padėtys. Kartok priešinga kryptimi.",
     "phaseStatus": "three",
     "refs": [
       "https://theprehabguys.com/vimeo-video/quadruped-hip-car/",
       "https://www.physioprint.org/en/exercise/quadruped-hip-circles",
       "https://drnotley.com/quadruped-hip-circles-cars-exercise/"
     ],
-    "source": "STEFIT ir RepDB",
+    "source": "STEFIT originali iliustracija",
     "ref": "https://theprehabguys.com/vimeo-video/quadruped-hip-car/"
   },
   "Prone Thoracic Extension": {
     "images": [
-      "./assets/exercises/generated/prone-thoracic-extension.webp"
+      "./assets/exercises/v27/prone-thoracic-extension.webp"
     ],
     "labels": [
-      "Pradžia ir pakėlimas"
+      "1. Pradžia → 2. Švelniai pakelk krūtinę"
     ],
     "note": "Viršuje – gulint ant pilvo, apačioje – pakėlus krūtinę. Dubenį laikyk ant grindų, rankas prie galvos, kelk tik iki patogios amplitudės; neversk kaklo atgal ir nespausk juosmens.",
     "phaseStatus": "two",
@@ -300,10 +296,10 @@ const EXERCISE_MEDIA={
   },
   "Butterfly Stretch": {
     "images": [
-      "./assets/exercises/v26/butterfly.webp"
+      "./assets/exercises/v27/butterfly.webp"
     ],
     "labels": [
-      "1. Sėdėk tiesiai → 2. Švelniai palink pirmyn"
+      "1. Sėdėk tiesiai → 2. Palink per klubus"
     ],
     "note": "Sėdėk ant grindų, suglausk pėdų padus ir laikyk pėdas rankomis. Leisk keliams atsipalaiduoti į šonus; švelniai palink pirmyn per klubus, išlaikydama ilgą nugarą. Nespausk kelių ir nespyruok.",
     "phaseStatus": "two",
@@ -317,10 +313,10 @@ const EXERCISE_MEDIA={
   },
   "Doorway Chest Stretch": {
     "images": [
-      "./assets/exercises/v26/doorway-chest.webp"
+      "./assets/exercises/v27/doorway-chest.webp"
     ],
     "labels": [
-      "1. Dilbis ant staktos → 2. Ženk pro angą"
+      "1. Dilbis ant staktos → 2. Ženk pirmyn"
     ],
     "note": "Atsistok durų angoje, vieną dilbį atremk į staktą, alkūnė maždaug peties aukštyje. Dilbio nejudink. Ženk pirmyn pro angą ir švelniai perkelk krūtinę pirmyn, kol pajusi tempimą krūtinėje. Peties nespausk. Laikyk, po signalo keisk pusę.",
     "phaseStatus": "two",
@@ -334,31 +330,27 @@ const EXERCISE_MEDIA={
   },
   "Child’s Pose with Side Reach": {
     "images": [
-      "./assets/exercises/v12/childs-pose-main.webp",
-      "./assets/exercises/v20/child-side-reach.webp"
+      "./assets/exercises/v27/child-side-reach.webp"
     ],
     "labels": [
-      "Pradžia: vaiko poza",
-      "Abiejų rankų judėjimo kryptis"
+      "1. Rankos pirmyn → 2. Abi rankos į vieną šoną"
     ],
-    "note": "Klūpėdama atsisėsk ant kulnų ir palenk krūtinę žemyn. Abi rankas ištiestais delnais nunešk į tą pačią pusę per kilimėlį, klubus laikyk ant kulnų. Antras paveikslas rodo kryptį, ne atskirą galutinę pozą. Grįžk per vidurį ir kartok kitą pusę.",
-    "phaseStatus": "direction",
+    "note": "Klūpėdama atsisėsk ant kulnų, rankas ištiesk pirmyn. Abi rankas nunešk į tą pačią pusę, klubus laikyk ant kulnų; tempimas jaučiamas priešingame liemens šone. Grįžk ir keisk pusę.",
+    "phaseStatus": "two",
     "refs": [
       "https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/pelvic-health-exercises",
       "https://www.connecticutchildrens.org/specialties-conditions/sports-medicine/home-exercise-programs/back-stretching-home-exercise-program",
       "https://www.physioprint.org/en/exercise/side-reaching-child-s-pose"
     ],
-    "source": "STEFIT ir RepDB",
+    "source": "STEFIT originali iliustracija",
     "ref": "https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/pelvic-health-exercises"
   },
   "Downward Dog": {
     "images": [
-      "./assets/exercises/v25/bird-dog-start.webp",
-      "./assets/exercises/v12/downward-dog-main.webp"
+      "./assets/exercises/v27/downward-dog.webp"
     ],
     "labels": [
-      "Pradžia: keturiomis",
-      "Dubuo aukštyn ir atgal"
+      "1. Keturiomis → 2. Dubuo aukštyn"
     ],
     "note": "Pradėk keturiomis, pakišk pirštus, pakelk kelius ir dubenį aukštyn bei atgal. Ilgink stuburą, galva tarp rankų. Jei reikia, kelius palik šiek tiek sulenktus; kulnų spausti į grindis nebūtina.",
     "phaseStatus": "two",
@@ -367,7 +359,7 @@ const EXERCISE_MEDIA={
       "https://www.artofliving.org/us-en/yoga/yoga-poses/downward-facing-dog-adho-mukha-svanasana",
       "https://www.connecticutchildrens.org/specialties-conditions/sports-medicine/home-exercise-programs/upper-extremity-stretching-home-exercise-program"
     ],
-    "source": "RepDB",
+    "source": "STEFIT originali iliustracija",
     "ref": "https://health.clevelandclinic.org/downward-dog-adho-mukha-svanasana"
   },
   "Supported Cossack Squats": {
@@ -380,10 +372,10 @@ const EXERCISE_MEDIA={
   },
   "Hamstring Sweeps": {
     "images": [
-      "./assets/exercises/v26/hamstring-sweeps.webp"
+      "./assets/exercises/v27/hamstring-sweeps.webp"
     ],
     "labels": [
-      "1. Kulnas pirmyn → 2. Pasilenk ir atsitiesk"
+      "1. Kulnas pirmyn → 2. Pasilenk"
     ],
     "note": "Pradėk stovėdama, vieną kulną pastatyk priekyje, pirštai aukštyn. Galinį kelį šiek tiek sulenk, dubenį stumk atgal, abiem rankomis brauk link priekinės pėdos, tada atsitiesk. Kartok pakaitomis; nesiek grindų per jėgą.",
     "phaseStatus": "two",
