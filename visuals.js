@@ -211,14 +211,13 @@ const EXERCISE_MEDIA={
   },
   "Knee-to-Wall Ankle Mobilization": {
     "images": [
-      "./assets/exercises/v20/knee-to-wall.webp"
+      "./assets/exercises/v27/knee-to-wall.webp"
     ],
     "labels": [
-      "Kelio padėtis prie sienos"
+      "1. Pradžia → 2. Kelis link sienos"
     ],
-    "note": "Pradėk atsiklaupusi, priekinę pėdą laikyk kelis centimetrus nuo sienos. Stumk kelį pirmyn virš pėdos, kulno nekelk; grįžk. Dviejų fazių pavyzdys pateiktas nuorodoje.",
-    "phaseStatus": "one",
-    "extra": "./assets/exercises/27.webp",
+    "note": "Stovėk veidu į sieną, priekinį kulną laikyk ant grindų. Lėtai stumk kelį link sienos, grįžk. Turėtų jaustis čiurnos mobilizacija arba blauzdos tempimas, ne skausmas.",
+    "phaseStatus": "two",
     "refs": [
       "https://www.plymouthhospitals.nhs.uk/display-pil/pil-ankle-sprain-injury-3960",
       "https://theprehabguys.com/vimeo-video/knee-to-wall-ankle-dorsiflexion-assessment/",
@@ -267,21 +266,19 @@ const EXERCISE_MEDIA={
   },
   "Half-Kneeling Hip Flexor Stretch": {
     "images": [
-      "./assets/exercises/v12/kneeling-hip-flexor-stretch-main.webp",
-      "./assets/exercises/v25/half-kneeling-hip-flexor-rock-start.webp"
+      "./assets/exercises/v27/half-kneeling-hip-flexor.webp"
     ],
     "labels": [
-      "Atsiklaupk ant vieno kelio",
-      "Švelniai perkelk dubenį pirmyn"
+      "1. Pradžia → 2. Dubuo pirmyn"
     ],
-    "note": "Nugaros apačios neišriesk. Įtempk galinės kojos sėdmenį, pakišk dubenį ir švelniai perkelk svorį pirmyn. Laikyk tempimą galinio klubo priekyje. Pavaizduoti du rakursai.",
+    "note": "Atsiklaupk ant vieno kelio, pakišk dubenį ir įtempk galinės kojos sėdmenį. Švelniai pasislink pirmyn. Tempimas jaučiamas galinės kojos klubo priekyje.",
     "phaseStatus": "two",
     "refs": [
       "https://www.hss.edu/health-library/move-better/hip-flexor-stretch",
       "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848",
       "https://www.dunsboroughphysio.com.au/lower-limb-flexibility-exercises.html"
     ],
-    "source": "RepDB",
+    "source": "STEFIT originali iliustracija",
     "ref": "https://www.hss.edu/health-library/move-better/hip-flexor-stretch"
   },
   "Supine Hamstring Stretch": {
