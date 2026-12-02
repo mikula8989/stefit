@@ -1,4 +1,4 @@
-/* V24: Full Body Flexibility movement phases; other exercise media retained. */
+/* V25: original anatomical exercise imagery restored; phase references reviewed. */
 const EXERCISE_MEDIA={
   "Stationary Bike / Elliptical": {
     "images": [
@@ -211,75 +211,169 @@ const EXERCISE_MEDIA={
   },
   "Knee-to-Wall Ankle Mobilization": {
     "images": [
-      "./assets/exercises/v24/knee-to-wall.svg"
+      "./assets/exercises/v20/knee-to-wall.webp"
     ],
-    "source": "STEFIT judesio schema",
-    "ref": "https://physiowinnipeg.com/exercise-library/",
-    "note": "Priekinės pėdos padėtis nekinta: kelį stumk link sienos, kulną laikyk ant grindų. Grįžk atgal."
+    "labels": [
+      "Kelio padėtis prie sienos"
+    ],
+    "note": "Pradėk atsiklaupusi, priekinę pėdą laikyk kelis centimetrus nuo sienos. Stumk kelį pirmyn virš pėdos, kulno nekelk; grįžk. Dviejų fazių pavyzdys pateiktas nuorodoje.",
+    "phaseStatus": "one",
+    "extra": "./assets/exercises/27.webp",
+    "refs": [
+      "https://www.plymouthhospitals.nhs.uk/display-pil/pil-ankle-sprain-injury-3960",
+      "https://theprehabguys.com/vimeo-video/knee-to-wall-ankle-dorsiflexion-assessment/",
+      "https://fysiofitaal.nl/en/exercise/loaded-passive-mobilisation-ankle-dorsiflexion/"
+    ],
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://www.plymouthhospitals.nhs.uk/display-pil/pil-ankle-sprain-injury-3960"
   },
   "Quadruped Hip CARs": {
     "images": [
-      "./assets/exercises/v24/quadruped-hip-cars.svg"
+      "./assets/exercises/v25/bird-dog-start.webp",
+      "./assets/exercises/v20/quadruped-hip-cars.webp",
+      "./assets/exercises/v25/fire-hydrant-peak.webp"
     ],
-    "source": "STEFIT judesio schema",
-    "ref": "https://www.skimble.com/exercises/44209-quadruped-hip-car-how-to-do-exercise",
-    "note": "Kelis sulenktas apie 90°. Pritrauk jį į priekį, atverk į šoną, nuvesk atgal ir grįžk po klubu. Dubuo ir juosmuo stabilūs; tada kartok ratą priešinga kryptimi."
+    "labels": [
+      "Pradžia: keturiomis",
+      "Atverk klubą į šoną",
+      "Nuvesk šlaunį atgal"
+    ],
+    "note": "Pakelk sulenktą kelį, trauk jį pirmyn po pilvu, atverk šonan, pasuk šlaunį ir nuvesk atgal; grįžk po klubu. Dubuo stabilus. Pakartok priešinga kryptimi. Iliustracijos rodo tris orientacines pozicijas, o ne visą ratą.",
+    "phaseStatus": "three",
+    "refs": [
+      "https://theprehabguys.com/vimeo-video/quadruped-hip-car/",
+      "https://www.physioprint.org/en/exercise/quadruped-hip-circles",
+      "https://drnotley.com/quadruped-hip-circles-cars-exercise/"
+    ],
+    "source": "STEFIT ir RepDB",
+    "ref": "https://theprehabguys.com/vimeo-video/quadruped-hip-car/"
   },
   "Prone Thoracic Extension": {
     "images": [
-      "./assets/exercises/v24/prone-thoracic-extension.svg"
+      "./assets/exercises/generated/prone-thoracic-extension.webp"
     ],
-    "source": "STEFIT judesio schema",
-    "ref": "https://theprehabguys.com/vimeo-video/prone-thoracic-extension-hands-behind-head/",
-    "note": "Gulėk ant pilvo, rankos prie galvos. Švelniai pakelk krūtinę, dubenį ir kojas palik ant grindų; žvilgsnis žemyn. Grįžk."
+    "labels": [
+      "Pradžia ir pakėlimas"
+    ],
+    "note": "Viršuje – gulint ant pilvo, apačioje – pakėlus krūtinę. Dubenį laikyk ant grindų, rankas prie galvos, kelk tik iki patogios amplitudės; neversk kaklo atgal ir nespausk juosmens.",
+    "phaseStatus": "two",
+    "refs": [
+      "https://theprehabguys.com/vimeo-video/prone-thoracic-extension-hands-behind-head/",
+      "https://www.jkpts.co.kr/_PR/view/index.php?aidx=49835&bidx=4475",
+      "https://research.cirius.or.kr/en/rehabilitation/prone-cobra-thoracic-back-extension-strengthen"
+    ],
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://theprehabguys.com/vimeo-video/prone-thoracic-extension-hands-behind-head/"
   },
   "Half-Kneeling Hip Flexor Stretch": {
     "images": [
-      "./assets/exercises/v24/half-kneeling-hip-flexor.svg"
+      "./assets/exercises/v12/kneeling-hip-flexor-stretch-main.webp",
+      "./assets/exercises/v25/half-kneeling-hip-flexor-rock-start.webp"
     ],
-    "source": "STEFIT judesio schema",
-    "ref": "https://exercise-dataset.com/exercise/kneeling-hip-flexor-stretch/",
-    "note": "Atsiklaupk ant vieno kelio, pakišk dubenį ir švelniai perkelk jį pirmyn, nesiriesk per juosmenį."
+    "labels": [
+      "Atsiklaupk ant vieno kelio",
+      "Švelniai perkelk dubenį pirmyn"
+    ],
+    "note": "Nugaros apačios neišriesk. Įtempk galinės kojos sėdmenį, pakišk dubenį ir švelniai perkelk svorį pirmyn. Laikyk tempimą galinio klubo priekyje. Pavaizduoti du rakursai.",
+    "phaseStatus": "two",
+    "refs": [
+      "https://www.hss.edu/health-library/move-better/hip-flexor-stretch",
+      "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848",
+      "https://www.dunsboroughphysio.com.au/lower-limb-flexibility-exercises.html"
+    ],
+    "source": "RepDB",
+    "ref": "https://www.hss.edu/health-library/move-better/hip-flexor-stretch"
   },
   "Supine Hamstring Stretch": {
     "images": [
-      "./assets/exercises/v24/supine-hamstring.svg"
+      "./assets/exercises/v20/active-hamstring-stretch.webp"
     ],
-    "source": "STEFIT judesio schema",
-    "ref": "https://github.com/RepDB/exercise-dataset/blob/main/images/flat/banded-hamstring-stretch-main.webp",
-    "note": "Gulėk ant nugaros, apjuosk pėdą diržu ar rankšluosčiu. Švelniai tiesk kelį ir kelk koją iki patogaus tempimo; galva lieka ant kilimėlio."
+    "labels": [
+      "Galutinė padėtis"
+    ],
+    "note": "Gulėk ant nugaros, galva ir pečiai lieka ant kilimėlio. Pradėk sulenkusi kelį, suimk šlaunį arba naudok diržą aplink pėdą, švelniai tiesk kelį iki tempimo. Paveiksle parodytas variantas be diržo.",
+    "phaseStatus": "one",
+    "refs": [
+      "https://www.hss.edu/health-library/move-better/hip-strengthening-exercises",
+      "https://www.veteranshealthlibrary.va.gov/rehab/PhysicalTherapy/HipKnee/3%2C89923",
+      "https://na.physitrack.com/home-exercise-video/hamstring-and-adductor-stretch"
+    ],
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://www.hss.edu/health-library/move-better/hip-strengthening-exercises"
   },
   "Butterfly Stretch": {
     "images": [
-      "./assets/exercises/v24/butterfly-stretch.svg"
+      "./assets/exercises/v12/butterfly-stretch-main.webp"
     ],
-    "source": "STEFIT judesio schema",
-    "ref": "https://exercise-dataset.com/exercise/butterfly-stretch/",
-    "note": "Sujunk pėdas, sėdėk aukštai ir leisk keliams natūraliai nusileisti. Jei patogu, švelniai lenkis pirmyn per klubus. Nespausk kelių."
+    "labels": [
+      "Galutinė padėtis"
+    ],
+    "note": "Pradėk sėdėdama, sulenk kelius ir suglausk pėdų padus. Leisk keliams laisvai nusileisti į šonus, sėdėk aukštai; jei patogu, švelniai lenkis pirmyn per klubus. Nespausk kelių.",
+    "phaseStatus": "one",
+    "refs": [
+      "https://chtc.sites.uiowa.edu/lower-body-stretches",
+      "https://www.arthritis.org/health-wellness/healthy-living/physical-activity/success-strategies/lower-body-stretches",
+      "https://www.nasm.org/resource-center/exercise-library/static-butterfly-stretch"
+    ],
+    "source": "RepDB",
+    "ref": "https://chtc.sites.uiowa.edu/lower-body-stretches"
   },
   "Doorway Chest Stretch": {
     "images": [
-      "./assets/exercises/v24/doorway-chest.svg"
+      "./assets/exercises/generated/doorway-chest-stretch.webp",
+      "./assets/exercises/v20/doorway-chest-stretch.webp"
     ],
-    "source": "STEFIT judesio schema",
-    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v24/doorway-chest.svg",
-    "note": "Dilbis ant staktos, alkūnė maždaug peties aukštyje. Ženk pirmyn ir švelniai pasuk krūtinę nuo atramos. Neturi skaudėti peties."
+    "labels": [
+      "Dilbis prie staktos",
+      "Ženk pirmyn"
+    ],
+    "note": "Vienas dilbis ant staktos, alkūnė maždaug peties aukštyje. Ženk mažą žingsnį pirmyn ir lengvai pasuk krūtinę nuo atramos. Tempimas švelnus, peties neturi skaudėti.",
+    "phaseStatus": "two",
+    "refs": [
+      "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=ad1512",
+      "https://sunderlandims.co.uk/exercises/pectoral-stretch-in-doorway/",
+      "https://rebalancept.com/physical-therapy-exercises/featured-exercise-doorway-chestpectoralis-stretch/"
+    ],
+    "source": "STEFIT originali iliustracija",
+    "ref": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=ad1512"
   },
   "Child’s Pose with Side Reach": {
     "images": [
-      "./assets/exercises/v24/child-side-reach.svg"
+      "./assets/exercises/v12/childs-pose-main.webp",
+      "./assets/exercises/v20/child-side-reach.webp"
     ],
-    "source": "STEFIT judesio schema",
-    "ref": "https://library.sheffieldchildrens.nhs.uk/spinal-mobility-exercises/",
-    "note": "Vaizdas iš viršaus. Vaiko pozoje abi rankas nunešk į tą pačią pusę, dubenį laikyk ant kulnų. Kartok kita puse."
+    "labels": [
+      "Pradžia: vaiko poza",
+      "Abiejų rankų judėjimo kryptis"
+    ],
+    "note": "Klūpėdama atsisėsk ant kulnų ir palenk krūtinę žemyn. Abi rankas ištiestais delnais nunešk į tą pačią pusę per kilimėlį, klubus laikyk ant kulnų. Antras paveikslas rodo kryptį, ne atskirą galutinę pozą. Grįžk per vidurį ir kartok kitą pusę.",
+    "phaseStatus": "direction",
+    "refs": [
+      "https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/pelvic-health-exercises",
+      "https://www.connecticutchildrens.org/specialties-conditions/sports-medicine/home-exercise-programs/back-stretching-home-exercise-program",
+      "https://www.physioprint.org/en/exercise/side-reaching-child-s-pose"
+    ],
+    "source": "STEFIT ir RepDB",
+    "ref": "https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/pelvic-health-exercises"
   },
   "Downward Dog": {
     "images": [
-      "./assets/exercises/v24/downward-dog.svg"
+      "./assets/exercises/v25/bird-dog-start.webp",
+      "./assets/exercises/v12/downward-dog-main.webp"
     ],
-    "source": "STEFIT judesio schema",
-    "ref": "https://exercise-dataset.com/exercise/downward-dog/",
-    "note": "Iš keturpėsčios padėties pakišk kojų pirštus, pakelk dubenį aukštyn ir atgal. Ilgink nugarą; kelius gali šiek tiek sulenkti."
+    "labels": [
+      "Pradžia: keturiomis",
+      "Dubuo aukštyn ir atgal"
+    ],
+    "note": "Pradėk keturiomis, pakišk pirštus, pakelk kelius ir dubenį aukštyn bei atgal. Ilgink stuburą, galva tarp rankų. Jei reikia, kelius palik šiek tiek sulenktus; kulnų spausti į grindis nebūtina.",
+    "phaseStatus": "two",
+    "refs": [
+      "https://health.clevelandclinic.org/downward-dog-adho-mukha-svanasana",
+      "https://www.artofliving.org/us-en/yoga/yoga-poses/downward-facing-dog-adho-mukha-svanasana",
+      "https://www.connecticutchildrens.org/specialties-conditions/sports-medicine/home-exercise-programs/upper-extremity-stretching-home-exercise-program"
+    ],
+    "source": "RepDB",
+    "ref": "https://health.clevelandclinic.org/downward-dog-adho-mukha-svanasana"
   },
   "Supported Cossack Squats": {
     "images": [

@@ -73,3 +73,53 @@ RepDB attribution: [Exercise data by RepDB (repdb.co)](https://repdb.co/).
 - Chest Press: manufacturer technique reference and cue updated; replacement illustration pending.
 - Windshield Wipers: bent-knee recovery variation intentionally retained; straight-leg version is more demanding.
 - Other requested style and technique fixes remain open; no mismatched new drawings were accepted.
+
+
+## V25 visual review
+
+V24 simplified vector figures are no longer active. Original anatomical blue-clothing illustrations and licensed RepDB assets are restored. Sources below are technique references, not claims that each illustration was authored by that source. Incomplete phase coverage is explicitly recorded. RepDB attribution retained.
+
+### Knee-to-Wall Ankle Mobilization
+- Visuals: ./assets/exercises/v20/knee-to-wall.webp
+- Phase coverage: one
+- Technique references: https://www.plymouthhospitals.nhs.uk/display-pil/pil-ankle-sprain-injury-3960 · https://theprehabguys.com/vimeo-video/knee-to-wall-ankle-dorsiflexion-assessment/ · https://fysiofitaal.nl/en/exercise/loaded-passive-mobilisation-ankle-dorsiflexion/
+
+### Quadruped Hip CARs
+- Visuals: ./assets/exercises/v25/bird-dog-start.webp, ./assets/exercises/v20/quadruped-hip-cars.webp, ./assets/exercises/v25/fire-hydrant-peak.webp
+- Phase coverage: three
+- Technique references: https://theprehabguys.com/vimeo-video/quadruped-hip-car/ · https://www.physioprint.org/en/exercise/quadruped-hip-circles · https://drnotley.com/quadruped-hip-circles-cars-exercise/
+
+### Prone Thoracic Extension
+- Visuals: ./assets/exercises/generated/prone-thoracic-extension.webp
+- Phase coverage: two
+- Technique references: https://theprehabguys.com/vimeo-video/prone-thoracic-extension-hands-behind-head/ · https://www.jkpts.co.kr/_PR/view/index.php?aidx=49835&bidx=4475 · https://research.cirius.or.kr/en/rehabilitation/prone-cobra-thoracic-back-extension-strengthen
+
+### Half-Kneeling Hip Flexor Stretch
+- Visuals: ./assets/exercises/v12/kneeling-hip-flexor-stretch-main.webp, ./assets/exercises/v25/half-kneeling-hip-flexor-rock-start.webp
+- Phase coverage: two
+- Technique references: https://www.hss.edu/health-library/move-better/hip-flexor-stretch · https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848 · https://www.dunsboroughphysio.com.au/lower-limb-flexibility-exercises.html
+
+### Supine Hamstring Stretch
+- Visuals: ./assets/exercises/v20/active-hamstring-stretch.webp
+- Phase coverage: one
+- Technique references: https://www.hss.edu/health-library/move-better/hip-strengthening-exercises · https://www.veteranshealthlibrary.va.gov/rehab/PhysicalTherapy/HipKnee/3%2C89923 · https://na.physitrack.com/home-exercise-video/hamstring-and-adductor-stretch
+
+### Butterfly Stretch
+- Visuals: ./assets/exercises/v12/butterfly-stretch-main.webp
+- Phase coverage: one
+- Technique references: https://chtc.sites.uiowa.edu/lower-body-stretches · https://www.arthritis.org/health-wellness/healthy-living/physical-activity/success-strategies/lower-body-stretches · https://www.nasm.org/resource-center/exercise-library/static-butterfly-stretch
+
+### Doorway Chest Stretch
+- Visuals: ./assets/exercises/generated/doorway-chest-stretch.webp, ./assets/exercises/v20/doorway-chest-stretch.webp
+- Phase coverage: two
+- Technique references: https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=ad1512 · https://sunderlandims.co.uk/exercises/pectoral-stretch-in-doorway/ · https://rebalancept.com/physical-therapy-exercises/featured-exercise-doorway-chestpectoralis-stretch/
+
+### Child’s Pose with Side Reach
+- Visuals: ./assets/exercises/v12/childs-pose-main.webp, ./assets/exercises/v20/child-side-reach.webp
+- Phase coverage: direction
+- Technique references: https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/pelvic-health-exercises · https://www.connecticutchildrens.org/specialties-conditions/sports-medicine/home-exercise-programs/back-stretching-home-exercise-program · https://www.physioprint.org/en/exercise/side-reaching-child-s-pose
+
+### Downward Dog
+- Visuals: ./assets/exercises/v25/bird-dog-start.webp, ./assets/exercises/v12/downward-dog-main.webp
+- Phase coverage: two
+- Technique references: https://health.clevelandclinic.org/downward-dog-adho-mukha-svanasana · https://www.artofliving.org/us-en/yoga/yoga-poses/downward-facing-dog-adho-mukha-svanasana · https://www.connecticutchildrens.org/specialties-conditions/sports-medicine/home-exercise-programs/upper-extremity-stretching-home-exercise-program
