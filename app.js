@@ -298,7 +298,7 @@ function chooseMorning(k){
   return Math.max(0,...primary.map(priority))+.22*secondary.reduce((n,x)=>n+priority(x),0)+Math.min(recent,7)*.17-(recent===0?8:recent===1?2:0);
  }
  function pick(kind,sets=1,exclude=[],allowYesterday=false){
-  const options=pool.filter(e=>e.kind===kind&&!todayFamilies.has(movementFamily(e.name))&&(allowYesterday||!recentHome.has(movementFamily(e.name)))&&!used.has(e.name)&&!(e.name==='Downward Dog'&&used.has('Downward Dog to Warrior II'))&&!(e.name==='Downward Dog to Warrior II'&&used.has('Downward Dog'))&&!exclude.some(g=>groupsFor(e)[g]===1)).map(e=>({...e,sets:kind==='mobility'?1:sets})).filter(e=>total+itemCost(e)<=1170);
+  const options=pool.filter(e=>e.kind===kind&&!todayFamilies.has(movementFamily(e.name))&&(allowYesterday||!recentHome.has(movementFamily(e.name)))&&!used.has(e.name)&&![...used].some(n=>movementFamily(n)===movementFamily(e.name))&&!exclude.some(g=>groupsFor(e)[g]===1)).map(e=>({...e,sets:kind==='mobility'?1:sets})).filter(e=>total+itemCost(e)<=1170);
   options.sort((a,b)=>score(b)-score(a)||a.name.localeCompare(b.name));const e=options[0];
   if(!e)return null;used.add(e.name);picked.push(e);total+=itemCost(e);
   for(const [g,w] of Object.entries(groupsFor(e)))counts[g]+=w*e.sets;
