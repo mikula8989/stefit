@@ -3,7 +3,7 @@
    Data lives under "stefit2"; v1 history ("stefit.app.v1") is copied once, never modified. */
 (() => {
 'use strict';
-const VERSION = '2.1.0';
+const VERSION = '2.1.1';
 const KEY = 'stefit2', V1KEY = 'stefit.app.v1';
 
 /* ---------- helpers ---------- */
@@ -611,7 +611,9 @@ function quitAsk() {
 /* ---------- gym ---------- */
 function gymItems(rec) {
   return GYM[rec.plan].items.map(it => {
-    const name = rec.ex?.[it.id]?.name || it.name;
+    // A chosen alternative is kept; a name from an older programme version is not.
+    const saved = rec.ex?.[it.id]?.name;
+    const name = saved && (saved === it.name || (it.alts || []).includes(saved)) ? saved : it.name;
     return { ...it, name };
   });
 }
