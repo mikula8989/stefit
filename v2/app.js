@@ -3,7 +3,7 @@
    Data lives under "stefit2"; v1 history ("stefit.app.v1") is copied once, never modified. */
 (() => {
 'use strict';
-const VERSION = '2.2.1';
+const VERSION = '2.2.2';
 const KEY = 'stefit2', V1KEY = 'stefit.app.v1';
 
 /* ---------- helpers ---------- */
@@ -418,11 +418,16 @@ function advise(item, name) {
 /* ---------- media ---------- */
 // visuals.js declares a global `const EXERCISE_MEDIA` (not a window property).
 const MEDIA = (() => { try { return typeof EXERCISE_MEDIA !== 'undefined' ? EXERCISE_MEDIA : {}; } catch { return {}; } })();
-// Illustrations drawn for v2 (no picture existed): stored in the app, work offline.
-Object.assign(MEDIA, Object.fromEntries([
-  ['Hip Abduction Machine', 'hip-abduction-machine'], ['Cable Hip Abduction', 'cable-hip-abduction'], ['Pallof Press', 'pallof-press'],
-  ['Cable Crunch', 'cable-crunch'], ['Wall Bar Knee Raises', 'wall-bar-knee-raises'], ['Kardio po salės', 'cardio-incline-walk']
-].map(([n, f]) => [n, { images: ['./v2/ex-' + f + '.svg'], source: 'STEFIT originali iliustracija' }])));
+// Pictures for exercises the v1 set had none for (RepDB, free for in-app use with attribution); stored in the app.
+const rp = (f, labels, ref) => ({ images: f.map(x => './v2/ex-' + x + '.webp'), labels, source: 'RepDB', ref: 'https://exercise-dataset.com/exercise/' + ref + '/' });
+Object.assign(MEDIA, {
+  'Hip Abduction Machine': rp(['hip-abduction-start', 'hip-abduction-peak', 'equipment-hip-abduction-machine'], ['1. Keliai kartu', '2. Keliai į šonus', 'Treniruoklis'], 'hip-abduction'),
+  'Cable Hip Abduction': rp(['standing-hip-abduction-start', 'standing-hip-abduction-peak'], ['1. Stovėk tiesiai', '2. Koja į šoną'], 'standing-hip-abduction'),
+  'Pallof Press': rp(['cable-pallof-press-start', 'cable-pallof-press-peak'], ['1. Rankena prie krūtinės', '2. Ištiesk rankas'], 'cable-pallof-press'),
+  'Cable Crunch': rp(['cable-crunch-start', 'cable-crunch-peak'], ['1. Virvė prie galvos', '2. Susiriesk'], 'cable-crunch'),
+  'Wall Bar Knee Raises': rp(['hanging-knee-raise-start', 'hanging-knee-raise-peak'], ['1. Kabok', '2. Kelk kelius'], 'hanging-knee-raise'),
+  'Kardio po salės': rp(['incline-treadmill-walk-main'], null, 'incline-treadmill-walk')
+});
 function media(name, compact = false) {
   const x = MEDIA[name];
   if (x?.images?.length) {
