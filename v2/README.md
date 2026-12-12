@@ -2,19 +2,23 @@
 
 Adresas: `https://mikula8989.github.io/stefit/v2/`. Sena versija (`/stefit/`) lieka nepakeista.
 
-**Tikslas:** stangrūs sėdmenys, mažiau riebalų, geresnė forma. Jėga pati savaime nėra tikslas, bet kad sėdmenys tvirtėtų, salėje svoris pamažu didinamas.
+**Tikslas:** standesnis, tonizuotas kūnas ir mažiau riebalų. Raumenų masė ir jėga nėra tikslas. Salėje svoris didinamas pamažu, kad kūnas tvirtėtų.
 
 ## Savaitė
-- **2 salės kartai (A/B, keičiasi automatiškai).** Abiejų centre – sėdmenys:
-  - A: hip thrust, leg press (pėdos aukštai), abdukcija;
-  - B: rumuniška trauka, split squat, kickback.
-  
-  Po kiekvienos – 20–25 min kardio. Numatytos salės dienos yra pirmadienis ir ketvirtadienis (keičiama nustatymuose). Praleidus dieną, programa pasiūlo kitą, bet ne iškart po salės.
-- **Rytinė treniruotė (fiksuota trukmė, be laiko pasirinkimo).** Programa pati parenka pagal dieną:
-  - be salės: *Sėdmenys A / B* – intervalinė, 3 ratai po 40 s, apie 18 min;
-  - dieną po salės: *Pilvas ir figūra*, apie 15 min;
-  - salės dieną: *Mobilumas*, apie 9 min;
-  - sekmadienį: *Atsigavimas*, apie 8 min.
+- **2 salės kartai (A/B, keičiasi automatiškai).** Salėje tik treniruokliai ir įranga, jokių pratimų ant kilimėlio:
+  - A: leg press, abdukcija, kojų lenkimas, prisitraukimai su atrama, krūtinės spaudimas, kelių kėlimas prie švediškos sienelės;
+  - B: rumuniška trauka, užlipimai ant pakylos, trauka sėdint, pečių spaudimas, kelių kėlimas „kapitono kėdėje“.
+
+  Po kiekvienos – 20 min kardio. Numatytos salės dienos yra pirmadienis ir ketvirtadienis (keičiama nustatymuose), bet į salę galima eiti bet kurią dieną.
+- **Salė ryte ar vakare.** Salės dieną programa paklausia, kada eisi:
+  - ryte – rytinės mankštos tą dieną nėra;
+  - vakare – ryte trumpas *Mobilumas prieš salę* (~9 min).
+- **Rytinė treniruotė (fiksuota trukmė, be laiko pasirinkimo).** Kitomis dienomis programa pati parenka iš trijų:
+  - *Viso kūno tonusas* (~18 min) – kartą per savaitę;
+  - *Pilvas ir pilatesas* (~15 min) – iki dviejų kartų;
+  - *Mobilumas ir tempimas* (~10 min) – kartą.
+
+  Taisyklės: ta pati treniruotė dvi dienas iš eilės nekartojama, o dieną po salės kojos nekraunamos. Sekmadienį – *Atsigavimas* (~8 min).
 - **Judėjimas:** ėjimas į darbą (pažymima vienu paspaudimu), savaitgalio kardio, kitos veiklos. Savaitės tikslas: 2 savaitės po 90 min, 2 savaitės po 150 min, toliau 200 min.
 
 ## Ekranai
@@ -23,7 +27,7 @@ Adresas: `https://mikula8989.github.io/stefit/v2/`. Sena versija (`/stefit/`) li
   - Programa pasako, kada pridėti svorio.
   - Po serijos paleidžiamas poilsio laikmatis, bet jo galima nepaisyti.
   - Galima pasirinkti alternatyvų pratimą.
-- **Progresas:** 4 savaičių kalendorius, savaičių suvestinė, sėdmenų pratimų svoriai, liemens, klubų ir svorio matavimai.
+- **Progresas:** 4 savaičių kalendorius, savaičių suvestinė, salės pratimų svoriai, liemens, klubų ir svorio matavimai.
 - **Maistas:** lėkštės taisyklė, dienos patiekalų idėjos iš senos versijos ir pirkinių sąrašas. Kalorijų skaičiuoti nereikia.
 
 ## Duomenys
@@ -34,4 +38,4 @@ Adresas: `https://mikula8989.github.io/stefit/v2/`. Sena versija (`/stefit/`) li
 - Pratimų nuotraukos imamos iš `../assets` ir `../visuals.js`, maisto idėjos iš `../data.js`.
 
 ## Žinoma
-Kai kurie nauji sėdmenų pratimai (Hip Thrust, Hip Abduction Machine, Cable Kickback, Donkey Kicks, Fire Hydrants) dar neturi nuotraukų. Vietoj nuotraukos rodomas aprašymas ir nuoroda „Žiūrėti pavyzdį“.
+Hip Abduction Machine ir Wall Bar Knee Raises dar neturi nuotraukų. Vietoj nuotraukos rodomas aprašymas ir nuoroda „Žiūrėti pavyzdį“.
