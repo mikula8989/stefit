@@ -239,15 +239,20 @@ function chooseMorning(k){
  const hist=activityHistory(k),y=dateKey(plus(fromKey(k),-1));
  const recovering=hist.heavyDates.has(y)||rec(k,'gym').some(actualGym)||isRest(k);
  const pool=morningPool(),counts={...hist.counts},picked=[],used=new Set();
+ const skippedPriority={};const first=dateKey(plus(fromKey(k),-6));
+ for(const r of state.records.filter(r=>r.date>=first&&r.date<=k))for(const b of r.skipped||[])for(const [g,w] of Object.entries(groupsFor(b)))if(!hist.last[g]||hist.last[g]<=r.date)skippedPriority[g]=Math.max(skippedPriority[g]||0,w);
  let total=0;
  const gap=g=>hist.last[g]?Math.min(7,Math.max(0,dayDiff(fromKey(k),fromKey(hist.last[g])))):7;
  function score(e){
   const tags=groupsFor(e),values=Object.entries(tags).filter(([g])=>e.kind==='mobility'?Object.hasOwn(MOBILITY_GROUPS,g):Object.hasOwn(STRENGTH_GROUPS,g));
   const recent=hist.names[e.name]?Math.max(0,dayDiff(fromKey(k),fromKey(hist.names[e.name]))):7;
-  return values.reduce((n,[g,w])=>n+w*(5*Math.max(0,1-counts[g]/TARGETS[g])+gap(g)*.35),0)+Math.min(recent,7)*.18-(recent===0?8:recent===1?2:0);
+  const priority=([g,w])=>w*(9*Math.max(0,1-counts[g]/TARGETS[g])+gap(g)*.5+(skippedPriority[g]||0)*2);
+  const primary=values.filter(([,w])=>w===1),secondary=values.filter(([,w])=>w!==1);
+  // Highest unmet primary group first, rather than automatically favoring exercises with many tags.
+  return Math.max(0,...primary.map(priority))+.22*secondary.reduce((n,x)=>n+priority(x),0)+Math.min(recent,7)*.17-(recent===0?8:recent===1?2:0);
  }
  function pick(kind,sets=1,exclude=[]){
-  const options=pool.filter(e=>e.kind===kind&&!used.has(e.name)&&!exclude.some(g=>groupsFor(e)[g]===1)).map(e=>({...e,sets:kind==='mobility'?1:sets})).filter(e=>total+itemCost(e)<=1170);
+  const options=pool.filter(e=>e.kind===kind&&!used.has(e.name)&&!(e.name==='Downward Dog'&&used.has('Downward Dog to Warrior II'))&&!(e.name==='Downward Dog to Warrior II'&&used.has('Downward Dog'))&&!exclude.some(g=>groupsFor(e)[g]===1)).map(e=>({...e,sets:kind==='mobility'?1:sets})).filter(e=>total+itemCost(e)<=1170);
   options.sort((a,b)=>score(b)-score(a)||a.name.localeCompare(b.name));const e=options[0];
   if(!e)return null;used.add(e.name);picked.push(e);total+=itemCost(e);
   for(const [g,w] of Object.entries(groupsFor(e)))counts[g]+=w*e.sets;
@@ -256,7 +261,9 @@ function chooseMorning(k){
  pick('mobility');pick('mobility');
  const active=[];
  if(!recovering){
-  for(let i=0;i<3;i++){const e=pick('strength',2,active);if(e)active.push(...Object.entries(groupsFor(e)).filter(([,w])=>w===1).map(([g])=>g))}
+  const missing=Object.keys(STRENGTH_GROUPS).filter(g=>g!=='core'&&hist.counts[g]<TARGETS[g]).length;
+  const strengthCount=missing>=3?4:3;
+  for(let i=0;i<strengthCount;i++){const e=pick('strength',2,active);if(e)active.push(...Object.entries(groupsFor(e)).filter(([,w])=>w===1).map(([g])=>g))}
   pick('core',2);
  }else{
   // Recovery mornings stay light. Core is included only when it was not just trained.
@@ -266,7 +273,7 @@ function chooseMorning(k){
  // A short additional block may fit; never exceed the time cap.
  if(total<1000)pick('mobility');
  const items=picked.map((e,i)=>({...e,i}));
- const priorities=Object.keys(STRENGTH_GROUPS).sort((a,b)=>hist.counts[a]/TARGETS[a]-hist.counts[b]/TARGETS[b]||gap(b)-gap(a));
+ const priorities=Object.keys(STRENGTH_GROUPS).sort((a,b)=>(hist.counts[a]/TARGETS[a]-(skippedPriority[a]||0)*.15)-(hist.counts[b]/TARGETS[b]-(skippedPriority[b]||0)*.15)||gap(b)-gap(a));
  return {title:'HOME ROUTINE',type:'home',time:'15–20 min.',items,recovering,priorities:priorities.slice(0,2),seconds:morningSteps(items).reduce((n,e)=>n+e.duration,0)};
 }
 function morningForDay(k){
