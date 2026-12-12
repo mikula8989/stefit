@@ -17,10 +17,16 @@ const EXERCISE_MEDIA={
   },
   "Bodyweight Squats": {
     "images": [
+      "./assets/exercises/v31/bodyweight-squat-start.webp",
       "./assets/exercises/v12/bodyweight-squat-peak.webp"
     ],
     "source": "RepDB",
-    "ref": "https://exercise-dataset.com/exercise/bodyweight-squat/"
+    "ref": "https://exercise-dataset.com/exercise/bodyweight-squat/",
+    "labels": [
+      "1. Atsistok",
+      "2. Tūpk"
+    ],
+    "phaseStatus": "two"
   },
   "Leg Press": {
     "images": [
@@ -70,10 +76,16 @@ const EXERCISE_MEDIA={
   },
   "Dynamic Reverse Lunges": {
     "images": [
+      "./assets/exercises/v31/bodyweight-reverse-lunge-start.webp",
       "./assets/exercises/v12/bodyweight-reverse-lunge-peak.webp"
     ],
     "source": "RepDB",
-    "ref": "https://exercise-dataset.com/exercise/bodyweight-reverse-lunge/"
+    "ref": "https://exercise-dataset.com/exercise/bodyweight-reverse-lunge/",
+    "labels": [
+      "1. Atsistok",
+      "2. Ženk atgal"
+    ],
+    "phaseStatus": "two"
   },
   "Bodyweight Good Mornings": {
     "images": [
@@ -189,10 +201,16 @@ const EXERCISE_MEDIA={
   },
   "Bird Dog": {
     "images": [
+      "./assets/exercises/v25/bird-dog-start.webp",
       "./assets/exercises/v12/bird-dog-peak.webp"
     ],
     "source": "RepDB",
-    "ref": "https://exercise-dataset.com/exercise/bird-dog/"
+    "ref": "https://exercise-dataset.com/exercise/bird-dog/",
+    "labels": [
+      "1. Keturpėsčia",
+      "2. Priešinga ranka ir koja"
+    ],
+    "phaseStatus": "two"
   },
   "Single Leg Balance & Reach": {
     "images": [
@@ -619,6 +637,110 @@ const EXERCISE_MEDIA={
     "source": "RepDB",
     "ref": "https://exercise-dataset.com/exercise/assisted-pull-ups/",
     "note": "Atsiklaupk ant judančios atramos veidu į treniruoklį; trauk alkūnes žemyn."
+  },
+  "Dumbbell Step-ups": {
+    "images": [
+      "./assets/exercises/v29/dumbbell-step-ups.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/dumbbell-step-ups.svg"
+  },
+  "Supported Split Squat": {
+    "images": [
+      "./assets/exercises/v29/supported-split-squat.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/supported-split-squat.svg"
+  },
+  "Cable Pull-through": {
+    "images": [
+      "./assets/exercises/v29/cable-pull-through.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/cable-pull-through.svg"
+  },
+  "Supported Single-Leg RDL": {
+    "images": [
+      "./assets/exercises/v29/supported-single-leg-rdl.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/supported-single-leg-rdl.svg"
+  },
+  "Chest-Supported Dumbbell Row": {
+    "images": [
+      "./assets/exercises/v29/chest-supported-dumbbell-row.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/chest-supported-dumbbell-row.svg"
+  },
+  "Single-Arm Dumbbell Row": {
+    "images": [
+      "./assets/exercises/v29/single-arm-dumbbell-row.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/single-arm-dumbbell-row.svg"
+  },
+  "Seated Dumbbell Shoulder Press": {
+    "images": [
+      "./assets/exercises/v29/seated-dumbbell-shoulder-press.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/seated-dumbbell-shoulder-press.svg"
+  },
+  "Standing Dumbbell Shoulder Press": {
+    "images": [
+      "./assets/exercises/v29/standing-dumbbell-shoulder-press.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/standing-dumbbell-shoulder-press.svg"
+  },
+  "Lying Knee Raises": {
+    "images": [
+      "./assets/exercises/v29/lying-knee-raises.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/lying-knee-raises.svg"
+  },
+  "Dumbbell Romanian Deadlift": {
+    "images": [
+      "./assets/exercises/v12/dumbbell-romanian-deadlift-peak.webp"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/dumbbell-romanian-deadlift/"
+  },
+  "Step-ups": {
+    "images": [
+      "./assets/exercises/v29/dumbbell-step-ups.svg"
+    ],
+    "source": "STEFIT judesio schema",
+    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/dumbbell-step-ups.svg",
+    "note": "Pavaizduotas variantas su hanteliais; pradėk be svorio, jeigu taip patogiau."
+  },
+  "Wall Push-ups": {
+    "images": [
+      "./assets/exercises/v31/wall-push-ups-start.webp",
+      "./assets/exercises/v31/wall-push-ups-peak.webp"
+    ],
+    "labels": [
+      "1. Rankos ištiestos",
+      "2. Sulenk alkūnes"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/wall-push-ups/",
+    "phaseStatus": "two"
+  },
+  "Glute Bridge": {
+    "images": [
+      "./assets/exercises/v31/glute-bridge-start.webp",
+      "./assets/exercises/v31/glute-bridge-peak.webp"
+    ],
+    "labels": [
+      "1. Dubuo ant grindų",
+      "2. Pakelk dubenį"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/glute-bridge/",
+    "phaseStatus": "two"
   }
 };
 
