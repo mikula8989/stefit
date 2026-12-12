@@ -701,10 +701,16 @@ const EXERCISE_MEDIA={
   },
   "Standing Dumbbell Shoulder Press": {
     "images": [
-      "./assets/exercises/v29/standing-dumbbell-shoulder-press.svg"
+      "./assets/exercises/v33/dumbbell-shoulder-press-start.webp",
+      "./assets/exercises/v33/dumbbell-shoulder-press-peak.webp"
     ],
-    "source": "STEFIT judesio schema",
-    "ref": "https://github.com/mikula8989/stefit/blob/main/assets/exercises/v29/standing-dumbbell-shoulder-press.svg"
+    "labels": [
+      "1. Hanteliai pečių aukštyje",
+      "2. Spausk aukštyn"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/dumbbell-shoulder-press/",
+    "phaseStatus": "two"
   },
   "Lying Knee Raises": {
     "images": [
@@ -715,10 +721,16 @@ const EXERCISE_MEDIA={
   },
   "Dumbbell Romanian Deadlift": {
     "images": [
+      "./assets/exercises/v33/dumbbell-romanian-deadlift-start.webp",
       "./assets/exercises/v12/dumbbell-romanian-deadlift-peak.webp"
     ],
     "source": "RepDB",
-    "ref": "https://exercise-dataset.com/exercise/dumbbell-romanian-deadlift/"
+    "ref": "https://exercise-dataset.com/exercise/dumbbell-romanian-deadlift/",
+    "labels": [
+      "1. Atsistok",
+      "2. Dubuo atgal"
+    ],
+    "phaseStatus": "two"
   },
   "Step-ups": {
     "images": [

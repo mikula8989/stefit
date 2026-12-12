@@ -148,31 +148,176 @@ function exerciseSource(name){const x=EXERCISE_MEDIA[name];if(!x)return '';const
 document.addEventListener('error',e=>{const img=e.target;if(img?.tagName!=='IMG'||!img.closest('.photo-media'))return;let fallback=[];try{fallback=JSON.parse(img.dataset.fallback||'[]')}catch{}if(fallback.length){img.src=fallback.shift();img.dataset.fallback=JSON.stringify(fallback);return}img.hidden=true;const link=img.parentElement.querySelector('.picture-unavailable');if(link)link.hidden=false},true);
 
 function exerciseList(p,expanded=false){const key=Object.keys(PLANS).find(k=>PLANS[k]===p);const work=buildSteps(key).filter(x=>!x.rest);const rows=p.items.map((original,i)=>{const blocks=work.filter(x=>x.i===i),gym=p.type==='gym',e={...original,sets:gym?original.sets:blocks.length};const sec=gym?(gymAverage(key,e.name)??gymEstimate(e)):blocks.reduce((n,x)=>n+stepEstimate(x),0);return `<button class="exercise exercise-link" data-act="exerciseinfo" data-plan="${key}" data-index="${i}"><b>${esc(e.name)}</b><span>${e.sets} × ${esc(e.reps)}${e.side?' / pusei':''}<small>≈ ${sec<60?sec+' s':durationLabel(Math.ceil(sec/60))} ›</small></span></button>`}).join('');return expanded?`<div class="week-exercises">${rows}</div>`:`<details><summary>Visi pratimai (${p.items.length}) · ≈ ${durationLabel(workoutMinutes(key))}</summary>${rows}</details>`}
-function showExercise(plan,index){const original=PLANS[plan]?.items[index];if(!original)return;const gym=gymPlan(plan),blocks=buildSteps(plan).filter(x=>!x.rest&&x.i===index),e={...original,sets:gym?original.sets:blocks.length};const seconds=gym?(gymAverage(plan,e.name)??gymEstimate(e)):blocks.reduce((n,x)=>n+stepEstimate(x),0);modal(`<h2>${esc(e.name)}</h2><p>${e.sets} × ${esc(e.reps)}${e.side?' / pusei':''} · ≈ ${durationLabel(Math.ceil(seconds/60))}</p>${exerciseMedia(e.name)}<p>${esc(e.cue)}</p>${e.name==='Push-ups'?'<h3>Lengvesnė versija: nuo kelių</h3>'+exerciseMedia('Knee Push-ups'):''}${exerciseSource(e.name)}${GYM_ALTERNATIVES[plan]?.[e.name]?'<div class="gym-preview-alts"><h3>Alternatyvos</h3>'+GYM_ALTERNATIVES[plan][e.name].map(x=>'<div class="exercise"><b>'+esc(x.name)+'</b><span>'+x.sets+' × '+esc(x.reps)+(x.side?' / pusei':'')+'</span></div>').join('')+'</div>':''}`)}
-function homeAlternativeHTML(k,now=new Date(),allowStart=true){
- const d=fromKey(k),p=planFor(d,now);
- if(!gymPlan(p)||isRest(k)||workoutDone(k,p)||k<dateKey(now)||workoutDone(k,'H'))return '';
- const start=allowStart&&k===dateKey(now);
- return '<div class="home-alternative"><p class="eyebrow">ALTERNATYVA NAMUOSE</p><h3>Mankšta namuose</h3><p class="sub">Visas kūnas · 1–2 hanteliai ir kilimėlis · 2 jėgos ratai. Nereikia perkelti GYM į kitą dieną.</p>'+(start?'<button class="secondary wide" data-act="start" data-plan="H">⌂ Pradėti namuose · ≈ '+durationLabel(workoutMinutes('H'))+'</button>':'<p class="sub">≈ '+durationLabel(workoutMinutes('H'))+'</p>')+exerciseList(PLANS.H)+'</div>';
+function showExercise(plan,index){if(plan==='M'&&!PLANS.M.items.length)prepareMorning(dateKey(new Date()));const original=PLANS[plan]?.items[index];if(!original)return;const gym=gymPlan(plan),blocks=buildSteps(plan).filter(x=>!x.rest&&x.i===index),e={...original,sets:gym?original.sets:blocks.length};const seconds=gym?(gymAverage(plan,e.name)??gymEstimate(e)):blocks.reduce((n,x)=>n+stepEstimate(x),0);modal(`<h2>${esc(e.name)}</h2><p>${e.sets} × ${esc(e.reps)}${e.side?' / pusei':''} · ≈ ${durationLabel(Math.ceil(seconds/60))}</p>${exerciseMedia(e.name)}<p>${esc(e.cue)}</p>${e.name==='Push-ups'?'<h3>Lengvesnė versija: nuo kelių</h3>'+exerciseMedia('Knee Push-ups'):''}${exerciseSource(e.name)}${GYM_ALTERNATIVES[plan]?.[e.name]?'<div class="gym-preview-alts"><h3>Alternatyvos</h3>'+GYM_ALTERNATIVES[plan][e.name].map(x=>'<div class="exercise"><b>'+esc(x.name)+'</b><span>'+x.sets+' × '+esc(x.reps)+(x.side?' / pusei':'')+'</span></div>').join('')+'</div>':''}`)}
+
+// V33: morning routine is independent of gym A/B. Coverage is inferred from completed blocks, not scheduled workouts.
+const STRENGTH_GROUPS={quads:'Šlaunų priekis',posterior:'Sėdmenys ir užpakalinės šlaunys',chest:'Krūtinė ir tricepsai',back:'Nugara ir bicepsai',shoulders:'Pečiai',core:'Core ir stabilumas'};
+const MOBILITY_GROUPS={ankle:'Čiurnos',hip:'Klubai',ham:'Užpakalinė grandinė',thoracic:'Krūtininė stuburo dalis',shoulder:'Pečiai ir krūtinė'};
+const TARGETS={quads:4,posterior:4,chest:4,back:4,shoulders:4,core:4,ankle:3,hip:3,ham:3,thoracic:3,shoulder:3};
+const GROUP_MAP={};
+function tag(names,groups){for(const name of names.split('|'))GROUP_MAP[name]=groups}
+tag('Leg Press|Hack Squat|Goblet Squat|Bodyweight Squats|Step-ups|Dumbbell Step-ups|Dumbbell Reverse Lunges|Dynamic Reverse Lunges|Supported Split Squat',{quads:1,posterior:.5});
+tag('Dumbbell Romanian Deadlift|Barbell / Dumbbell Romanian Deadlift|Cable Pull-through|Supported Single-Leg RDL|Glute Bridge|45° Back Extensions|Back Extensions',{posterior:1});
+tag('Seated Leg Curl|Lying Leg Curl|Swiss Ball Leg Curl|Hip Abduction',{posterior:1});
+tag('Machine Chest Press|Smith Machine Bench Press|Dumbbell Bench Press|Push-ups|Knee Push-ups|Wall Push-ups',{chest:1,shoulders:.5});
+tag('Assisted Pull-ups|Assisted Pull-ups / Lat Pulldown|Lat Pulldown|Single-Arm Cable Pulldown|Seated Cable Row|Chest-Supported Dumbbell Row|Single-Arm Dumbbell Row|Dumbbell Bent-over Row',{back:1});
+tag('Machine Shoulder Press|Seated Dumbbell Shoulder Press|Standing Dumbbell Shoulder Press|Reverse Pec Deck',{shoulders:1});
+tag('Rotary Torso Machine|Cable Torso Rotation|Dumbbell Woodchop|Captain’s Chair Knee Raises|Lying Knee Raises|Reverse Crunch|Dead Bug|Bird Dog|Side Plank|Bear Plank Shoulder Taps|Supported Hip Airplane|Pilates Swimming|Single Leg Balance & Reach|Pallof Press|Plank Dumbbell Drag',{core:1});
+tag('Knee-to-Wall Ankle Mobilization|Standing Calf Stretch',{ankle:1});
+tag('90/90 Hip Switches|Quadruped Hip CARs|Half-Kneeling Hip Flexor Stretch|Butterfly Stretch|Supported Cossack Squats|Adductor Rockbacks|Pigeon Stretch|Supine Figure Four Stretch|Happy Baby Pose|Supine Windshield Wipers|Standing Quad Stretch',{hip:1});
+tag('Hamstring Sweeps|Active Hamstring Stretch|Supine Hamstring Stretch|Standing Elevated Hamstring Stretch|Seated Single Leg Hamstring Stretch|Half Split Stretch',{ham:1});
+tag('Prone Thoracic Extension|Open Book Rotations|Thread the Needle|Cat-Cow|Sphinx Pose|Child’s Pose with Side Reach|Standing Side Bend Stretch',{thoracic:1});
+tag('Doorway Chest Stretch|Wall Slides|Shoulder CARs|Puppy Pose|Arm Circles',{shoulder:1});
+tag('Downward Dog|Downward Dog to Upward Dog Flow',{ham:1,shoulder:.5});
+tag('Downward Dog to Warrior II|World’s Greatest Stretch',{hip:1,ham:.5,thoracic:.5});
+tag('Standing Leg Swings',{hip:.5,ham:.5});
+tag('Bodyweight Good Mornings',{ham:.5});
+const groupsFor=b=>GROUP_MAP[b.name]||GROUP_MAP[b.plannedName]||{};
+function recordedBlocks(r){
+ if(Array.isArray(r.blocks)&&r.blocks.length)return r.blocks.map(b=>({...b,units:r.type==='gym'?Math.max(1,Number(b.sets)||PLANS[r.plan]?.items.find(e=>e.name===b.plannedName||e.name===b.name)?.sets||1):1}));
+ // Older self-reported whole gym sessions lack exercise-level data; only count the planned strength work.
+ if(r.complete&&r.type==='gym'&&!Array.isArray(r.blocks)){
+  const items=r.plan==='B'&&r.planRevision===1?GYM_B_LEGACY_ITEMS:PLANS[r.plan]?.items||[];
+  return items.filter(e=>e.kind==='strength').map(e=>({...e,units:e.sets,estimated:true}));
+ }
+ return [];
 }
-function todayHTML(){const now=new Date(),k=dateKey(now),wd=weekday(now),p=phase(now),dp=dayEstimate(now),plan=dp.plan,w=PLANS[plan],done=workoutDone(k,plan),s=weekStats(now);const yesterday=dateKey(plus(now,-1));const pending=plannedWalk(fromKey(yesterday))&&!rec(yesterday,'cardio').some(r=>r.source==='walk')&&!state.records.some(r=>r.id===yesterday+':walk-skip')&&yesterday>=state.start;
-return `<p class="eyebrow today-date">${fmt(now)}</p>${pending?`<div class="card"><b>Ar vakar ėjai į darbą pėsčiomis?</b><div class="row"><button class="secondary" data-act="quickcardio" data-source="walk" data-min="40" data-date="${yesterday}">Taip, 40 min.</button><button class="link" data-act="walk" data-date="${yesterday}">Kita trukmė</button><button class="link" data-act="walkskip" data-date="${yesterday}">Ne</button></div></div>`:''}${dp.rest?`<div class="card hero"><h2>Poilsis</h2><button class="outline wide" data-act="rest">Grąžinti planą</button></div>`:`<div class="card hero"><h2>${w.type==='gym'?'GYM':'HOME'} · ${w.title}</h2>${done?'<p class="doneText">Treniruotė išsaugota.</p>'+rec(k,'gym').filter(r=>r.plan===plan&&r.timingMode==='manual').map(r=>'<button class="link wide" data-act="gymtiming" data-id="'+esc(r.id)+'">'+gymClock(r.totalSeconds)+' · Pratimų laikai ›</button>').join(''):`<button class="wide" data-act="start" data-plan="${plan}">▶ Pradėti · ≈ ${durationLabel(dp.full)}</button>${dp.quick!==null?`<button class="outline wide" data-act="start" data-plan="${plan}" data-quick="1">Trumpa · ≈ ${durationLabel(dp.quick)}</button>`:`<button class="link wide" data-act="gymdone" data-plan="${plan}">Jau atlikau savarankiškai</button>`}`}${exerciseList(w)}${!done?homeAlternativeHTML(k,now):''}${!done?scheduleButton(k,now):''}</div>${dp.cardio.map(x=>cardioCard(x.name,x.logged,x.minutes,x.source,k,x.desc)).join('')}` }${state.prefs.food?`<div class="card"><div class="row"><h3>Šiandienos maistas</h3><button class="link" data-tab="food">Visi ›</button></div>${mealRows(k,['breakfast','snack','dinner'])}</div>`:''}`}
+function activityHistory(k){
+ const first=dateKey(plus(fromKey(k),-6)),records=state.records.filter(r=>r.date>=first&&r.date<=k&&(r.type==='home'||r.type==='gym'));
+ const counts=Object.fromEntries(Object.keys(TARGETS).map(g=>[g,0])),last={},names={},heavyDates=new Set(),mobDays=new Set(),coreDays=new Set();
+ for(const r of records){
+  for(const b of recordedBlocks(r)){
+   if(!b.name)continue;
+   if(!names[b.name]||r.date>names[b.name])names[b.name]=r.date;
+   if(b.kind==='strength')heavyDates.add(r.date);
+   const tags=groupsFor(b);
+   for(const [g,w] of Object.entries(tags)){
+    const strength=Object.hasOwn(STRENGTH_GROUPS,g);
+    if(strength&&b.kind!=='strength'&&b.kind!=='core')continue;
+    if(!strength&&b.kind!=='mobility'&&b.kind!=='warmup')continue;
+    counts[g]+=w*(b.units||1);
+    if(!last[g]||r.date>last[g])last[g]=r.date;
+    if(g==='core')coreDays.add(r.date);if(!strength)mobDays.add(r.date);
+   }
+  }
+ }
+ return {counts,last,names,heavyDates,mobDays,coreDays};
+}
+function actualGym(r){return r.type==='gym'&&['A','B'].includes(r.plan)&&(r.complete||recordedBlocks(r).some(b=>b.kind==='strength'))}
+function gymForDay(k){
+ const today=rec(k,'gym').filter(actualGym).at(-1);
+ const earlier=state.records.filter(r=>r.date<k&&actualGym(r)).sort((a,b)=>a.date.localeCompare(b.date)||(a.created||'').localeCompare(b.created||''));
+ const last=earlier.at(-1),plan=today?.plan||(last?.plan==='A'?'B':'A');
+ const start=dateKey(monday(fromKey(k))),visits=new Set(earlier.filter(r=>r.date>=start).map(r=>r.date)).size;
+ const history=activityHistory(k),y=dateKey(plus(fromKey(k),-1));
+ const recovery=history.heavyDates.has(y)||history.heavyDates.has(k)||isRest(k);
+ const due=!today&&!recovery&&visits<2;
+ return {plan,today,last,visits,recovery,due};
+}
+function morningPool(){
+ const find=(name)=>[...PLANS.H.items,...PLANS.C.items,...PLANS.D.items,...PLANS.P.items,...PLANS.S.items].find(e=>e.name===name);
+ const names=['Goblet Squat','Dumbbell Reverse Lunges','Push-ups','Dumbbell Bent-over Row','Glute Bridge','Bird Dog','Side Plank','Hamstring Sweeps','Downward Dog to Warrior II','Knee-to-Wall Ankle Mobilization','Quadruped Hip CARs','Prone Thoracic Extension','Half-Kneeling Hip Flexor Stretch','Butterfly Stretch','Doorway Chest Stretch','Child’s Pose with Side Reach','Downward Dog','Standing Calf Stretch','Standing Quad Stretch','Pigeon Stretch','Half Split Stretch','Open Book Rotations','Thread the Needle','Adductor Rockbacks','Shoulder CARs','Wall Slides','Dead Bug','Reverse Crunch','Bear Plank Shoulder Taps'];
+ return names.map(find).filter(Boolean).concat([
+ E('Dumbbell Romanian Deadlift',2,'10–12',50,false,'strength','Minkšti keliai, dubuo atgal, nugara neutrali, hanteliai arti kojų.'),
+ E('Standing Dumbbell Shoulder Press',2,'10–12',45,false,'strength','Hanteliai pečių aukštyje, spausk aukštyn nesiriečiant per juosmenį.')
+ ]).filter(e=>EXERCISE_MEDIA[e.name]?.images?.length);
+}
+function morningSteps(items){
+ const mobility=items.filter(e=>e.kind==='mobility'),work=items.filter(e=>e.kind!=='mobility');
+ const out=[];
+ const add=(e,set)=>{const block=workBlock(e,set,e.sets);out.push(transitionFor(block),block)};
+ const prep=mobility.slice(0,2),end=mobility.slice(2);
+ prep.forEach(e=>add(e,1));
+ for(let set=1;set<=2;set++)for(const e of work)if(e.sets>=set)add(e,set);
+ end.forEach(e=>add(e,1));
+ // Repeat only the selected mobility exercises; no hidden extra sets.
+ mobility.filter(e=>e.sets>1).forEach(e=>add(e,2));
+ return out;
+}
+const itemCost=e=>e.sets*(e.seconds*(e.side?2:1)+10);
+function chooseMorning(k){
+ const hist=activityHistory(k),y=dateKey(plus(fromKey(k),-1));
+ const recovering=hist.heavyDates.has(y)||rec(k,'gym').some(actualGym)||isRest(k);
+ const pool=morningPool(),counts={...hist.counts},picked=[],used=new Set();
+ let total=0;
+ const gap=g=>hist.last[g]?Math.min(7,Math.max(0,dayDiff(fromKey(k),fromKey(hist.last[g])))):7;
+ function score(e){
+  const tags=groupsFor(e),values=Object.entries(tags).filter(([g])=>e.kind==='mobility'?Object.hasOwn(MOBILITY_GROUPS,g):Object.hasOwn(STRENGTH_GROUPS,g));
+  const recent=hist.names[e.name]?Math.max(0,dayDiff(fromKey(k),fromKey(hist.names[e.name]))):7;
+  return values.reduce((n,[g,w])=>n+w*(5*Math.max(0,1-counts[g]/TARGETS[g])+gap(g)*.35),0)+Math.min(recent,7)*.18-(recent===0?8:recent===1?2:0);
+ }
+ function pick(kind,sets=1,exclude=[]){
+  const options=pool.filter(e=>e.kind===kind&&!used.has(e.name)&&!exclude.some(g=>groupsFor(e)[g]===1)).map(e=>({...e,sets:kind==='mobility'?1:sets})).filter(e=>total+itemCost(e)<=1170);
+  options.sort((a,b)=>score(b)-score(a)||a.name.localeCompare(b.name));const e=options[0];
+  if(!e)return null;used.add(e.name);picked.push(e);total+=itemCost(e);
+  for(const [g,w] of Object.entries(groupsFor(e)))counts[g]+=w*e.sets;
+  return e;
+ }
+ pick('mobility');pick('mobility');
+ const active=[];
+ if(!recovering){
+  for(let i=0;i<3;i++){const e=pick('strength',2,active);if(e)active.push(...Object.entries(groupsFor(e)).filter(([,w])=>w===1).map(([g])=>g))}
+  pick('core',2);
+ }else{
+  // Recovery mornings stay light. Core is included only when it was not just trained.
+  if(hist.last.core!==y&&hist.last.core!==k)pick('core',1);
+ }
+ while(total<900){if(!pick('mobility'))break}
+ // A short additional block may fit; never exceed the time cap.
+ if(total<1000)pick('mobility');
+ const items=picked.map((e,i)=>({...e,i}));
+ const priorities=Object.keys(STRENGTH_GROUPS).sort((a,b)=>hist.counts[a]/TARGETS[a]-hist.counts[b]/TARGETS[b]||gap(b)-gap(a));
+ return {title:'HOME ROUTINE',type:'home',time:'15–20 min.',items,recovering,priorities:priorities.slice(0,2),seconds:morningSteps(items).reduce((n,e)=>n+e.duration,0)};
+}
+function morningForDay(k){
+ const done=rec(k,'home').filter(r=>r.complete).at(-1);
+ if(done?.plan==='M'&&Array.isArray(done.plannedItems)&&done.plannedItems.length){return {title:'HOME ROUTINE',type:'home',items:done.plannedItems,recovering:!!done.recovering,priorities:[],completed:true}}
+ if(done&&PLANS[done.plan]&&done.plan!=='M')return {...PLANS[done.plan],title:'HOME ROUTINE',completed:true,priorities:[]};
+ return {...chooseMorning(k),completed:!!done};
+}
+function prepareMorning(k){PLANS.M=morningForDay(k);return PLANS.M}
+function adaptiveCardio(d,now=new Date()){
+ const k=dateKey(d),wd=weekday(d),activities=[];
+ if(isRest(k))return [];
+ const logged=rec(k,'cardio');
+ const gym=rec(k,'gym').find(actualGym);
+ if(plannedWalk(d))activities.push({name:'Pėsčiomis į darbą',source:'walk',minutes:40,desc:'Spartus ėjimas · 35–40 min.'});
+ if(gym||logged.some(r=>r.source==='gym-cardio'))activities.push({name:'Kardio po jėgos',source:'gym-cardio',minutes:gym?.plan==='B'?25:20,desc:'Vidutinis intensyvumas.'});
+ if(wd===5&&(!gym||logged.some(r=>r.source==='weekend')))activities.push({name:'Savaitgalio kardio',source:'weekend',minutes:cardioTarget(d),desc:'Plaukimas, dviratis, bėgimas arba spartus ėjimas.'});
+ return activities.map(x=>({...x,logged:logged.find(r=>r.source===x.source)}));
+}
+function morningCard(k,now=new Date()){
+ const p=prepareMorning(k),done=p.completed,canStart=k===dateKey(now)&&!done&&!isRest(k);
+ const why=p.recovering?'Po jėgos dienos · mobilumas ir lengvas stabilumas.':p.priorities.length?'Prioritetas pagal paskutines 7 dienas: '+p.priorities.map(g=>STRENGTH_GROUPS[g]).join(' · ')+'.':'';
+ return '<div class="card hero adaptive-home"><p class="eyebrow">RYTINĖ TRENIRUOTĖ</p><h2>HOME ROUTINE</h2>'+(done?'<p class="doneText">✓ Rytinė treniruotė išsaugota.</p>':isRest(k)?'<p class="sub">Poilsio diena.</p><button class="outline wide" data-act="rest">Grąžinti rutiną</button>':'<p class="sub">'+esc(why)+'</p>'+(canStart?'<button class="wide" data-act="start" data-plan="M">▶ Pradėti · ≈ '+durationLabel(workoutMinutes('M'))+'</button>':''))+(isRest(k)&&!done?'':exerciseList(p))+'</div>';
+}
+function gymCard(k,now=new Date()){
+ const g=gymForDay(k),p=PLANS[g.plan],today=k===dateKey(now);
+ const status=g.today?(g.today.complete?'✓ Treniruotė atlikta.':'✓ Dalinė treniruotė išsaugota.'):g.due?'Rekomenduojama šiandien.':'Pasirinktinai · '+(g.recovery?'po jėgos treniruotės verčiau pailsėk.':'savaitės GYM tikslas pasiektas.');
+ return '<div class="card hero adaptive-gym"><p class="eyebrow">SPORTO SALĖ</p><h2>GYM · '+esc(p.title.replace(/^Gym B – /,'B · '))+'</h2><p class="sub">'+esc(status)+'</p>'+(!g.today&&today&&!isRest(k)?'<button class="wide" data-act="start" data-plan="'+g.plan+'">▶ Pradėti · ≈ '+durationLabel(workoutMinutes(g.plan))+'</button><button class="link wide" data-act="gymdone" data-plan="'+g.plan+'">Jau atlikau savarankiškai</button>':'')+(g.today?.timingMode==='manual'?'<button class="link wide" data-act="gymtiming" data-id="'+esc(g.today.id)+'">'+gymClock(g.today.totalSeconds)+' · Pratimų laikai ›</button>':'')+exerciseList(p)+'<p class="sub gym-sequence">'+(g.last?'Paskutinė GYM: '+g.last.plan+' · '+esc(fmt(fromKey(g.last.date),{month:'short',day:'numeric'})):'A/B seka pradedama nuo A.')+'</p></div>';
+}
+function coverageHTML(k){
+ const hist=activityHistory(k);
+ return '<div class="card week-balance"><h3>Raumenų balansas · paskutinės 7 dienos</h3><p class="sub">Apytikslės atliktų darbinių serijų ir mobilumo blokų apimtys. Papildomos serijos neskiriamos per poilsio dieną.</p>'+Object.entries(STRENGTH_GROUPS).map(([g,label])=>bar(label,Math.round(hist.counts[g]*10)/10,TARGETS[g])).join('')+'<h3 style="margin-top:20px">Mobilumo zonos</h3>'+Object.entries(MOBILITY_GROUPS).map(([g,label])=>bar(label,Math.round(hist.counts[g]*10)/10,TARGETS[g])).join('')+'</div>';
+}
+
+function todayHTML(){
+ const now=new Date(),k=dateKey(now),yesterday=dateKey(plus(now,-1));
+ const pending=plannedWalk(fromKey(yesterday))&&!rec(yesterday,'cardio').some(r=>r.source==='walk')&&!state.records.some(r=>r.id===yesterday+':walk-skip')&&yesterday>=state.start;
+ return `<p class="eyebrow today-date">${fmt(now)}</p>${morningCard(k,now)}${gymCard(k,now)}${pending?`<div class="card"><b>Ar vakar ėjai į darbą pėsčiomis?</b><div class="row"><button class="secondary" data-act="quickcardio" data-source="walk" data-min="40" data-date="${yesterday}">Taip, 40 min.</button><button class="link" data-act="walk" data-date="${yesterday}">Kita trukmė</button><button class="link" data-act="walkskip" data-date="${yesterday}">Ne</button></div></div>`:''}${adaptiveCardio(now,now).map(x=>cardioCard(x.name,x.logged,x.minutes,x.source,k,x.desc)).join('')}${state.prefs.food?`<div class="card"><div class="row"><h3>Šiandienos maistas</h3><button class="link" data-tab="food">Visi ›</button></div>${mealRows(k,['breakfast','snack','dinner'])}</div>`:''}`;
+}
 
 function cardioCard(title,logged,target,source,date,desc){return `<div class="card"><p class="eyebrow">JUDĖJIMAS</p><div class="row"><h3>${title}</h3><span class="pill">${logged?'✓ '+logged.minutes+' min.':target?target+' min.':'Pasirinktinai'}</span></div><p class="sub">${desc}</p>${!target&&!logged?'<p class="doneText">Kardio tikslas pasiektas.</p>':''}<div class="row"><button class="${logged?'outline':'secondary'}" data-act="${!logged&&target?'quickcardio':'cardio'}" data-source="${source}" data-date="${date}" data-min="${logged?.minutes||target||20}">${logged?'Keisti įrašą':target?'✓ Atlikau '+target+' min.':'Registruoti veiklą'}</button>${!logged&&source!=='walk'?`<button class="link" data-act="cardiotimer" data-source="${source}" data-min="${target||20}">▶ Laikmatis</button>`:!logged&&target?`<button class="link" data-act="cardio" data-source="${source}" data-date="${date}" data-min="${target}">Kita trukmė</button>`:''}</div></div>`}
 function weekHTML(){
  const now=new Date(),base=monday(now),today=dateKey(now),weekStart=dateKey(base),weekEnd=dateKey(plus(base,6));
  if(selected<weekStart||selected>weekEnd)selected=today;
- const d=fromKey(selected),k=selected,dp=dayEstimate(d,now),plan=dp.plan,past=k<=today,items=rec(k).filter(r=>r.type==='gym'||r.type==='home'||r.type==='cardio');
+ const k=selected,d=fromKey(k),past=k<=today,items=rec(k).filter(r=>r.type==='gym'||r.type==='home'||r.type==='cardio'),stats=weekStats(now),goal=phase(now).goal;
  const names=['Pirmadienis','Antradienis','Trečiadienis','Ketvirtadienis','Penktadienis','Šeštadienis','Sekmadienis'];
- const days=Array.from({length:7},(_,i)=>{const x=plus(base,i),q=dateKey(x);return {q,dp:dayEstimate(x,now)}});
- const activities=dp.cardio.map(x=>`<div class="week-activity"><div><h3>${esc(x.name)}</h3><p class="sub">${esc(x.desc)}</p></div><b>${x.logged?'✓ '+x.logged.minutes+' min.':x.minutes?durationLabel(x.minutes):'Pasirinktinai'}</b></div>`).join('');
- const entryRows=items.map(r=>`<div class="exercise log-row"><div><b>${r.type==='cardio'?esc(({walk:'Ėjimas į darbą','gym-cardio':'Kardio po jėgos',weekend:'Savaitgalio kardio',other:'Kita kardio veikla'})[r.source]||r.source)+' · '+r.minutes+' min.':esc(PLANS[r.plan]?.title||'Treniruotė')+(r.complete?' ✓':' · dalinė')+(r.quick?' · trumpa':'')+(r.timingMode==='manual'?' · '+gymClock(r.totalSeconds):'')}</b>${r.timingMode==='manual'?'<button class="link" data-act="gymtiming" data-id="'+esc(r.id)+'">Pratimų laikai ›</button>':''}</div><button class="link" data-act="delete" data-id="${esc(r.id)}" aria-label="Pašalinti įrašą">×</button></div>`).join('');
- const stats=weekStats(now),goal=phase(now).goal;
- return `<div class="card week-balance"><h3>Balansas</h3>${bar('Jėga',stats.gym,2)}${bar('Kardio',stats.cardio,goal,'min.')}${bar('Mobilumas',stats.mobility,5,'d.')}${bar('Core ir stabilumas',stats.core,3,'d.')}</div><div class="daygrid week-tabs" role="group" aria-label="Savaitės dienos">${days.map(({q,dp},i)=>`<button aria-label="${names[i]}, ${dp.total} min." aria-pressed="${q===k}" class="${q===k?'current ':''}${rec(q).some(r=>r.complete||r.type==='cardio'&&r.minutes>0)?'done':''}" data-act="selectday" data-date="${q}"><b>${['Pr','An','Tr','Kt','Pn','Št','Sk'][i]}</b><small>${dp.total} min.</small></button>`).join('')}</div>
- <div class="week-day-title"><h2>${names[weekday(d)]}</h2><b>≈ ${durationLabel(dp.total)}</b></div>
- <div class="card week-plan">${dp.rest?'<h3>Poilsis</h3>':`<div class="row"><h3>${PLANS[plan].type==='gym'?'GYM':'HOME'} · ${esc(PLANS[plan].title)}</h3><b class="plan-time">≈ ${durationLabel(dp.full)}</b></div>${dp.quick!==null?`<p class="sub">Trumpa · ≈ ${durationLabel(dp.quick)}${weekday(d)===6?' · pasirinktinai':''}</p>`:''}${exerciseList(PLANS[plan],true)}${homeAlternativeHTML(k,now,k===today)}${activities}${scheduleButton(k,now)}`}</div>
- ${past?`<div class="card week-log"><h3>Registruoti veiklą</h3><div class="log-actions"><button class="outline" data-act="cardio" data-source="other" data-date="${k}" data-min="30">+ Kardio</button>${plannedWalk(d)?`<button class="outline" data-act="walk" data-date="${k}">+ Ėjimas į darbą</button>`:''}${!gymDone(k)?`<button class="outline" data-act="historicgym" data-date="${k}">+ GYM</button>`:''}</div>${items.length?`<h3 class="log-title">Įrašai</h3>${entryRows}`:''}</div>`:''}`;
+ const days=Array.from({length:7},(_,i)=>{const x=plus(base,i),q=dateKey(x);return {q,done:rec(q).some(r=>r.complete||r.type==='cardio'&&r.minutes>0),label:q>today?'—':rec(q,'home').some(r=>r.complete)?'HOME':rec(q,'gym').some(actualGym)?'GYM':q===today?'Šiandien':'—'}});
+ const entries=items.map(r=>`<div class="exercise log-row"><div><b>${r.type==='cardio'?esc(({walk:'Ėjimas į darbą','gym-cardio':'Kardio po jėgos',weekend:'Savaitgalio kardio',other:'Kita kardio veikla'})[r.source]||r.source)+' · '+r.minutes+' min.':esc(r.plan==='M'?'HOME ROUTINE':PLANS[r.plan]?.title||'Treniruotė')+(r.complete?' ✓':' · dalinė')+(r.timingMode==='manual'?' · '+gymClock(r.totalSeconds):'')}</b>${r.timingMode==='manual'?'<button class="link" data-act="gymtiming" data-id="'+esc(r.id)+'">Pratimų laikai ›</button>':''}</div><button class="link" data-act="delete" data-id="${esc(r.id)}" aria-label="Pašalinti įrašą">×</button></div>`).join('');
+ return `<div class="card week-balance"><h3>Šios savaitės balansas</h3>${bar('GYM',stats.gym,2)}${bar('Kardio',stats.cardio,goal,'min.')}${bar('Mobilumas',stats.mobility,5,'d.')}${bar('Core ir stabilumas',activityHistory(today).coreDays.size,3,'d. per 7 d.')}</div><div class="daygrid week-tabs" role="group" aria-label="Savaitės dienos">${days.map(({q,done,label},i)=>`<button aria-label="${names[i]}" aria-pressed="${q===k}" class="${q===k?'current ':''}${done?'done':''}" data-act="selectday" data-date="${q}"><b>${['Pr','An','Tr','Kt','Pn','Št','Sk'][i]}</b><small>${label}</small></button>`).join('')}</div><div class="week-day-title"><h2>${names[weekday(d)]}</h2></div>${k===today?morningCard(k,now)+gymCard(k,now):k>today?'<div class="card"><h3>HOME ROUTINE</h3><p class="sub">Bus parinkta tos dienos rytą pagal faktiškai atliktus pratimus.</p><h3>GYM</h3><p class="sub">A arba B bus nustatyta pagal paskutinę atliktą GYM treniruotę.</p></div>': ''}${past?`<div class="card week-log"><h3>Registruoti veiklą</h3><div class="log-actions"><button class="outline" data-act="cardio" data-source="other" data-date="${k}" data-min="30">+ Kardio</button>${plannedWalk(d)?`<button class="outline" data-act="walk" data-date="${k}">+ Ėjimas į darbą</button>`:''}${!rec(k,'gym').some(actualGym)?`<button class="outline" data-act="historicgym" data-date="${k}">+ GYM</button>`:''}</div>${items.length?'<h3 class="log-title">Įrašai</h3>'+entries:'<p class="sub">Įrašų nėra.</p>'}</div>`:''}${coverageHTML(today)}`;
 }
+
 const mealNames={breakfast:'Pusryčiai',lunch:'Pietūs',snack:'Užkandis',dinner:'Vakarienė'};
 function meal(k,type){let d=fromKey(k),i=(weekday(d)+Math.floor(dayDiff(d,new Date(2026,0,5))/7)+10000+(state.foodOffsets[k+type]||0))%FOODS[type].length;return FOODS[type][i]}
 function mealRows(k,types){return types.map(t=>`<div class="foodrow"><div class="row"><div><p class="eyebrow">${mealNames[t]}</p><b>${esc(meal(k,t)[0])}</b></div>${tab==='food'?`<button class="link" data-act="swapfood" data-food="${t}" aria-label="Kitas patiekalas">↻</button>`:''}</div></div>`).join('')}
@@ -192,6 +337,8 @@ const EN_CUES={
  'Bird Dog':'Reach opposite arm and leg. Keep your hips level.',
  'Side Plank':'Elbow under shoulder. Lift your hips and hold.',
  'Downward Dog to Warrior II':'Start in downward dog.',
+ 'Dumbbell Romanian Deadlift':'Soft knees. Hinge at your hips. Keep dumbbells close to your legs.',
+ 'Standing Dumbbell Shoulder Press':'Dumbbells at shoulder height. Press overhead without arching your back.',
  'Knee-to-Wall Ankle Mobilization':'Keep your heel down. Move your knee toward the wall.',
  'Quadruped Hip CARs':'On all fours, circle your hip slowly. Keep your pelvis still.',
  'Prone Thoracic Extension':'Lie face down and gently lift your chest.',
@@ -269,6 +416,7 @@ function buildSteps(plan,quick=false){
  const p=PLANS[plan];let items=p.items.map((e,i)=>({...e,i}));
  if(quick&&QUICK[plan])items=items.filter(e=>QUICK[plan].includes(e.i)).map(e=>({...e,sets:1}));
  if(p.type==='gym')return items.map(e=>({...e,duration:0,rest:false}));
+ if(plan==='M')return morningSteps(items);
  if(plan==='H'){
   const prep=items.slice(0,1).map(e=>workBlock(e,1,1));
   const circuit=items.slice(1,7);
@@ -377,7 +525,7 @@ function finishGym(){
 }
 function showGymTiming(id){const r=state.records.find(r=>r.id===id&&r.timingMode==='manual');if(r)modal('<h2>'+esc(PLANS[r.plan]?.title||'GYM')+'</h2>'+gymTimingHTML(r))}
 
-function startSession(plan,quick){initAudio();enterFullscreen();window.scrollTo(0,0);if(gymPlan(plan)){state.session=makeGymSession(plan);save();lock();render();return}const steps=buildSteps(plan,quick);state.session={id:Date.now().toString(36),date:dateKey(new Date()),plan,quick,steps,index:0,done:[],remaining:steps[0].duration,running:!!steps[0].duration,started:Date.now(),last:Date.now(),stepStarted:Date.now(),activeSeconds:0};save();lock();render();beep('start');announceStep(steps[0])}
+function startSession(plan,quick){if(plan==='M'){const k=dateKey(new Date());if(prepareMorning(k).completed||isRest(k))return;}initAudio();enterFullscreen();window.scrollTo(0,0);if(gymPlan(plan)){state.session=makeGymSession(plan);save();lock();render();return}const steps=buildSteps(plan,quick);state.session={id:Date.now().toString(36),date:dateKey(new Date()),plan,quick,steps,...(plan==='M'?{plannedItems:PLANS.M.items.map(e=>({...e})),recovering:PLANS.M.recovering}:{}),index:0,done:[],remaining:steps[0].duration,running:!!steps[0].duration,started:Date.now(),last:Date.now(),stepStarted:Date.now(),activeSeconds:0};save();lock();render();beep('start');announceStep(steps[0])}
 function startCardio(source,min){initAudio();unlock();exitFullscreen();window.scrollTo(0,0);state.session={screenSleep:true,id:Date.now().toString(36),date:dateKey(new Date()),plan:'cardio',source,steps:[{name:'Kardio',duration:min*60,cue:'Vidutinis intensyvumas.',reps:min+' min.',kind:'cardio'}],index:0,done:[],remaining:min*60,running:true,last:Date.now(),stepStarted:Date.now(),activeSeconds:0};save();render();beep('start');announceStep(state.session.steps[0])}
 
 const clock=s=>{let n=Math.ceil(Math.max(0,s));return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`};
@@ -390,7 +538,7 @@ function renderSession(){const s=state.session;if(!s)return;if(isManualGym(s)){r
 function updateTimer(){const s=state.session;if(!s)return;if(isManualGym(s)){refreshGymPlayer();return}const e=s.steps[s.index];if(!e)return;if(s.running&&e.duration){const now=Date.now(),delta=Math.max(0,(now-(s.last||now))/1000);s.last=now;const previous=s.remaining;s.remaining=Math.max(0,s.remaining-delta);if(e.midpoint&&!s.midpointBeep&&previous>e.midpoint&&s.remaining<=e.midpoint){s.midpointBeep=true;beep('side');speakEnglish(sideVoice(e,true));save()}flowVoice(e,previous,s.remaining);const before=s.activeSeconds||0;s.activeSeconds=before+delta;if(s.remaining<=0){advance(true,true);return}if(!e.midpoint&&!e.rest&&Math.floor(s.activeSeconds/60)>Math.floor(before/60))beep('minute');if(Math.floor(s.remaining)%5===0)save()}refreshPlayer()}
 function toggle(){const s=state.session;if(!s)return;if(s.running){const index=s.index;updateTimer();if(state.session!==s||s.index!==index)return}initAudio();lock();s.running=!s.running;s.last=Date.now();save();render();if(s.running)speakEnglish('Resume.');else cancelVoice()}
 function advance(done,auto=false){const s=state.session,e=s?.steps[s.index];if(!e)return;if(done&&!auto&&!canComplete(s,e))return;const wasRunning=s.running,elapsed=auto?e.duration:elapsedFor(s,e);if(done&&!e.rest){s.done.push({index:s.index,kind:e.kind,name:e.name,seconds:Math.round(e.duration?Math.min(e.duration,elapsed):Math.min(120,elapsed)),minutes:e.kind==='cardio'?Math.floor(elapsed/60):0})}s.index++;if(!done&&!e.rest){while(s.index<s.steps.length&&(s.steps[s.index].name===e.name||s.steps[s.index].rest&&s.steps[s.index].i===e.i))s.index++}if(s.index>=s.steps.length){finishSession();return}const upcoming=s.steps[s.index];beep(upcoming.rest?'rest':e.transition?'start':'next');s.midpointBeep=false;s.remaining=s.steps[s.index].duration;s.running=!!(s.steps[s.index].duration&&(wasRunning||auto||done));s.last=Date.now();s.stepStarted=s.last;save();render();if(s.running)announceStep(upcoming)}
-function finishSession(){const s=state.session;if(!s)return;if(isManualGym(s)){finishGym();return}clearInterval(tick);let saved=false,complete=false;if(s.plan==='cardio'){const min=s.done.reduce((t,e)=>t+(e.minutes||0),0);if(min>0){cardioLog(s.date,s.source,min);saved=true;complete=true}}else if(s.done.length){const work=s.steps.filter(e=>!e.rest),gym=PLANS[s.plan].type==='gym',required=work.filter(e=>e.kind==='strength').length,finished=s.done.filter(e=>e.kind==='strength').length;const mobility=s.done.filter(e=>e.kind==='mobility'||e.kind==='warmup'&&!e.name.includes('Bike')).reduce((t,e)=>t+e.seconds,0),core=s.done.filter(e=>e.kind==='core').reduce((t,e)=>t+e.seconds,0);complete=gym?required>0&&finished===required:s.done.length===work.length;addRecord({id:s.id,date:s.date,plan:s.plan,type:gym?'gym':'home',complete,mobility,core:core+(gym&&complete?60:0),blocks:s.done,quick:s.quick});saved=true}state.session=null;save();unlock();exitFullscreen();if(saved)beep('done');cancelVoice();speakEnglish(saved?(complete?'Workout complete. Great job!':'Session saved.'):'Session ended.');tab='today';render();window.scrollTo(0,0);modal(saved?(complete?'<h2>Treniruotė išsaugota</h2>':'<h2>Išsaugoti atlikti pratimai</h2><p>Treniruotė dalinė.</p>'):'<h2>Treniruotė neįskaityta</h2><p>Atliktų pratimų nėra.</p>')}
+function finishSession(){const s=state.session;if(!s)return;if(isManualGym(s)){finishGym();return}clearInterval(tick);let saved=false,complete=false;if(s.plan==='cardio'){const min=s.done.reduce((t,e)=>t+(e.minutes||0),0);if(min>0){cardioLog(s.date,s.source,min);saved=true;complete=true}}else if(s.done.length){const work=s.steps.filter(e=>!e.rest),gym=PLANS[s.plan].type==='gym',required=work.filter(e=>e.kind==='strength').length,finished=s.done.filter(e=>e.kind==='strength').length;const mobility=s.done.filter(e=>e.kind==='mobility'||e.kind==='warmup'&&!e.name.includes('Bike')).reduce((t,e)=>t+e.seconds,0),core=s.done.filter(e=>e.kind==='core').reduce((t,e)=>t+e.seconds,0);complete=gym?required>0&&finished===required:s.done.length===work.length;addRecord({id:s.id,date:s.date,plan:s.plan,type:gym?'gym':'home',complete,mobility,core:core+(gym&&complete?60:0),blocks:s.done,quick:s.quick,...(s.plan==='M'?{plannedItems:s.plannedItems,recovering:s.recovering}: {})});saved=true}state.session=null;save();unlock();exitFullscreen();if(saved)beep('done');cancelVoice();speakEnglish(saved?(complete?'Workout complete. Great job!':'Session saved.'):'Session ended.');tab='today';render();window.scrollTo(0,0);modal(saved?(complete?'<h2>Treniruotė išsaugota</h2>':'<h2>Išsaugoti atlikti pratimai</h2><p>Treniruotė dalinė.</p>'):'<h2>Treniruotė neįskaityta</h2><p>Atliktų pratimų nėra.</p>')}
 
 function settings(){modal(`<h2>Nustatymai</h2><div class="stack"><label>Programos apimtis<select id="phase"><option value="ramp" ${state.prefs.phase==='ramp'?'selected':''}>Palaipsnis startas (12 savaičių)</option><option value="full" ${state.prefs.phase==='full'?'selected':''}>Pilna V4 programa</option></select></label><label>Garsiniai signalai<select id="sound"><option value="1" ${state.prefs.sound?'selected':''}>Įjungti</option><option value="0" ${!state.prefs.sound?'selected':''}>Išjungti</option></select></label><label>Angliškas balsinis instruktorius<select id="voice"><option value="1" ${state.prefs.voice!==false?'selected':''}>Įjungtas</option><option value="0" ${state.prefs.voice===false?'selected':''}>Išjungtas</option></select></label><button class="outline" data-act="voice-test">▶ Išbandyti balsą</button><label>Maisto idėjos šiandien<select id="food"><option value="1" ${state.prefs.food?'selected':''}>Rodyti</option><option value="0" ${!state.prefs.food?'selected':''}>Slėpti</option></select></label><button data-act="savesettings">Išsaugoti</button><button class="outline" data-act="export">Eksportuoti istoriją</button><label class="sub">Atkurti istoriją iš JSON<input id="importfile" type="file" accept="application/json,.json"></label><button class="outline" data-act="reset">Ištrinti visus duomenis</button><p class="muted">Duomenys saugomi tik šiame įrenginyje. Ši PWA neturi prieigos prie Apple Health ar Health Connect.</p></div>`)}
 function handle(b){let a=b.dataset.act,k=b.dataset.date||dateKey(new Date());switch(a){case 'exerciseinfo':showExercise(b.dataset.plan,+b.dataset.index);break;case 'settings':settings();break;case 'close':closeModal();break;case 'start':startSession(b.dataset.plan,b.dataset.quick==='1');break;case 'cardiotimer':startCardio(b.dataset.source,+b.dataset.min);break;case 'gymoverview':gymOverview();break;case 'gymjump':gymJump(+b.dataset.slot);break;case 'gymalternatives':gymAlternativesModal();break;case 'gymchoose':gymChoose(b.dataset.name);break;case 'gymnext':gymAction('complete');break;case 'gymdefer':gymAction('defer');break;case 'gymskip':gymAction('skip');break;case 'gympause':gymPause();break;case 'gymtiming':showGymTiming(b.dataset.id);break;case 'toggle':toggle();break;case 'complete':advance(true);break;case 'skip':advance(false);break;case 'exit':if(isManualGym(state.session)){modal('<h2>Baigti treniruotę?</h2><p>Bendras laikas ir jau atlikti pratimai bus išsaugoti.</p><button class="wide" data-act="finish">Baigti ir išsaugoti</button>');break}if(state.session.running){state.session.running=false;cancelVoice();save();render()}modal('<h2>Baigti sesiją?</h2><p>Jau atlikti blokai bus išsaugoti. Likusieji nebus įskaityti.</p><button class="wide" data-act="finish">Baigti ir išsaugoti</button>');break;case 'finish':closeModal();finishSession();break;case 'screen':toggleScreen();break;case 'sound':state.prefs.sound=!state.prefs.sound;if(!state.prefs.sound)cancelVoice();save();initAudio();render();break;case 'quickcardio':cardioLog(k,b.dataset.source,+b.dataset.min);render();break;case 'cardio':logModal(k,b.dataset.source,+b.dataset.min);break;case 'walk':logModal(k,'walk',rec(k,'cardio').find(r=>r.source==='walk')?.minutes||remainingWalk(fromKey(k)));break;case 'savecardio':{let v=Number($('#minutes').value);if(!Number.isFinite(v)||v<1||v>300){$('#minutes').reportValidity();return}cardioLog(k,b.dataset.source,Math.round(v));closeModal();render();break}case 'walkskip':addRecord({id:`${k}:walk-skip`,date:k,type:'note'});render();break;case 'gymdone':modal(`<h2>Patvirtinti treniruotę?</h2><p>Pažymėk tik jeigu atlikai visą ${PLANS[b.dataset.plan].title} jėgos dalį. Kardio įrašomas atskirai.</p><button class="wide" data-act="confirmgym" data-plan="${b.dataset.plan}" data-date="${k}">Patvirtinti</button>`);break;case 'historicgym':modal(`<h2>Kurią treniruotę atlikai?</h2><button class="wide" data-act="confirmgym" data-plan="A" data-date="${k}">Full Body A</button><button class="secondary wide" data-act="confirmgym" data-plan="B" data-date="${k}">${esc(PLANS.B.title)}</button>`);break;case 'confirmgym':if(!gymDone(k))addRecord({date:k,type:'gym',plan:b.dataset.plan,complete:true,core:60});closeModal();render();break;case 'rest':if(isRest(k))state.restDates=state.restDates.filter(x=>x!==k);else state.restDates.push(k);save();render();break;case 'changeplan':changePlanModal(k);break;case 'previewswap':previewSwap(k,b.dataset.target);break;case 'confirmswap':if(confirmSwap(k,b.dataset.target)){closeModal();render()}else changePlanModal(k);break;case 'resetschedule':resetSchedule();closeModal();render();break;case 'selectday':selected=k;render();break;case 'delete':if(confirm('Pašalinti šį įrašą?')){state.records=state.records.filter(r=>r.id!==b.dataset.id);save();render()}break;case 'swapfood':{let key=k+b.dataset.food;state.foodOffsets[key]=(state.foodOffsets[key]||0)+1;save();render();break}case 'voice-test':{const original=state.prefs;state.prefs={...original,sound:true,voice:true};const ok=speakEnglish('Get ready. Goblet squats. Start. Switch sides.');state.prefs=original;if(!ok)alert('Ši naršyklė nepalaiko balsinių instrukcijų.');break}case 'savesettings':state.prefs={...state.prefs,phase:$('#phase').value,sound:$('#sound').value==='1',voice:$('#voice').value==='1',food:$('#food').value==='1'};if(!state.prefs.sound||!state.prefs.voice)cancelVoice();save();closeModal();render();break;case 'export':{let a=document.createElement('a');let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.href=url;a.download='stefit-backup-'+k+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break}case 'reset':if(confirm('Tikrai ištrinti visą STEFIT istoriją?')){localStorage.removeItem(KEY);localStorage.removeItem(LEGACY_KEY);location.reload()}break}}
