@@ -3,8 +3,11 @@
    Data lives under "stefit2"; v1 history ("stefit.app.v1") is copied once, never modified. */
 (() => {
 'use strict';
-const VERSION = '2.2.2';
+const VERSION = '2.3.0';
 const KEY = 'stefit2', V1KEY = 'stefit.app.v1';
+// The app runs at /stefit/ (main address) and still at /stefit/v2/; shared files live at the repo root.
+const ROOT = /\/v2\/(index\.html)?$/.test(location.pathname) ? '../' : './';
+const asset = u => /^\.\//.test(u) ? ROOT + u.slice(2) : u;
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -432,7 +435,7 @@ function media(name, compact = false) {
   const x = MEDIA[name];
   if (x?.images?.length) {
     const imgs = x.images.slice(0, 3).map((u, i) => {
-      const src = /^\.\//.test(u) ? '.' + u : u; // ./assets → ../assets
+      const src = asset(u);
       return `<figure><img src="${esc(src)}" alt="${esc(name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">${x.labels?.[i] ? `<figcaption>${esc(x.labels[i])}</figcaption>` : ''}</figure>`;
     }).join('');
     return `<div class="media${compact ? ' compact' : ''}">${imgs}</div>`;
@@ -847,7 +850,6 @@ function settingsSheet() {
   ${tg('sound', 'Garso signalai', 'Pratimo pradžia, 3-2-1, poilsis')}${tg('voice', 'Balsas', 'Angliški pratimų pavadinimai ir komandos')}
   <div class="opt" style="display:block"><b>Duomenys</b><small>Saugomi tik šiame telefone. Kartais pasidaryk kopiją.</small><div class="btnrow" style="margin-top:10px"><button class="btn soft sm" data-act="export">Atsisiųsti kopiją</button><label class="btn soft sm" style="cursor:pointer">Atkurti<input type="file" id="importFile" accept="application/json,.json" hidden></label></div>
   <button class="btn ghost" data-act="reimport" style="justify-content:flex-start;padding:0;margin-top:6px">Dar kartą perkelti istoriją iš senos versijos</button></div>
-  <div class="opt" style="display:block"><b>Sena versija</b><small>Lieka nepakeista: <a href="../">atidaryti senąją stefit</a>.</small></div>
   <p class="small" style="text-align:center;margin-top:14px">stefit v${VERSION}</p>`);
 }
 
@@ -942,7 +944,7 @@ function boot() {
   if (n) toast(`Perkelta istorija iš senos versijos (${n} įrašai).`, 3500);
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).then(reg => {
-      const imgs = Object.values(MEDIA).flatMap(x => x.images || []).filter(u => /^\.\//.test(u)).map(u => '.' + u);
+      const imgs = Object.values(MEDIA).flatMap(x => x.images || []).filter(u => /^\.\//.test(u)).map(asset);
       const send = () => (reg.active || navigator.serviceWorker.controller)?.postMessage({ type: 'cache', urls: [...new Set(imgs)] });
       if (reg.active) send(); else navigator.serviceWorker.ready.then(send);
     }).catch(() => {});
