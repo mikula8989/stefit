@@ -96,10 +96,16 @@ const EXERCISE_MEDIA={
   },
   "Dumbbell Reverse Lunges": {
     "images": [
+      "./assets/exercises/v32/reverse-lunge-start.webp",
       "./assets/exercises/v12/reverse-lunge-peak.webp"
     ],
+    "labels": [
+      "1. Atsistok su hanteliais",
+      "2. Ženk atgal"
+    ],
     "source": "RepDB",
-    "ref": "https://exercise-dataset.com/exercise/reverse-lunge/"
+    "ref": "https://exercise-dataset.com/exercise/reverse-lunge/",
+    "phaseStatus": "two"
   },
   "Barbell / Dumbbell Romanian Deadlift": {
     "images": [
@@ -569,10 +575,16 @@ const EXERCISE_MEDIA={
   },
   "Goblet Squat": {
     "images": [
+      "./assets/exercises/v32/db-goblet-squat-start.webp",
       "./assets/exercises/v22/db-goblet-squat-peak.webp"
     ],
+    "labels": [
+      "1. Hantelis prie krūtinės",
+      "2. Pritūpk"
+    ],
     "source": "RepDB",
-    "ref": "https://exercise-dataset.com/exercise/db-goblet-squat/"
+    "ref": "https://exercise-dataset.com/exercise/db-goblet-squat/",
+    "phaseStatus": "two"
   },
   "Lying Leg Curl": {
     "images": [
@@ -741,6 +753,67 @@ const EXERCISE_MEDIA={
     "source": "RepDB",
     "ref": "https://exercise-dataset.com/exercise/glute-bridge/",
     "phaseStatus": "two"
+  },
+  "Push-ups": {
+    "images": [
+      "./assets/exercises/v32/push-up-peak.webp",
+      "./assets/exercises/v32/push-up-start.webp"
+    ],
+    "labels": [
+      "1. Aukšta lenta",
+      "2. Nuleisk krūtinę"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/push-up/",
+    "phaseStatus": "two",
+    "note": "Jei reikia, daryk nuo kelių."
+  },
+  "Knee Push-ups": {
+    "images": [
+      "./assets/exercises/v32/knee-push-ups-start.webp",
+      "./assets/exercises/v32/knee-push-ups-peak.webp"
+    ],
+    "labels": [
+      "1. Kūnas tiesus nuo kelių",
+      "2. Sulenk alkūnes"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/knee-push-ups/",
+    "phaseStatus": "two"
+  },
+  "Dumbbell Bent-over Row": {
+    "images": [
+      "./assets/exercises/v32/bent-over-db-row-start.webp",
+      "./assets/exercises/v32/bent-over-db-row-peak.webp"
+    ],
+    "labels": [
+      "1. Hanteliai žemyn",
+      "2. Trauk link šonkaulių"
+    ],
+    "source": "RepDB",
+    "ref": "https://exercise-dataset.com/exercise/bent-over-db-row/",
+    "phaseStatus": "two"
+  },
+  "Downward Dog to Warrior II": {
+    "images": [
+      "./assets/exercises/v32/downward-dog-to-low-lunge-start.webp",
+      "./assets/exercises/v32/downward-dog-to-low-lunge-peak.webp",
+      "./assets/exercises/v32/warrior-two-main.webp"
+    ],
+    "labels": [
+      "1. Downward Dog",
+      "2. Pėda tarp delnų",
+      "3. Warrior II"
+    ],
+    "source": "RepDB",
+    "ref": "https://hw.qld.gov.au/physical-activity/warrior-2/",
+    "phaseStatus": "three",
+    "refs": [
+      "https://hw.qld.gov.au/physical-activity/warrior-2/",
+      "https://destinationyoga.co.uk/latest-news/poses/how-to-do-warrior-ii-2-pose/",
+      "https://movementwisdomyoga.com/lessons/warrior-ii"
+    ],
+    "note": "Tarpinėje pozoje galinį kelį galima trumpam nuleisti. Prieš pakylant į Warrior II, pakelk kelį ir pasuk galinę pėdą, kulną nuleisk. Grįžk į Downward Dog ir keisk pusę."
   }
 };
 

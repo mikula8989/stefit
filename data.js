@@ -14,18 +14,19 @@ P:{title:'Mobility & Pilates',type:'home',time:'Iki 20 min.',items:[m('Supported
 S:{title:'Post-cardio Stretch',type:'home',time:'8–10 min.',items:[stretch('Half Split Stretch',2,45,true,'Ištiesk priekinę koją, dubenį stumk atgal.'),stretch('Standing Quad Stretch',1,45,true,'Laikykis atramos, keliai arti.'),stretch('Pigeon Stretch',1,45,true,'Nespausk kelio; jei nepatogu, rinkis Figure Four.'),stretch('Standing Calf Stretch',1,45,true,'Galinės tiesios kojos kulnas ant žemės, lenkis link sienos.'),stretch('Standing Side Bend Stretch',1,30,true,'Ranką kelk aukštyn ir švelniai lenkis į šoną.')]},
 R:{title:'Recovery Flow',type:'home',time:'8–12 min.',items:[stretch('Diaphragmatic Breathing',1,60,false,'Ramiai kvėpuok į šonkaulius ir pilvą.'),m('Supine Windshield Wipers','10',35,'Sulenktus kelius nuleisk į šonus, pėdos ant grindų. Lengvas atsigavimo variantas.',true),stretch('Supine Figure Four Stretch',1,45,true,'Čiurną uždėk ant priešingos šlaunies virš kelio. Abiem rankomis suimk atraminę šlaunį iš galo, trauk link krūtinės.'),stretch('Happy Baby Pose',1,60,false,'Laikyk šlaunis arba pėdas, atsipalaiduok.'),stretch('Puppy Pose',1,45,false,'Klubai virš kelių, rankos pirmyn.'),stretch('Sphinx Pose',1,30,false,'Alkūnės po pečiais, švelniai atverk krūtinę.'),stretch('Legs Up the Wall',1,90,false,'Patogiai atsigulk, kojas atremk į sieną.')]}}
 
-// Optional equipment-free replacement for a scheduled gym day.
+// Optional dumbbell-based replacement for a scheduled gym day.
 PLANS.H={title:'Mankšta namuose',type:'home',time:'15–20 min.',items:[
- m('Hamstring Sweeps','10',40,'Kulnas pirmyn, pirštai aukštyn. Lenkis per klubus ir brauk rankomis link pėdos.',true),
- m('Cat-Cow','8–10',45,'Lėtai apvalink ir ištiesk stuburą, kvėpuok ramiai.'),
- E('Bodyweight Squats',2,'10–12',55,false,'strength','Tūpk patogia amplitude, keliai seka pėdų kryptį, kulnai ant grindų.'),
- E('Dynamic Reverse Lunges',2,'6–8',35,true,'strength','Ženk atgal, sulenk kelius ir grįžk. Jei reikia, laikykis sienos arba atlik mažesne amplitude.'),
- E('Wall Push-ups',2,'10–15',50,false,'strength','Delnai ant sienos pečių aukštyje, kūnas tiesus. Sulenk alkūnes ir atsistumk nuo sienos.'),
- E('Glute Bridge',2,'12–15',55,false,'strength','Gulėdama sulenk kelius. Spausk pėdas į grindis, įtempk sėdmenis, pakelk dubenį ir lėtai nuleisk. Neperlenk juosmens.'),
- core('Bird Dog',2,'6–8',35,true,'Tiesk priešingą ranką ir koją, dubuo stabilus. Grįžk, keisk puses.'),
+ m('Hamstring Sweeps','10',30,'Kulnas pirmyn, pirštai aukštyn. Lenkis per klubus ir brauk rankomis link pėdos.',true),
+ E('Goblet Squat',2,'10–12',55,false,'strength','Hantelį laikyk prie krūtinės. Tūpk patogia amplitude, keliai seka pėdas, kulnai ant grindų.'),
+ E('Dumbbell Reverse Lunges',2,'6–8',35,true,'strength','Hanteliai prie šonų. Ženk atgal viena koja, sulenk kelius ir grįžk. Po signalo keisk koją.'),
+ E('Push-ups',2,'6–12',45,false,'strength','Delnai šiek tiek plačiau už pečius, kūnas tiesus. Leisk krūtinę žemyn ir atsistumk. Jei per sunku, remkis keliais.'),
+ E('Dumbbell Bent-over Row',2,'10–12',50,false,'strength','Minkšti keliai, dubuo atgal, nugara neutrali. Trauk abu hantelius link šonkaulių, lėtai nuleisk.'),
+ E('Glute Bridge',2,'12–15',50,false,'strength','Gulėdama sulenk kelius. Spausk pėdas į grindis, įtempk sėdmenis, pakelk dubenį ir lėtai nuleisk.'),
+ core('Bird Dog',2,'6–8',30,true,'Tiesk priešingą ranką ir koją, dubuo stabilus. Grįžk, keisk puses.'),
  core('Side Plank',1,'25 s',25,true,'Petys virš alkūnės, dubuo aukštai. Lengvesnis variantas: sulenkti keliai ant kilimėlio.'),
- stretch('Downward Dog',1,40,false,'Dubenį kelk aukštyn ir atgal, ilgink nugarą. Jei reikia, sulenk kelius.')
+ E('Downward Dog to Warrior II',1,'45 s',45,true,'mobility','Iš Downward Dog ženk pėda tarp delnų. Pasuk galinę pėdą, nuleisk kulną, pakilk ir ištiesk rankas į šonus. Grąžink delnus ant grindų, ženk atgal į Downward Dog ir keisk pusę.')
 ]};
+
 const QUICK={C:[0,1,7,11],D:[3,4,6],P:[1,5,8,9],S:[0,2,3],R:[0,2,6]};
 const FOODS={breakfast:[['Graikiškas jogurtas, uogos ir avižos','graikiškas jogurtas|uogos|avižos'],['Omletas su daržovėmis ir duona','kiaušiniai|špinatai|pilno grūdo duona'],['Varškė su obuoliu ir riešutais','varškė|obuoliai|riešutai'],['Avižinė košė su jogurtu ir bananais','avižos|jogurtas|bananai'],['Kiaušiniai, avokadas ir ruginė duona','kiaušiniai|avokadas|ruginė duona'],['Skyr, kriaušė ir sėklos','skyr|kriaušės|sėklos'],['Pilno grūdo sumuštinis su humusu','pilno grūdo duona|humusas|agurkai']],lunch:[['Vištiena, grikiai ir daržovės','vištiena|grikiai|daržovės'],['Avinžirnių ir fetos salotos','avinžirniai|feta|pomidorai'],['Lašišos ir ryžių dubenėlis','lašiša|ryžiai|agurkai'],['Lęšių sriuba su duona','lęšiai|morkos|duona'],['Kalakutiena su bulvėmis ir salotomis','kalakutiena|bulvės|salotos'],['Tuno ir pupelių salotos','tunas|pupelės|pomidorai'],['Tofu su ryžiais ir daržovėmis','tofu|ryžiai|daržovės']],snack:[['Skyr ir obuolys','skyr|obuoliai'],['Humusas ir morkos','humusas|morkos'],['Jogurtas ir riešutai','jogurtas|riešutai'],['Varškė ir uogos','varškė|uogos'],['Bananas ir kefyras','bananai|kefyras'],['Kriaušė ir sūris','kriaušės|sūris'],['Virti kiaušiniai ir agurkai','kiaušiniai|agurkai']],dinner:[['Lašiša, bulvės ir brokoliai','lašiša|bulvės|brokoliai'],['Vištienos ir daržovių troškinys','vištiena|daržovės|ryžiai'],['Pilno grūdo makaronai su lęšių padažu','makaronai|lęšiai|pomidorai'],['Menkė, grikiai ir salotos','menkė|grikiai|salotos'],['Tofu, keptos daržovės ir kuskusas','tofu|daržovės|kuskusas'],['Kalakutienos kukuliai ir ryžiai','kalakutiena|ryžiai|daržovės'],['Pupelių ir daržovių troškinys','pupelės|pomidorai|daržovės']]};
 
