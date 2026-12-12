@@ -1,4 +1,43 @@
-const CACHE='stefit-v36';const FILES=["./","./index.html","./data.js?v=36","./app.js?v=36","./manifest.json","./icon.svg","./icon-192.png","./icon-512.png","./visuals.js?v=36","./assets/exercises/v12/stationary-bike-main.webp","./assets/exercises/v19/leg-swings.svg","./assets/exercises/v12/bodyweight-squat-peak.webp","./assets/exercises/v12/leg-press-peak.webp","./assets/exercises/v12/seated-leg-curl-peak.webp","./assets/exercises/v20/arm-circles.webp","./assets/exercises/v19/lat-pulldown-start.webp","./assets/exercises/v20/chest-press.webp","./assets/exercises/v20/rotary-torso.webp","./assets/exercises/v12/bodyweight-reverse-lunge-peak.webp","./assets/exercises/v12/bodyweight-good-morning-peak.webp","./assets/exercises/v12/reverse-lunge-peak.webp","./assets/exercises/v12/dumbbell-romanian-deadlift-peak.webp","./assets/exercises/v12/seated-cable-row-peak.webp","./assets/exercises/v12/machine-shoulder-press-peak.webp","./assets/exercises/v12/captains-chair-knee-raise-peak.webp","./assets/exercises/v20/cat-cow.webp","./assets/exercises/v19/hip-switches.svg","./assets/exercises/18.webp","./assets/exercises/v20/adductor-rockbacks.webp","./assets/exercises/v20/active-hamstring-stretch.webp","./assets/exercises/v20/wall-slides.webp","./assets/exercises/v20/open-book.webp","./assets/exercises/v20/dead-bug-diagram.svg","./assets/exercises/v12/side-plank-main.webp","./assets/exercises/v12/bird-dog-peak.webp","./assets/exercises/v20/single-leg-balance-reach.webp","./assets/exercises/26.webp","./assets/exercises/v20/knee-to-wall.webp","./assets/exercises/v20/quadruped-hip-cars.webp","./assets/exercises/v20/prone-thoracic-extension.webp","./assets/exercises/v12/kneeling-hip-flexor-stretch-main.webp","./assets/exercises/30.webp","./assets/exercises/v12/butterfly-stretch-main.webp","./assets/exercises/v20/doorway-chest-stretch.webp","./assets/exercises/v20/child-side-reach.webp","./assets/exercises/v12/downward-dog-main.webp","./assets/exercises/v20/supported-cossack.webp","./assets/exercises/generated/hamstring-sweeps.webp","./assets/exercises/37.webp","./assets/exercises/v20/shoulder-cars.webp","./assets/exercises/v19/dog-flow.svg","./assets/exercises/v12/reverse-crunches-peak.webp","./assets/exercises/v12/bear-plank-hold-main.webp","./assets/exercises/generated/supported-hip-airplane.webp","./assets/exercises/generated/pilates-swimming.webp","./assets/exercises/v12/head-to-knee-pose-main.webp","./assets/exercises/45.webp","./assets/exercises/v12/standing-quad-stretch-main.webp","./assets/exercises/v12/pigeon-stretch-main.webp","./assets/exercises/v20/calf-stretch.webp","./assets/exercises/v12/standing-side-bend-main.webp","./assets/exercises/generated/diaphragmatic-breathing.webp","./assets/exercises/v20/windshield-wipers.webp","./assets/exercises/v20/figure-four-diagram.svg","./assets/exercises/53.webp","./assets/exercises/54.webp","./assets/exercises/55.webp","./assets/exercises/generated/legs-up-the-wall.webp","./assets/exercises/v22/hack-squat-peak.webp","./assets/exercises/v22/db-goblet-squat-peak.webp","./assets/exercises/v22/leg-curl-peak.webp","./assets/exercises/v22/ball-leg-curl-peak.webp","./assets/exercises/v22/lat-pulldown-start.webp","./assets/exercises/v22/one-arm-lat-pulldown-peak.webp","./assets/exercises/v22/smith-machine-bench-press-peak.webp","./assets/exercises/v22/db-bench-press-peak.webp","./assets/exercises/v22/cable-torso-rotation.webp","./assets/exercises/v22/dumbbell-woodchop.webp","./assets/exercises/v12/assisted-pull-ups-peak.webp","./assets/exercises/27.webp","./assets/exercises/v25/bird-dog-start.webp","./assets/exercises/v25/fire-hydrant-peak.webp","./assets/exercises/generated/prone-thoracic-extension.webp","./assets/exercises/v25/half-kneeling-hip-flexor-rock-start.webp","./assets/exercises/generated/doorway-chest-stretch.webp","./assets/exercises/v12/childs-pose-main.webp","./assets/exercises/v26/hamstring-sweeps.webp","./assets/exercises/v26/doorway-chest.webp","./assets/exercises/v26/butterfly.webp","./assets/exercises/v27/knee-to-wall.webp","./assets/exercises/v27/half-kneeling-hip-flexor.webp","./assets/exercises/v27/quadruped-hip-cars.webp","./assets/exercises/v27/prone-thoracic-extension.webp","./assets/exercises/v27/hamstring-sweeps.webp","./assets/exercises/v27/butterfly.webp","./assets/exercises/v27/doorway-chest.webp","./assets/exercises/v27/child-side-reach.webp","./assets/exercises/v27/downward-dog.webp","./assets/exercises/v29/dumbbell-step-ups.svg","./assets/exercises/v29/supported-split-squat.svg","./assets/exercises/v29/cable-pull-through.svg","./assets/exercises/v29/supported-single-leg-rdl.svg","./assets/exercises/v29/chest-supported-dumbbell-row.svg","./assets/exercises/v29/single-arm-dumbbell-row.svg","./assets/exercises/v29/seated-dumbbell-shoulder-press.svg","./assets/exercises/v29/standing-dumbbell-shoulder-press.svg","./assets/exercises/v29/lying-knee-raises.svg","./assets/exercises/v31/bodyweight-reverse-lunge-start.webp","./assets/exercises/v31/bodyweight-squat-start.webp","./assets/exercises/v31/glute-bridge-peak.webp","./assets/exercises/v31/glute-bridge-start.webp","./assets/exercises/v31/wall-push-ups-peak.webp","./assets/exercises/v31/wall-push-ups-start.webp","./assets/exercises/v32/db-goblet-squat-start.webp","./assets/exercises/v32/reverse-lunge-start.webp","./assets/exercises/v32/push-up-start.webp","./assets/exercises/v32/push-up-peak.webp","./assets/exercises/v32/knee-push-ups-start.webp","./assets/exercises/v32/knee-push-ups-peak.webp","./assets/exercises/v32/downward-dog-to-low-lunge-start.webp","./assets/exercises/v32/downward-dog-to-low-lunge-peak.webp","./assets/exercises/v32/warrior-two-main.webp","./assets/exercises/v32/bent-over-db-row-start.webp","./assets/exercises/v32/bent-over-db-row-peak.webp","./assets/exercises/v33/dumbbell-romanian-deadlift-start.webp","./assets/exercises/v33/dumbbell-shoulder-press-start.webp","./assets/exercises/v33/dumbbell-shoulder-press-peak.webp"];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k==='flow-v1'||(k.startsWith('stefit-')&&k!==CACHE)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(e.request,{cache:'no-cache'});if(r.ok)await c.put(e.request,r.clone());return r}catch(err){const hit=await c.match(e.request,{ignoreSearch:true});if(hit)return hit;if(e.request.mode==='navigate')return await c.match('./index.html');throw err}})())});
+/* stefit service worker for the main address (/stefit/). It replaces the v1 worker: removes the v1 caches, keeps its own (svroot-). */
+const CACHE = 'svroot-cache-2.3.0';
+const SHELL = ['./', './index.html', './v2/style.css?v=2.0.0', './v2/app.js?v=2.3.0', './manifest.json', './v2/icon.svg', './v2/icon-180.png', './v2/icon-512.png', './visuals.js?v=2', './data.js?v=2'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k === 'flow-v1' || k.startsWith('stefit-') || (k.startsWith('svroot-') && k !== CACHE)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('message', e => {
+  if (e.data?.type !== 'cache' || !Array.isArray(e.data.urls)) return;
+  e.waitUntil(caches.open(CACHE).then(async c => {
+    for (const u of e.data.urls) {
+      const url = new URL(u, self.registration.scope).href;
+      if (!(await c.match(url))) { try { await c.add(url); } catch {} }
+    }
+  }));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  const isImage = /\.(webp|png|jpe?g|svg|gif)$/i.test(url.pathname);
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE);
+    if (isImage) {
+      const hit = await c.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      const r = await fetch(req); if (r.ok) c.put(req, r.clone()); return r;
+    }
+    try {
+      const r = await fetch(req, { cache: 'no-cache' });
+      if (r.ok) c.put(req, r.clone());
+      return r;
+    } catch (err) {
+      const hit = await c.match(req, { ignoreSearch: true }) || (req.mode === 'navigate' ? await c.match('./index.html') : null);
+      if (hit) return hit;
+      throw err;
+    }
+  })());
+});
