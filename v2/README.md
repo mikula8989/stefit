@@ -6,19 +6,20 @@ Adresas: `https://mikula8989.github.io/stefit/v2/`. Sena versija (`/stefit/`) li
 
 ## Savaitė
 - **2 salės kartai (A/B, keičiasi automatiškai).** Salėje tik treniruokliai ir įranga, jokių pratimų ant kilimėlio:
-  - A: leg press, abdukcija, kojų lenkimas, prisitraukimai su atrama, krūtinės spaudimas, kelių kėlimas prie švediškos sienelės;
+  - A: leg press, abdukcija, kojų lenkimas, prisitraukimai su atrama, krūtinės spaudimas, Pallof press;
   - B: rumuniška trauka, užlipimai ant pakylos, trauka sėdint, pečių spaudimas, kelių kėlimas „kapitono kėdėje“.
 
   Po kiekvienos – 20 min kardio. Numatytos salės dienos yra pirmadienis ir ketvirtadienis (keičiama nustatymuose), bet į salę galima eiti bet kurią dieną.
 - **Salė ryte ar vakare.** Salės dieną programa paklausia, kada eisi:
   - ryte – rytinės mankštos tą dieną nėra;
-  - vakare – ryte trumpas *Mobilumas prieš salę* (~9 min).
-- **Rytinė treniruotė (fiksuota trukmė, be laiko pasirinkimo).** Kitomis dienomis programa pati parenka iš trijų:
-  - *Viso kūno tonusas* (~18 min) – kartą per savaitę;
-  - *Pilvas ir pilatesas* (~15 min) – iki dviejų kartų;
-  - *Mobilumas ir tempimas* (~10 min) – kartą.
-
-  Taisyklės: ta pati treniruotė dvi dienas iš eilės nekartojama, o dieną po salės kojos nekraunamos. Sekmadienį – *Atsigavimas* (~8 min).
+  - vakare – ryte *Mobilumas prieš salę* (~8 min), pritaikytas tai treniruotei.
+- **Rytinės treniruotės prisitaiko.** Trukmė fiksuota, bet rūšį ir pratimus programa parenka kasdien:
+  - Per savaitę kojos dirba 3 kartus: 2 kartus salėje ir 1 kartą namie (*Viso kūno jėga*, ~18 min: dvi kojų, viena stūmimo, viena traukos ir viena pilvo pratimas).
+  - Jei salė praleidžiama, trūkstama treniruotė padaroma namie – *Salės pakaitalas* (~21 min, su papildomu stūmimo pratimu).
+  - Kojos nedirba dvi dienas iš eilės: nei po salės, nei po jėgos rytinės.
+  - Kitomis dienomis pakaitomis *Pilvas ir pilatesas* (~15 min) ir *Mobilumas ir tempimas* (~10 min, visada su šlaunų užpakalinės dalies tempimu).
+  - Pratimai renkami iš grupių ir kiekvieną kartą keičiasi.
+  - Sekmadienį – *Atsigavimas* (~8 min).
 - **Judėjimas:** ėjimas į darbą (pažymima vienu paspaudimu), savaitgalio kardio, kitos veiklos. Savaitės tikslas: 2 savaitės po 90 min, 2 savaitės po 150 min, toliau 200 min.
 
 ## Ekranai
@@ -38,4 +39,4 @@ Adresas: `https://mikula8989.github.io/stefit/v2/`. Sena versija (`/stefit/`) li
 - Pratimų nuotraukos imamos iš `../assets` ir `../visuals.js`, maisto idėjos iš `../data.js`.
 
 ## Žinoma
-Hip Abduction Machine ir Wall Bar Knee Raises dar neturi nuotraukų. Vietoj nuotraukos rodomas aprašymas ir nuoroda „Žiūrėti pavyzdį“.
+Hip Abduction Machine, Pallof Press ir Cable Crunch dar neturi nuotraukų. Vietoj nuotraukos rodomas aprašymas ir nuoroda „Žiūrėti pavyzdį“.

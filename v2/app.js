@@ -3,7 +3,7 @@
    Data lives under "stefit2"; v1 history ("stefit.app.v1") is copied once, never modified. */
 (() => {
 'use strict';
-const VERSION = '2.1.1';
+const VERSION = '2.2.0';
 const KEY = 'stefit2', V1KEY = 'stefit.app.v1';
 
 /* ---------- helpers ---------- */
@@ -85,10 +85,25 @@ const INFO = {
   'Adductor Rockbacks': { cue: 'Keturpėsčia, vieną koją ištiesk į šoną. Dubenį lėtai stumk atgal link kulnų ir grįžk.', en: 'One leg out to the side. Rock your hips back.' },
   'Wall Slides': { cue: 'Nugara ir dilbiai prie sienos. Slink rankomis aukštyn ir žemyn, šonkauliai ramūs.', en: 'Slide your arms up and down the wall.' },
   'Doorway Chest Stretch': { cue: 'Dilbis prie durų staktos, alkūnė peties aukštyje. Švelniai perkelk krūtinę pirmyn.', en: 'Forearm on the door frame. Lean gently forward.' },
+  'Standing Dumbbell Shoulder Press': { cue: 'Stovėdama, hanteliai pečių aukštyje. Spausk aukštyn, šonkauliai žemyn, juosmens neriesk. Lėtai nuleisk.', en: 'Press the weights overhead. Ribs down.' },
+  'Dumbbell Woodchop': { cue: 'Hantelį laikyk abiem rankomis prie vieno klubo. Kelk įstrižai virš priešingo peties, pasukdama per krūtinę ir pėdas, ne per juosmenį. Po signalo kita pusė.', en: 'Lift diagonally across your body. Control it down.' },
+  'Supported Hip Airplane': { cue: 'Laikykis atramos, stovėk ant vienos kojos, liemuo palinkęs pirmyn. Lėtai atverk ir užverk dubenį. Po signalo kita koja.', en: 'Hold on. Slowly open and close your hips.' },
+  'Single Leg Balance & Reach': { cue: 'Stovėk ant vienos kojos ir lėtai siek ranka pirmyn bei į šonus, kelis minkštas. Po signalo kita koja.', en: 'Balance on one leg and reach.' },
+  'Shoulder CARs': { cue: 'Ištiesta ranka lėtai suk didžiausią ratą, liemuo nejuda. Po signalo kita ranka.', en: 'Big, slow arm circles. Keep your body still.' },
+  'Prone Thoracic Extension': { cue: 'Gulėdama ant pilvo, rankos prie smilkinių. Švelniai pakelk krūtinę, kaklas ilgas, juosmens neperlenk.', en: 'Lift your chest gently. Long neck.' },
+  'Active Hamstring Stretch': { cue: 'Gulėdama laikyk šlaunį statmenai grindims ir lėtai tiesk kelį, kol jauti tempimą. Po signalo kita koja.', en: 'Hold your thigh. Slowly straighten your knee.' },
+  'Standing Elevated Hamstring Stretch': { cue: 'Kulnas ant žemos atramos, koja tiesi. Nugara tiesi, lenkis per klubus. Po signalo kita koja.', en: 'Heel up, back straight. Hinge forward.' },
+  'Seated Single Leg Hamstring Stretch': { cue: 'Sėdėk aukštai, viena koja ištiesta, kita sulenkta. Lenkis per klubą link ištiestos kojos. Po signalo kita.', en: 'Sit tall. Lean toward your straight leg.' },
+  'Half Split Stretch': { cue: 'Klūpint ištiesk priekinę koją, pirštai aukštyn. Dubenį stumk atgal, nugara tiesi. Po signalo kita koja.', en: 'Front leg straight. Push your hips back.' },
+  'Supine Hamstring Stretch': { cue: 'Gulėdama kelk tiesią koją aukštyn, laikyk už šlaunies ar su diržu. Kita koja ant grindų. Po signalo kita koja.', en: 'Lift your straight leg. Relax into it.' },
+  'Standing Quad Stretch': { cue: 'Laikykis atramos, suimk čiurną ir trauk kulną link sėdmenų. Keliai šalia, dubenį šiek tiek pakišk. Po signalo kita koja.', en: 'Heel to glute. Knees together.' },
+  'Downward Dog to Upward Dog Flow': { cue: 'Iš šuns galva žemyn lėtai pereik į šunį galva aukštyn ir atgal. Prireikus – keliai ant grindų, žema kobra.', en: 'Flow slowly between the two poses.' },
   // gym
   'Stationary Bike / Elliptical': { cue: '5 min lengvu tempu – turi galėti kalbėti.' },
   'Bodyweight Squats': { cue: 'Stovėdama, pėdos pečių plotyje. Tūpk dubenį leisdama atgal ir žemyn, keliai seka pėdas. 15 kartų ramiu tempu.' },
-  'Bodyweight Good Mornings': { cue: 'Rankos ant klubų ar už galvos, keliai minkšti. Lenkis per klubus su tiesia nugara, kol jauti šlaunų užpakalinę dalį, ir atsitiesk. 12 kartų.' },
+  'Standing Leg Swings': { cue: 'Laikykis atramos. Laisvai mojuok tiesia koja pirmyn ir atgal, paskui į šonus. Liemuo ramus, judesys didėja pamažu.' },
+  'Pallof Press': { cue: 'Stovi šonu į trosą krūtinės aukštyje, rankena prie krūtinės. Ištiesk rankas pirmyn ir 2 s neleisk trosui pasukti liemens, grąžink. Pilvas įtemptas, klubai tiesiai. Paskui kita pusė.', inc: 2.5 },
+  'Cable Crunch': { cue: 'Klūpėk prieš aukštą trosą, virvę laikyk prie galvos. Lenkis pilvu žemyn – šonkauliai link dubens, klubai nejuda. Lėtai grįžk.', inc: 2.5 },
   'Step-ups': { cue: 'Stabili neaukšta pakyla. Užlipk per visą priekinę pėdą, nesistumk galine koja, lėtai nulipk. Pradėk be svorio, vėliau – lengvi hanteliai.', inc: 1 },
   'Wall Bar Knee Raises': { cue: 'Kabėk prie švediškos sienelės nugara į ją. Kelk sulenktus kelius iki klubų aukščio, pabaigoje šiek tiek užriesk dubenį. Lėtai nuleisk, nesiūbuok. Kai lengva – kelk tiesias kojas.' },
   'Leg Press': { cue: 'Pėdos pečių plotyje, šiek tiek aukščiau platformos vidurio. Dubuo lieka ant atlošo, keliai seka pėdas, viršuje kelių neužrakink.', inc: 5 },
@@ -102,13 +117,13 @@ const INFO = {
   'Single-Arm Cable Pulldown': { cue: 'Trauk alkūnę link šonkaulių, liemuo stabilus. Abi pusės.', inc: 2.5 },
   'Machine Chest Press': { cue: 'Rankenos krūtinės aukštyje, nugara prie atlošo. Stumk kontroliuojamai.', inc: 5 },
   'Dumbbell Bench Press': { cue: 'Mentės ant suolo, hantelius leisk šalia krūtinės.', inc: 1 },
-  'Push-ups': { cue: 'Kūnas tiesus, krūtinė žemyn ir atsistumk. Per sunku – nuo kelių.' },
+  'Push-ups': { cue: 'Delnai šiek tiek plačiau už pečius, kūnas tiesus. Krūtinė žemyn ir atsistumk. Per sunku – nuo kelių.', en: 'Body straight. Lower and push up.' },
   'Cable Pull-through': { cue: 'Nugara į žemą trosą, rankena tarp kojų. Dubenį stumk atgal ir atsitiesk suspausdama sėdmenis.', inc: 5 },
   'Supported Single-Leg RDL': { cue: 'Laikykis atramos, lenkis per klubą, laisvą koją tiesk atgal. Dubuo tiesus.', inc: 1 },
   'Dumbbell Step-ups': { cue: 'Neaukšta pakyla. Užlipk per visą priekinę pėdą, nesistumk galine koja, lėtai nulipk.', inc: 1 },
   'Seated Cable Row': { cue: 'Trauk alkūnes atgal, mentės kartu, neįsiūbuok.', inc: 5 },
   'Chest-Supported Dumbbell Row': { cue: 'Krūtine ant įstrižo suolo, trauk hantelius link šonkaulių.', inc: 1 },
-  'Single-Arm Dumbbell Row': { cue: 'Atsiremk į suolą, trauk hantelį link klubo, nesuk liemens.', inc: 1 },
+  'Single-Arm Dumbbell Row': { cue: 'Atsiremk ranka į suolą ar kėdę, nugara tiesi. Trauk hantelį link klubo, nesuk liemens. Po signalo kita ranka.', en: 'Pull the weight to your hip.', inc: 1 },
   'Machine Shoulder Press': { cue: 'Spausk aukštyn nesiriečiant per juosmenį.', inc: 2.5 },
   'Seated Dumbbell Shoulder Press': { cue: 'Sėdėk su atlošu, hantelius spausk virš galvos.', inc: 1 },
   'Captain’s Chair Knee Raises': { cue: 'Dilbiai ant atramų, nugara prie atlošo. Kelk sulenktus kelius, pabaigoje užriesk dubenį. Nesiūbuok.' },
@@ -131,12 +146,12 @@ const GYM = {
     lift('curl', 'Seated Leg Curl', 2, 12, 15, { rest: 60, alts: ['Lying Leg Curl'] }),
     lift('pull', 'Assisted Pull-ups', 3, 8, 12, { rest: 75, alts: ['Lat Pulldown', 'Single-Arm Cable Pulldown'] }),
     lift('chest', 'Machine Chest Press', 2, 10, 12, { rest: 60, alts: ['Dumbbell Bench Press'] }),
-    { id: 'abs', name: 'Wall Bar Knee Raises', kind: 'body', sets: 2, lo: 10, hi: 15, rest: 45, alts: ['Captain’s Chair Knee Raises'] },
+    lift('abs', 'Pallof Press', 2, 10, 12, { rest: 45, side: true, alts: ['Cable Crunch'] }),
     { id: 'cardio', name: 'Kardio po salės', kind: 'cardio', min: 20 }
   ]},
   B: { title: 'Gym B', focus: 'Kojos · nugara · pečiai', extra: 'pilvas', main: ['legs'], items: [
     { id: 'warm', name: 'Stationary Bike / Elliptical', kind: 'warm', note: '5 min lengvai' },
-    { id: 'act', name: 'Bodyweight Good Mornings', kind: 'warm', note: '1 × 12 be svorio – sušildyk nugarą ir šlaunis' },
+    { id: 'act', name: 'Standing Leg Swings', kind: 'warm', note: '10 kiekviena koja pirmyn–atgal ir 10 į šonus' },
     lift('rdl', 'Dumbbell Romanian Deadlift', 3, 10, 12, { rest: 90, alts: ['Cable Pull-through', 'Supported Single-Leg RDL'] }),
     lift('step', 'Step-ups', 2, 8, 10, { rest: 60, side: true, alts: ['Supported Split Squat', 'Dumbbell Reverse Lunges'] }),
     lift('row', 'Seated Cable Row', 2, 10, 12, { rest: 60, alts: ['Chest-Supported Dumbbell Row', 'Single-Arm Dumbbell Row'] }),
@@ -147,35 +162,56 @@ const GYM = {
 };
 const BODYWEIGHT = new Set(['Glute Bridge', 'Push-ups', 'Reverse Crunch', 'Lying Knee Raises', 'Captain’s Chair Knee Raises', 'Wall Bar Knee Raises']);
 
-/* ---------- morning programmes (fixed length, timed) ---------- */
+/* ---------- morning sessions (fixed length, timed, built per day) ---------- */
 const W = (name, sec, o = {}) => ({ name, sec, ...o });
 const PREP = 10;
-// load: muscle groups a morning works hard. A morning never loads what the gym
-// worked hardest the day before.
-const MORNING = {
-  TONE: { title: 'Viso kūno tonusas', tag: 'Visas kūnas · riebalų deginimas', why: 'Kojos, rankos, nugara ir pilvas vienoje treniruotėje: 3 ratai po 40 s. Kartą per savaitę.',
-    load: ['legs', 'upper', 'core'], quota: 1,
-    warm: [W('Cat-Cow', 30), W('World’s Greatest Stretch', 50, { side: true })],
-    circuit: { rounds: 3, rest: 15, roundRest: 30, items: [W('Goblet Squat', 40), W('Knee Push-ups', 40), W('Dumbbell Reverse Lunges', 40, { alt: true }), W('Dumbbell Bent-over Row', 40), W('Dead Bug', 40, { alt: true })] },
-    cool: [W('Half-Kneeling Hip Flexor Stretch', 60, { side: true }), W('Doorway Chest Stretch', 50, { side: true })] },
-  PIL: { title: 'Pilvas ir pilatesas', tag: 'Pilvas · laikysena', why: 'Pilvas, nugara ir laikysena: 2 ratai po 40 s ir tempimas.',
-    load: ['core'], quota: 2,
-    warm: [W('Cat-Cow', 30), W('Thread the Needle', 50, { side: true })],
-    circuit: { rounds: 2, rest: 15, roundRest: 30, items: [W('Dead Bug', 40, { alt: true }), W('Side Plank', 50, { side: true }), W('Reverse Crunch', 40), W('Bird Dog', 40, { alt: true }), W('Bear Plank Shoulder Taps', 40, { alt: true }), W('Pilates Swimming', 30)] },
-    cool: [W('Child’s Pose with Side Reach', 50, { side: true }), W('Sphinx Pose', 30)] },
-  FLEX: { title: 'Mobilumas ir tempimas', tag: 'Visas kūnas · lankstumas', why: 'Ramesnis rytas: sąnarių judrumas ir viso kūno tempimas.',
-    load: [], quota: 1,
-    flow: [W('Knee-to-Wall Ankle Mobilization', 40, { side: true }), W('Quadruped Hip CARs', 50, { side: true }), W('Adductor Rockbacks', 50, { side: true }), W('World’s Greatest Stretch', 50, { side: true }), W('Thread the Needle', 50, { side: true }), W('Wall Slides', 40), W('Half-Kneeling Hip Flexor Stretch', 60, { side: true }), W('Hamstring Sweeps', 40, { alt: true }), W('Butterfly Stretch', 45), W('Doorway Chest Stretch', 50, { side: true }), W('Downward Dog', 40)] },
-  MOB: { title: 'Mobilumas prieš salę', tag: 'Salė vakare · lengvas rytas', why: 'Vakare salė, todėl rytą tik paruošiam klubus, nugarą ir pečius.',
-    load: [],
-    flow: [W('Cat-Cow', 40), W('Quadruped Hip CARs', 50, { side: true }), W('Half-Kneeling Hip Flexor Stretch', 60, { side: true }), W('Hamstring Sweeps', 40, { alt: true }), W('Wall Slides', 40), W('Thread the Needle', 50, { side: true }), W('Open Book Rotations', 50, { side: true }), W('Child’s Pose with Side Reach', 50, { side: true }), W('Downward Dog', 40), W('Butterfly Stretch', 45)] },
-  REC: { title: 'Atsigavimas', tag: 'Sekmadienis · ramiai', why: 'Poilsio diena: ramus tempimas ir kvėpavimas.',
-    load: [],
-    flow: [W('Diaphragmatic Breathing', 60), W('Supine Windshield Wipers', 40, { alt: true }), W('Supine Figure Four Stretch', 60, { side: true }), W('Happy Baby Pose', 45), W('Puppy Pose', 40), W('Sphinx Pose', 30), W('Pigeon Stretch', 60, { side: true }), W('Legs Up the Wall', 90)] }
+// Exercise pools. Each session takes a few from each pool, starting further along every
+// time that kind of session is done, so the exercises keep changing.
+const POOL = {
+  mobility: [W('Cat-Cow', 40), W('Quadruped Hip CARs', 50, { side: true }), W('Knee-to-Wall Ankle Mobilization', 40, { side: true }), W('World’s Greatest Stretch', 50, { side: true }), W('Thread the Needle', 50, { side: true }), W('Adductor Rockbacks', 50, { side: true }), W('Wall Slides', 40), W('Open Book Rotations', 50, { side: true }), W('Shoulder CARs', 40, { side: true }), W('Prone Thoracic Extension', 40)],
+  hamstring: [W('Hamstring Sweeps', 40, { alt: true }), W('Active Hamstring Stretch', 50, { side: true }), W('Standing Elevated Hamstring Stretch', 50, { side: true }), W('Seated Single Leg Hamstring Stretch', 50, { side: true }), W('Half Split Stretch', 50, { side: true }), W('Supine Hamstring Stretch', 50, { side: true })],
+  hip: [W('Half-Kneeling Hip Flexor Stretch', 60, { side: true }), W('Pigeon Stretch', 60, { side: true }), W('Supine Figure Four Stretch', 60, { side: true }), W('Butterfly Stretch', 45), W('Standing Quad Stretch', 50, { side: true })],
+  upper: [W('Doorway Chest Stretch', 50, { side: true }), W('Child’s Pose with Side Reach', 50, { side: true }), W('Puppy Pose', 40)],
+  flow: [W('Downward Dog', 40), W('Downward Dog to Upward Dog Flow', 50)],
+  core: [W('Dead Bug', 40, { alt: true }), W('Side Plank', 50, { side: true }), W('Reverse Crunch', 40), W('Bird Dog', 40, { alt: true }), W('Bear Plank Shoulder Taps', 40, { alt: true }), W('Pilates Swimming', 30), W('Dumbbell Woodchop', 50, { side: true }), W('Supported Hip Airplane', 50, { side: true }), W('Single Leg Balance & Reach', 50, { side: true })],
+  // home strength: one squat/lunge pattern + one hinge/lunge pattern per session, never more legs than that
+  legs: [[W('Goblet Squat', 40), W('Dumbbell Reverse Lunges', 40, { alt: true })], [W('Supported Split Squat', 50, { side: true }), W('Dumbbell Romanian Deadlift', 40)], [W('Goblet Squat', 40), W('Dumbbell Romanian Deadlift', 40)], [W('Dumbbell Reverse Lunges', 40, { alt: true }), W('Glute Bridge', 40)]],
+  push: [W('Knee Push-ups', 40), W('Standing Dumbbell Shoulder Press', 40), W('Push-ups', 40)],
+  pull: [W('Dumbbell Bent-over Row', 40), W('Single-Arm Dumbbell Row', 50, { side: true })],
+  strCore: [W('Dead Bug', 40, { alt: true }), W('Bear Plank Shoulder Taps', 40, { alt: true }), W('Side Plank', 50, { side: true }), W('Dumbbell Woodchop', 50, { side: true })]
 };
+// n-th rotation of a pool: `count` items in a row, wrapping around.
+const take = (pool, n, count) => Array.from({ length: count }, (_, i) => pool[(n * count + i) % pool.length]);
+const SESSION = {
+  STR: { title: 'Viso kūno jėga', tag: 'Kojos · rankos · nugara · pilvas' },
+  COMP: { title: 'Salės pakaitalas namuose', tag: 'Daugiau jėgos – salė praleista' },
+  CORE: { title: 'Pilvas ir pilatesas', tag: 'Pilvas · laikysena · tempimas' },
+  FLEX: { title: 'Mobilumas ir tempimas', tag: 'Sąnariai · šlaunų užpakalinė dalis · klubai' },
+  PRE: { title: 'Mobilumas prieš salę', tag: 'Salė vakare · lengvas rytas' },
+  REC: { title: 'Atsigavimas', tag: 'Sekmadienis · ramiai' }
+};
+const PRE_FLOW = {
+  A: [W('Cat-Cow', 40), W('Knee-to-Wall Ankle Mobilization', 40, { side: true }), W('Quadruped Hip CARs', 50, { side: true }), W('Adductor Rockbacks', 50, { side: true }), W('Wall Slides', 40), W('Thread the Needle', 50, { side: true }), W('Half-Kneeling Hip Flexor Stretch', 60, { side: true }), W('Child’s Pose with Side Reach', 50, { side: true }), W('Downward Dog', 40)],
+  B: [W('Cat-Cow', 40), W('Hamstring Sweeps', 40, { alt: true }), W('Quadruped Hip CARs', 50, { side: true }), W('World’s Greatest Stretch', 50, { side: true }), W('Open Book Rotations', 50, { side: true }), W('Wall Slides', 40), W('Half-Kneeling Hip Flexor Stretch', 60, { side: true }), W('Butterfly Stretch', 45), W('Downward Dog', 40)]
+};
+const REC_FLOW = [W('Diaphragmatic Breathing', 60), W('Supine Windshield Wipers', 40, { alt: true }), W('Supine Figure Four Stretch', 60, { side: true }), W('Supine Hamstring Stretch', 50, { side: true }), W('Happy Baby Pose', 45), W('Puppy Pose', 40), W('Sphinx Pose', 30), W('Legs Up the Wall', 90)];
+// type: STR | COMP | CORE | FLEX | PRE | REC; n: how many of this kind were done before (rotation)
+function buildSession(type, n = 0, o = {}) {
+  const base = { type, ...SESSION[type], why: o.why || '' };
+  if (type === 'STR' || type === 'COMP') {
+    const [l1, l2] = POOL.legs[n % POOL.legs.length];
+    const items = [l1, POOL.push[n % POOL.push.length], l2, POOL.pull[n % POOL.pull.length], POOL.strCore[n % POOL.strCore.length]];
+    if (type === 'COMP') items.splice(4, 0, POOL.push[(n + 1) % POOL.push.length]);
+    return { ...base, warm: take(POOL.mobility, n, 2), circuit: { rounds: 3, rest: 15, roundRest: 30, items }, cool: [...take(POOL.hip, n, 1), ...take(POOL.hamstring, n, 1)] };
+  }
+  if (type === 'CORE') return { ...base, warm: take(POOL.mobility, n + 2, 2), circuit: { rounds: 2, rest: 15, roundRest: 30, items: take(POOL.core, n, 6) }, cool: [...take(POOL.hamstring, n + 1, 1), ...take(POOL.upper, n, 1)] };
+  if (type === 'FLEX') return { ...base, flow: [...take(POOL.mobility, n, 4), ...take(POOL.hamstring, n, 2), ...take(POOL.hip, n, 2), ...take(POOL.upper, n, 1), ...take(POOL.flow, n, 1)] };
+  if (type === 'PRE') return { ...base, tag: `Salė vakare · Gym ${o.plan || 'A'}`, flow: PRE_FLOW[o.plan] || PRE_FLOW.A };
+  return { ...base, flow: REC_FLOW };
+}
 
-function timeline(tpl) {
-  const T = MORNING[tpl], ph = [];
+function timeline(T) {
+  const ph = [];
   const push = (kind, dur, o) => ph.push({ kind, dur, ...o });
   const block = (b, sec) => { push('prep', PREP, { ex: b.name, section: sec }); push('work', b.sec, { ex: b.name, side: !!b.side, alt: !!b.alt, cue: b.cue, section: sec }); };
   (T.warm || []).forEach(b => block(b, 'Apšilimas'));
@@ -191,12 +227,11 @@ function timeline(tpl) {
       if (rest) push('rest', rest, { ex: (last ? c.items[0] : c.items[i + 1]).name, section: last ? 'Rato pertrauka' : sec });
     });
   }
-  (T.core || []).forEach(b => block(b, 'Pilvas'));
   (T.cool || []).forEach(b => block(b, 'Tempimas'));
   let t = 0; for (const p of ph) { p.t = t; t += p.dur; }
   return { ph, total: t };
 }
-const exercisesOf = tpl => { const T = MORNING[tpl]; return [...new Set([...(T.warm || []), ...(T.flow || []), ...(T.circuit?.items || []), ...(T.core || []), ...(T.cool || [])].map(b => b.name))]; };
+const exercisesOf = T => [...new Set([...(T.warm || []), ...(T.flow || []), ...(T.circuit?.items || []), ...(T.cool || [])].map(b => b.name))];
 
 /* ---------- v1 import (read-only) ---------- */
 function importV1(force = false) {
@@ -273,32 +308,53 @@ function gymOn(k) {
   if (d.skipGym) return null;
   return S.settings.gymDays.includes(wd(k)) && weekGymCount(k) < 2 ? nextPlan(k) : null;
 }
-// Muscles the gym worked hardest yesterday – a morning must not load them again.
-function blockedLoads(k) {
-  const p = gymOn(addDays(k, -1));
-  return new Set(p ? GYM[p].main : []);
+// Older saved mornings used other names; map them to today's session kinds.
+const ALIAS = { TONE: 'STR', G1: 'STR', G2: 'STR', PIL: 'CORE', MOB: 'PRE' };
+const kindOf = m => m?.done ? (ALIAS[m.tpl] || m.tpl) : null;
+const doneBefore = (types, k) => Object.keys(S.days).filter(x => x < k && types.includes(kindOf(S.days[x].morning))).length;
+const isGymDay = x => S.settings.gymDays.includes(wd(x));
+// Weekly balance: three lower-body strength sessions (two gym visits + one at home); every
+// gym visit that will not happen is made up at home with a longer strength morning. Legs
+// never work two days in a row. The rest of the week alternates abs/pilates and mobility.
+function homeSession(k) {
+  const m = mondayOf(k), y = addDays(k, -1), sat = addDays(m, 5), sun = addDays(m, 6);
+  let gymN = 0; const cnt = { STR: 0, COMP: 0, CORE: 0, FLEX: 0 };
+  for (let x = m; x < k; x = addDays(x, 1)) { if (gymDone(x)) gymN++; const t = kindOf(peek(x).morning); if (t in cnt) cnt[t]++; }
+  let future = 0;
+  for (let x = addDays(k, 1); x <= sun; x = addDays(x, 1)) if (peek(x).gymPlan || (isGymDay(x) && !peek(x).skipGym)) future++;
+  future = Math.min(future, Math.max(0, 2 - gymN));
+  const firstWeek = S.start > m;
+  const target = firstWeek ? Math.min(3, gymN + future + 1) : 3;
+  const missed = firstWeek ? 0 : Math.max(0, 2 - gymN - future);
+  const need = Math.max(0, target - gymN - future - cnt.STR - cnt.COMP);
+  const gymY = gymOn(y), yKind = kindOf(peek(y).morning);
+  const legsTired = !!gymY || yKind === 'STR' || yKind === 'COMP';
+  if (need > 0 && !legsTired) {
+    // With gym tomorrow, wait if a later day can still take it.
+    let later = 0;
+    for (let x = addDays(k, 2); x <= sat; x = addDays(x, 1)) if (!isGymDay(x) && !isGymDay(addDays(x, -1))) later++;
+    if (!(gymOn(addDays(k, 1)) && later >= need)) {
+      if (missed) return { type: 'COMP', why: `${missed === 1 ? 'Viena salė šią savaitę praleista' : 'Šią savaitę salės nebus'} – šiandien namuose daugiau jėgos: kojos, atsispaudimai, trauka. 3 ratai po 40 s.` };
+      return { type: 'STR', why: 'Savaitei trūksta vienos jėgos treniruotės – šiandien namuose kojos, rankos, nugara ir pilvas. 3 ratai po 40 s.' };
+    }
+  }
+  const want = { CORE: 2 - cnt.CORE, FLEX: 2 - cnt.FLEX };
+  const type = ['CORE', 'FLEX'].map((t, i) => ({ t, i, w: want[t], same: t === yKind ? 1 : 0 })).sort((a, b) => a.same - b.same || b.w - a.w || a.i - b.i)[0].t;
+  const what = type === 'CORE' ? 'pilvas, nugara ir laikysena, pabaigoje tempimas' : 'sąnarių judrumas ir viso kūno tempimas';
+  const why = gymY ? `Vakar buvai salėje – šiandien kojos ilsisi: ${what}.` : legsTired ? `Vakar dirbo kojos – šiandien jos ilsisi: ${what}.` : `Šiandien ${what}.`;
+  return { type, why };
 }
-// Home mornings over the week: whole-body toning once (as soon as it fits), then
-// abs/pilates and mobility in turn; never the same twice in a row, never yesterday's gym muscles.
-function homeTpl(k) {
-  const blocked = blockedLoads(k), cnt = {};
-  for (let x = mondayOf(k); x < k; x = addDays(x, 1)) { const m = peek(x).morning; if (m?.done) cnt[m.tpl] = (cnt[m.tpl] || 0) + 1; }
-  const fits = t => !MORNING[t].load.some(l => blocked.has(l));
-  if (fits('TONE') && (cnt.TONE || 0) < MORNING.TONE.quota) return 'TONE';
-  const yest = peek(addDays(k, -1)).morning?.tpl;
-  return ['PIL', 'FLEX'].map((t, i) => ({ t, i, left: MORNING[t].quota - (cnt[t] || 0), same: t === yest ? 1 : 0 }))
-    .sort((a, b) => a.same - b.same || b.left - a.left || a.i - b.i)[0].t;
-}
-// Returns a MORNING key, or 'NONE' (gym in the morning) / 'ASK' (gym day, time not chosen yet).
-function morningTpl(k = today()) {
-  const d = peek(k);
-  if (d.morning && MORNING[d.morning.tpl]) return d.morning.tpl;
-  if (S.active?.date === k) return S.active.tpl;
+// The morning for day k: a built session, or { type: 'NONE' } (gym in the morning) /
+// { type: 'ASK' } (gym day, time not chosen yet).
+function morningPlan(k = today()) {
+  if (S.active?.date === k && S.active.plan) return S.active.plan;
   const g = gymStatus(k);
-  if (['active', 'done', 'planned'].includes(g.state)) return g.when === 'morning' ? 'NONE' : 'MOB';
-  if (g.state === 'suggested') return 'ASK';
-  if (wd(k) === 6) return 'REC';
-  return homeTpl(k);
+  if (['active', 'done', 'planned'].includes(g.state)) return g.when === 'morning' ? { type: 'NONE' } : buildSession('PRE', 0, { plan: g.plan, why: `Vakare ${GYM[g.plan].title}, todėl rytą tik paruošiam sąnarius.` });
+  if (g.state === 'suggested') return { type: 'ASK' };
+  if (wd(k) === 6) return buildSession('REC', 0, { why: 'Poilsio diena: ramus tempimas ir kvėpavimas.' });
+  const h = homeSession(k);
+  const n = doneBefore(h.type === 'COMP' || h.type === 'STR' ? ['STR', 'COMP'] : [h.type], k);
+  return buildSession(h.type, n, h);
 }
 
 /* ---------- weekly goals ---------- */
@@ -421,7 +477,7 @@ function setTab(t) { tab = t; document.querySelectorAll('#tabbar button').forEac
 
 function render() {
   clearInterval(timer); timer = null;
-  if (S.active && S.active.date !== today()) { S.active = null; save(); }
+  if (S.active && (S.active.date !== today() || !S.active.plan)) { S.active = null; save(); }
   const g = peek(today()).gym;
   if (S.active?.running) return renderSession();
   if (S.view === 'gym' && g && g.status !== 'done') return renderGym();
@@ -447,28 +503,28 @@ function todayHTML() {
 }
 function resumeHTML() {
   const a = S.active; if (!a || a.running) return '';
-  const T = timeline(a.tpl), el = elapsed(a);
-  return `<div class="card resume"><p class="eyebrow" style="color:rgba(255,255,255,.7)">Nebaigta treniruotė</p><h2>${esc(MORNING[a.tpl].title)}</h2><p class="sub">Liko ${clock(T.total - el)}</p><div class="btnrow" style="margin-top:14px"><button class="btn white" data-act="resume">Tęsti</button><button class="btn ghost" style="color:#fff" data-act="quitAsk">Baigti</button></div></div>`;
+  const T = timeline(a.plan), el = elapsed(a);
+  return `<div class="card resume"><p class="eyebrow" style="color:rgba(255,255,255,.7)">Nebaigta treniruotė</p><h2>${esc(a.plan.title)}</h2><p class="sub">Liko ${clock(T.total - el)}</p><div class="btnrow" style="margin-top:14px"><button class="btn white" data-act="resume">Tęsti</button><button class="btn ghost" style="color:#fff" data-act="quitAsk">Baigti</button></div></div>`;
 }
 function morningHTML(k) {
-  const tpl = morningTpl(k), m = peek(k).morning;
-  if (tpl === 'ASK' && !m?.done) {
+  const T = morningPlan(k), m = peek(k).morning, real = !!(T.circuit || T.flow);
+  if (T.type === 'ASK' && !m?.done) {
     const P = GYM[gymStatus(k).plan];
     return `<div class="hero"><p class="eyebrow">Rytinė treniruotė · salės diena</p><h2>Kada šiandien salė?</h2><p class="sub">Nuo to priklauso rytas: salė vakare – ryte trumpas mobilumas, salė ryte – rytinės mankštos nėra. ${esc(P.title)}: ${esc(P.focus.toLowerCase())}.</p>
       <div class="btnrow" style="margin-top:14px"><button class="btn white" data-act="gymPlan" data-when="morning">Ryte</button><button class="btn white" data-act="gymPlan" data-when="evening">Vakare</button></div>
       <button class="btn ghost" style="color:#fff" data-act="gymSkip">Šiandien neisiu</button></div>`;
   }
-  if (tpl === 'NONE' && !m?.done) {
+  if (T.type === 'NONE' && !m?.done) {
     return `<div class="hero"><p class="eyebrow">Rytinė treniruotė</p><h2>Šiandien rytas – salėje</h2><p class="sub">Salė ryte, todėl atskiros rytinės mankštos nėra. Persigalvojai? Pakeisk salės laiką žemiau.</p></div>`;
   }
   if (m?.done) {
-    return `<div class="hero"><p class="eyebrow">Rytinė treniruotė</p><h2>${esc(m.title || MORNING[tpl]?.title || 'Rytinė treniruotė')}</h2><div class="done-badge" style="margin-top:14px">✓ ${m.done === true ? 'Atlikta' : 'Dalinai atlikta'} · ${mins(m.sec || 0)} min</div>${m.done !== true && MORNING[tpl] ? `<button class="btn ghost" data-act="start">Pakartoti nuo pradžių</button>` : ''}</div>`;
+    return `<div class="hero"><p class="eyebrow">Rytinė treniruotė</p><h2>${esc(m.title || T.title || 'Rytinė treniruotė')}</h2><div class="done-badge" style="margin-top:14px">✓ ${m.done === true ? 'Atlikta' : 'Dalinai atlikta'} · ${mins(m.sec || 0)} min</div>${m.done !== true && real ? `<button class="btn ghost" data-act="start">Pakartoti nuo pradžių</button>` : ''}</div>`;
   }
   if (S.active) return '';
-  const T = MORNING[tpl], tl = timeline(tpl);
-  const chips = exercisesOf(tpl).map(n => `<span class="chip">${esc(n)}</span>`).join('');
+  const tl = timeline(T);
+  const chips = exercisesOf(T).map(n => `<span class="chip">${esc(n)}</span>`).join('');
   return `<div class="hero"><p class="eyebrow">Rytinė treniruotė · ${esc(T.tag)}</p><h2>${esc(T.title)}</h2><p class="sub">${esc(T.why)}</p>
-    <div class="meta"><span class="pill">⏱ ${mins(tl.total)} min</span><span class="pill">${exercisesOf(tpl).length} pratimai</span>${T.circuit ? `<span class="pill">${T.circuit.rounds} ratai</span>` : ''}</div>
+    <div class="meta"><span class="pill">⏱ ${mins(tl.total)} min</span><span class="pill">${exercisesOf(T).length} pratimai</span>${T.circuit ? `<span class="pill">${T.circuit.rounds} ratai</span>` : ''}</div>
     <div class="preview">${chips}</div>
     <button class="btn white" data-act="start">▶ Pradėti</button></div>`;
 }
@@ -518,15 +574,15 @@ function elapsed(a, now = Date.now()) { return Math.max(0, ((a.pausedAt || now) 
 function phaseAt(T, el) { let i = T.ph.findIndex(p => el < p.t + p.dur); return i < 0 ? T.ph.length : i; }
 let lastPhase = -1, lastSec = -1, lastHalf = false;
 function startMorning() {
-  const k = today(), tpl = morningTpl(k);
+  const k = today(), plan = morningPlan(k);
   if (peek(k).morning?.done === true) { toast('Šiandienos rytinė jau atlikta.'); return; }
-  if (!MORNING[tpl]) return;
-  S.active = { date: k, tpl, startedAt: Date.now(), pausedAt: null, pausedMs: 0, offset: 0, running: true };
+  if (!(plan.circuit || plan.flow)) return;
+  S.active = { date: k, plan, startedAt: Date.now(), pausedAt: null, pausedMs: 0, offset: 0, running: true };
   save(); lastPhase = -1; beep('go'); lockScreen(); render();
 }
 function resumeMorning() { const a = S.active; if (!a) return; if (a.pausedAt) { a.pausedMs += Date.now() - a.pausedAt; a.pausedAt = null; } a.running = true; save(); lastPhase = -1; lockScreen(); render(); }
 function renderSession() {
-  const a = S.active, T = timeline(a.tpl);
+  const a = S.active, T = timeline(a.plan);
   document.body.classList.add('playing');
   $('#app').innerHTML = `<div class="session work" id="sess">
     <div class="s-top"><button class="glass" data-act="quitAsk" aria-label="Baigti">×</button><div class="mid"><small id="sSection"></small><b id="sLeft"></b></div><button class="glass" data-act="sound" aria-label="Garsas">${S.settings.sound ? '♪' : '✕'}</button></div>
@@ -539,7 +595,7 @@ function renderSession() {
 }
 function tick() {
   const a = S.active; if (!a) return;
-  const T = timeline(a.tpl), el = elapsed(a), i = phaseAt(T, el);
+  const T = timeline(a.plan), el = elapsed(a), i = phaseAt(T, el);
   if (i >= T.ph.length) { finishMorning(true); return; }
   const p = T.ph[i], left = p.t + p.dur - el, inPh = el - p.t;
   if (i !== lastPhase) {
@@ -582,7 +638,7 @@ function pauseToggle() {
 }
 function jump(dir) {
   const a = S.active; if (!a) return;
-  const T = timeline(a.tpl), el = elapsed(a), i = phaseAt(T, el);
+  const T = timeline(a.plan), el = elapsed(a), i = phaseAt(T, el);
   let target;
   if (dir > 0) target = i < T.ph.length ? T.ph[i].t + T.ph[i].dur : T.total;
   else { const p = T.ph[Math.min(i, T.ph.length - 1)]; target = el - p.t > 3 || i === 0 ? p.t : T.ph[i - 1].t; }
@@ -591,9 +647,9 @@ function jump(dir) {
 function finishMorning(complete) {
   clearInterval(timer); timer = null;
   const a = S.active; if (!a) return;
-  const T = timeline(a.tpl), el = Math.min(T.total, elapsed(a));
+  const T = timeline(a.plan), el = Math.min(T.total, elapsed(a));
   const done = complete || el / T.total >= .85 ? true : 'partial';
-  day(a.date).morning = { tpl: a.tpl, title: MORNING[a.tpl].title, done, sec: Math.round(el), at: new Date().toISOString() };
+  day(a.date).morning = { tpl: a.plan.type, title: a.plan.title, done, sec: Math.round(el), at: new Date().toISOString() };
   S.active = null; save(); unlockScreen();
   document.body.classList.remove('playing');
   if (done === true) { beep('done'); say('Workout complete. Amazing job!'); }
@@ -604,7 +660,7 @@ function finishMorning(complete) {
 function quitAsk() {
   const a = S.active; if (!a) return;
   if (!a.pausedAt) { a.pausedAt = Date.now(); save(); }
-  const T = timeline(a.tpl), el = elapsed(a);
+  const T = timeline(a.plan), el = elapsed(a);
   sheet('Baigti treniruotę?', `<p class="sub">Atlikta ${clock(el)} iš ${clock(T.total)}.</p><div style="margin-top:16px"><button class="btn grad" data-act="resume">Tęsti</button><button class="btn" data-act="quitSave">Baigti ir išsaugoti</button><button class="btn soft" data-act="quitLater">Tęsti vėliau</button><button class="btn ghost" data-act="quitDiscard">Atmesti</button></div>`);
 }
 
@@ -881,7 +937,7 @@ function boot() {
       if (reg.active) send(); else navigator.serviceWorker.ready.then(send);
     }).catch(() => {});
   }
-  window.STEFIT2 = { S: () => S, timeline, morningTpl, gymStatus, advise, weekStats, importV1, version: VERSION };
+  window.STEFIT2 = { S: () => S, timeline, morningPlan, buildSession, gymStatus, advise, weekStats, importV1, version: VERSION };
 }
 boot();
 })();
