@@ -3,7 +3,7 @@
    Data lives under "stefit2"; v1 history ("stefit.app.v1") is copied once, never modified. */
 (() => {
 'use strict';
-const VERSION = '2.2.0';
+const VERSION = '2.2.1';
 const KEY = 'stefit2', V1KEY = 'stefit.app.v1';
 
 /* ---------- helpers ---------- */
@@ -418,6 +418,11 @@ function advise(item, name) {
 /* ---------- media ---------- */
 // visuals.js declares a global `const EXERCISE_MEDIA` (not a window property).
 const MEDIA = (() => { try { return typeof EXERCISE_MEDIA !== 'undefined' ? EXERCISE_MEDIA : {}; } catch { return {}; } })();
+// Illustrations drawn for v2 (no picture existed): stored in the app, work offline.
+Object.assign(MEDIA, Object.fromEntries([
+  ['Hip Abduction Machine', 'hip-abduction-machine'], ['Cable Hip Abduction', 'cable-hip-abduction'], ['Pallof Press', 'pallof-press'],
+  ['Cable Crunch', 'cable-crunch'], ['Wall Bar Knee Raises', 'wall-bar-knee-raises'], ['Kardio po salės', 'cardio-incline-walk']
+].map(([n, f]) => [n, { images: ['./v2/ex-' + f + '.svg'], source: 'STEFIT originali iliustracija' }])));
 function media(name, compact = false) {
   const x = MEDIA[name];
   if (x?.images?.length) {
@@ -495,7 +500,7 @@ function ringsHTML(st) {
     <div><i style="background:#8E4A8E"></i><b>Salė</b><span>${st.gym}/2</span></div>
     <div><i style="background:#21A97F"></i><b>Rytinės</b><span>${st.morning}/5</span></div></div></div>`;
 }
-function greeting() { const h = new Date().getHours(); return h < 11 ? 'Labas rytas' : h < 18 ? 'Laba diena' : 'Labas vakaras'; }
+function greeting() { return 'Labas, Juste'; }
 function todayHTML() {
   const k = today(), st = weekStats(k);
   return `<div class="top"><div><p class="eyebrow">${esc(DAY_NAME[wd(k)])}, ${esc(fmtDate(k))}</p><h1>${greeting()}</h1></div><button class="iconbtn" data-act="settings" aria-label="Nustatymai">${ICON.gear}</button></div>
@@ -709,7 +714,7 @@ function gymCardHTMLItem(rec, it, n, done) {
     if (it.kind === 'warm') {
       body = `${media(it.name, true)}<p class="cue">${esc(info(it.name).cue || it.note)}</p><button class="btn ${done ? 'soft' : ''}" data-act="gymWarm" data-id="${it.id}">${done ? '✓ Atlikta' : 'Pažymėti atlikta'}</button>`;
     } else if (it.kind === 'cardio') {
-      body = `<p class="cue">${esc(info(it.name).cue)}</p><div class="cardio-in"><input type="number" inputmode="numeric" min="1" max="180" id="cardioMin" value="${e?.min || it.min}" aria-label="Minutės"><span class="small">min</span><button class="btn ${done ? 'soft' : ''} sm" style="margin-left:auto" data-act="gymCardio" data-id="${it.id}">${done ? '✓ Įskaityta' : '✓ Atlikau'}</button></div>`;
+      body = `${media(it.name, true)}<p class="cue">${esc(info(it.name).cue)}</p><div class="cardio-in"><input type="number" inputmode="numeric" min="1" max="180" id="cardioMin" value="${e?.min || it.min}" aria-label="Minutės"><span class="small">min</span><button class="btn ${done ? 'soft' : ''} sm" style="margin-left:auto" data-act="gymCardio" data-id="${it.id}">${done ? '✓ Įskaityta' : '✓ Atlikau'}</button></div>`;
     } else {
       const adv = advise(it, it.name), bw = it.kind === 'body' || BODYWEIGHT.has(it.name);
       const rows = Math.max(it.sets, sets.length);
