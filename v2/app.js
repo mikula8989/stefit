@@ -3,7 +3,7 @@
    Data lives under "stefit2"; v1 history ("stefit.app.v1") is copied once, never modified. */
 (() => {
 'use strict';
-const VERSION = '2.3.0';
+const VERSION = '2.4.0';
 const KEY = 'stefit2', V1KEY = 'stefit.app.v1';
 // The app runs at /stefit/ (main address) and still at /stefit/v2/; shared files live at the repo root.
 const ROOT = /\/v2\/(index\.html)?$/.test(location.pathname) ? '../' : './';
@@ -419,34 +419,129 @@ function advise(item, name) {
 }
 
 /* ---------- media ---------- */
-// visuals.js declares a global `const EXERCISE_MEDIA` (not a window property).
-const MEDIA = (() => { try { return typeof EXERCISE_MEDIA !== 'undefined' ? EXERCISE_MEDIA : {}; } catch { return {}; } })();
-// Pictures for exercises the v1 set had none for (RepDB, free for in-app use with attribution); stored in the app.
-const rp = (f, labels, ref) => ({ images: f.map(x => './v2/ex-' + x + '.webp'), labels, source: 'RepDB', ref: 'https://exercise-dataset.com/exercise/' + ref + '/' });
-Object.assign(MEDIA, {
-  'Hip Abduction Machine': rp(['hip-abduction-start', 'hip-abduction-peak', 'equipment-hip-abduction-machine'], ['1. Keliai kartu', '2. Keliai į šonus', 'Treniruoklis'], 'hip-abduction'),
-  'Cable Hip Abduction': rp(['standing-hip-abduction-start', 'standing-hip-abduction-peak'], ['1. Stovėk tiesiai', '2. Koja į šoną'], 'standing-hip-abduction'),
-  'Pallof Press': rp(['cable-pallof-press-start', 'cable-pallof-press-peak'], ['1. Rankena prie krūtinės', '2. Ištiesk rankas'], 'cable-pallof-press'),
-  'Cable Crunch': rp(['cable-crunch-start', 'cable-crunch-peak'], ['1. Virvė prie galvos', '2. Susiriesk'], 'cable-crunch'),
-  'Wall Bar Knee Raises': rp(['hanging-knee-raise-start', 'hanging-knee-raise-peak'], ['1. Kabok', '2. Kelk kelius'], 'hanging-knee-raise'),
-  'Kardio po salės': rp(['incline-treadmill-walk-main'], null, 'incline-treadmill-walk')
-});
+// IDs refer to the artwork, independent of programme order and saved sessions.
+const MEDIA = Object.fromEntries(Object.entries({
+  'Glute Bridge': 1,
+  'Dumbbell Reverse Lunges': 2,
+  'Goblet Squat': 3,
+  'Dumbbell Romanian Deadlift': 4,
+  'Supported Split Squat': 5,
+  'Side Plank': 6,
+  'Dead Bug': 7,
+  'Bird Dog': 8,
+  'Reverse Crunch': 9,
+  'Knee Push-ups': 10,
+  'Pilates Swimming': 11,
+  'Cat-Cow': 12,
+  'World’s Greatest Stretch': 13,
+  'Hamstring Sweeps': 14,
+  'Quadruped Hip CARs': 15,
+  'Thread the Needle': 16,
+  'Pigeon Stretch': 17,
+  'Half-Kneeling Hip Flexor Stretch': 18,
+  'Supine Figure Four Stretch': 19,
+  'Butterfly Stretch': 20,
+  'Child’s Pose with Side Reach': 21,
+  'Sphinx Pose': 22,
+  'Downward Dog': 23,
+  'Open Book Rotations': 24,
+  'Diaphragmatic Breathing': 25,
+  'Supine Windshield Wipers': 26,
+  'Happy Baby Pose': 27,
+  'Puppy Pose': 28,
+  'Legs Up the Wall': 29,
+  'Dumbbell Bent-over Row': 30,
+  'Bear Plank Shoulder Taps': 31,
+  'Knee-to-Wall Ankle Mobilization': 32,
+  'Adductor Rockbacks': 33,
+  'Wall Slides': 34,
+  'Doorway Chest Stretch': 35,
+  'Standing Dumbbell Shoulder Press': 36,
+  'Dumbbell Woodchop': 37,
+  'Supported Hip Airplane': 38,
+  'Single Leg Balance & Reach': 39,
+  'Shoulder CARs': 40,
+  'Prone Thoracic Extension': 41,
+  'Active Hamstring Stretch': 42,
+  'Standing Elevated Hamstring Stretch': 43,
+  'Seated Single Leg Hamstring Stretch': 44,
+  'Half Split Stretch': 45,
+  'Supine Hamstring Stretch': 46,
+  'Standing Quad Stretch': 47,
+  'Downward Dog to Upward Dog Flow': 48,
+  'Stationary Bike / Elliptical': 49,
+  'Bodyweight Squats': 50,
+  'Standing Leg Swings': 51,
+  'Pallof Press': 52,
+  'Cable Crunch': 53,
+  'Step-ups': 54,
+  'Wall Bar Knee Raises': 55,
+  'Leg Press': 56,
+  'Hack Squat': 57,
+  'Hip Abduction Machine': 58,
+  'Cable Hip Abduction': 59,
+  'Seated Leg Curl': 60,
+  'Lying Leg Curl': 61,
+  'Lat Pulldown': 62,
+  'Assisted Pull-ups': 63,
+  'Single-Arm Cable Pulldown': 64,
+  'Machine Chest Press': 65,
+  'Dumbbell Bench Press': 66,
+  'Push-ups': 67,
+  'Cable Pull-through': 68,
+  'Supported Single-Leg RDL': 69,
+  'Dumbbell Step-ups': 70,
+  'Seated Cable Row': 71,
+  'Chest-Supported Dumbbell Row': 72,
+  'Single-Arm Dumbbell Row': 73,
+  'Machine Shoulder Press': 74,
+  'Seated Dumbbell Shoulder Press': 75,
+  'Captain’s Chair Knee Raises': 76,
+  'Lying Knee Raises': 77,
+  'Kardio po salės': 78
+}).map(([name, id]) => [name, { images: ['./assets/anatomy/' + id + '.webp'] }]));
+
 function media(name, compact = false) {
-  const x = MEDIA[name];
-  if (x?.images?.length) {
-    const imgs = x.images.slice(0, 3).map((u, i) => {
-      const src = asset(u);
-      return `<figure><img src="${esc(src)}" alt="${esc(name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">${x.labels?.[i] ? `<figcaption>${esc(x.labels[i])}</figcaption>` : ''}</figure>`;
-    }).join('');
-    return `<div class="media${compact ? ' compact' : ''}">${imgs}</div>`;
+  const src = MEDIA[name]?.images[0];
+  if (src) {
+    return `<div class="media${compact ? ' compact' : ''}"><button type="button" class="pose" aria-label="Padidinti – ${esc(name)}"><img src="${esc(asset(src))}" alt="${esc(name)}" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>`;
   }
   const q = encodeURIComponent(name + ' exercise how to');
   return `<div class="noimg"><div>${ICON.spark}<b>${esc(name)}</b><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener noreferrer">Žiūrėti pavyzdį ↗</a></div></div>`;
 }
 document.addEventListener('error', e => {
   const img = e.target; if (img?.tagName !== 'IMG' || !img.closest('.media')) return;
-  img.closest('figure').hidden = true;
+  img.closest('.media').hidden = true;
 }, true);
+
+let detail;
+document.addEventListener('click', e => {
+  const button = e.target.closest('.pose');
+  if (!button) return;
+  const img = button.querySelector('img');
+  detail = document.createElement('dialog');
+  detail.className = 'pose-detail';
+  detail.setAttribute('aria-label', img.alt);
+  detail.innerHTML = '<button type="button" aria-label="Uždaryti">×</button>';
+  // In portrait, stack wide motion pairs so each pose uses the full screen width.
+  const id = Number(img.src.match(/(\d+)\.webp$/)?.[1]);
+  if (matchMedia('(orientation: portrait)').matches &&
+      [1,7,8,9,10,11,12,15,16,24,26,31,33,41,42,48,61,66,67,71,77].includes(id)) {
+    const split = id === 7 ? 46.9 : id === 8 ? 48.6 : 50;
+    for (const width of [split, 100 - split]) {
+      const frame = document.createElement('div');
+      frame.className = 'pose-frame';
+      const pose = img.cloneNode();
+      pose.style.width = (10000 / width) + '%';
+      frame.append(pose);
+      detail.append(frame);
+    }
+  } else detail.append(img.cloneNode());
+  document.body.append(detail);
+  detail.addEventListener('click', () => detail.close());
+  detail.addEventListener('close', e => e.target.remove(), { once: true });
+  detail.showModal();
+});
 
 /* ---------- sound & voice ---------- */
 let audio = null;
@@ -617,6 +712,7 @@ function tick() {
     const nextWork = T.ph.slice(i + 1).find(x => x.kind === 'work' && x.ex !== p.ex) || null;
     $('#sLabel').textContent = p.kind === 'prep' ? 'Pasiruošk' : p.kind === 'rest' ? 'Poilsis · toliau' : (p.section || '');
     $('#sTitle').textContent = p.ex;
+    if (detail?.open) detail.close();
     $('#sMedia').innerHTML = media(p.ex, true);
     $('#sCue').textContent = p.cue || info(p.ex).cue || '';
     $('#sNext').innerHTML = p.kind === 'work' && nextWork ? `Toliau: <b>${esc(nextWork.ex)}</b>` : '';
@@ -946,6 +1042,7 @@ function boot() {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).then(reg => {
       const imgs = Object.values(MEDIA).flatMap(x => x.images || []).filter(u => /^\.\//.test(u)).map(asset);
       const send = () => (reg.active || navigator.serviceWorker.controller)?.postMessage({ type: 'cache', urls: [...new Set(imgs)] });
+      navigator.serviceWorker.addEventListener('controllerchange', send);
       if (reg.active) send(); else navigator.serviceWorker.ready.then(send);
     }).catch(() => {});
   }

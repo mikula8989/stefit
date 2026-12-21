@@ -140,11 +140,24 @@ body.gymmode #app{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .s-ctrl .side{width:62px;font-size:24px}
 
 /* media */
-.media{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;background:#fff}
-.media figure{margin:0;position:relative;background:#F7F2F7}
-.media img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
-.media figcaption{position:absolute;left:8px;bottom:6px;font-size:11px;font-weight:800;background:rgba(255,255,255,.9);color:var(--plum);border-radius:8px;padding:2px 7px}
-.media.compact img{aspect-ratio:16/10}
+.media{background:#fff;overflow:hidden}
+.pose{display:block;position:relative;width:100%;padding:5px;background:white;border:none;cursor:zoom-in}
+.pose img{display:block;width:100%;height:clamp(150px,26dvh,260px);object-fit:contain}
+.pose svg{position:absolute;right:9px;top:8px;width:22px;height:22px;padding:2px;stroke:var(--plum);stroke-width:2;fill:none;border-radius:6px;background:#fffe}
+.pose-detail{margin:auto;padding:0;border:none;border-radius:16px;background:white;width:min(98vw,1200px);max-width:98vw;max-height:96dvh}
+.pose-detail::backdrop{background:#200d24d9}
+.pose-detail img{width:100%;max-height:calc(96dvh - 46px);object-fit:contain;display:block;cursor:zoom-out}
+.pose-detail button{display:block;margin-left:auto;width:44px;height:44px;font-size:30px;color:var(--plum);background:white}
+.s-ring{width:min(47vw,22dvh,220px);margin:8px 0}
+.s-ring .time{font-size:min(12vw,6.4dvh,58px)}
+@media(max-height:740px){
+ .s-main{padding-top:6px}
+ .s-title{font-size:21px}
+ .s-ring{width:17dvh}
+ .s-ring .time{font-size:5.1dvh}
+ .s-cue,.s-next{font-size:14px;line-height:1.25;margin-top:6px}
+ .s-ctrl button{height:50px}
+}
 .noimg{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;background:var(--grad-soft);color:var(--plum);padding:18px}
 .noimg svg{width:54px;height:54px;fill:none;stroke:var(--pink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 6px}
 .noimg b{display:block;font-size:17px}
@@ -168,6 +181,7 @@ body.gymmode #app{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .gx-chev{color:var(--muted);transition:transform .2s;font-size:20px}
 .gx.open .gx-chev{transform:rotate(180deg)}
 .gx-body{padding:0 16px 16px}
+
 .gx-body .media{border-radius:16px;overflow:hidden;margin-bottom:10px}
 .cue{font-size:14px;color:var(--ink2);margin:0 0 10px}
 .advice{background:var(--peach);color:#7A3A2C;border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:12px}
@@ -268,3 +282,6 @@ body.gymmode #app{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .btn.sm{white-space:nowrap}
+.pose-frame{display:flex;overflow:hidden}
+.pose-frame:last-child{justify-content:flex-end}
+.pose-frame img{flex:none;max-width:none;max-height:none}
