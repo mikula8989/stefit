@@ -3,7 +3,7 @@
    Data lives under "stefit2"; v1 history ("stefit.app.v1") is copied once, never modified. */
 (() => {
 'use strict';
-const VERSION = '2.4.1';
+const VERSION = '2.4.2';
 const KEY = 'stefit2', V1KEY = 'stefit.app.v1';
 // The app runs at /stefit/ (main address) and still at /stefit/v2/; shared files live at the repo root.
 const ROOT = /\/v2\/(index\.html)?$/.test(location.pathname) ? '../' : './';
@@ -84,7 +84,7 @@ const INFO = {
   'Legs Up the Wall': { cue: 'Atsigulk, kojas atremk į sieną. Ramus kvėpavimas.', en: 'Legs up the wall. Relax.' },
   'Dumbbell Bent-over Row': { cue: 'Minkšti keliai, dubuo atgal, nugara tiesi. Trauk abu hantelius link šonkaulių, mentes suvesk, lėtai nuleisk.', en: 'Hinge forward. Pull the weights to your ribs.' },
   'Bear Plank Shoulder Taps': { cue: 'Keturpėsčia, keliai vos virš grindų. Pakaitomis paliesk priešingą petį, dubuo nejuda.', en: 'Knees just off the floor. Tap opposite shoulders.' },
-  'Wall Tibialis Raises': { cue: 'Atsiremk nugara į sieną, pėdas pastatyk žingsnį į priekį. Kulnus laikyk ant grindų. Pakelk abiejų pėdų priekį, trumpai palaikyk ir lėtai nuleisk.', en: 'Back against the wall. Heels down. Lift both forefeet, hold, and lower slowly.' },
+  'Prone W Raises': { cue: 'Atsigulk ant pilvo, kaktą atremk į rankšluostį. Rankas sulenk W forma, nykščius nukreipk aukštyn. Suglausk mentes, pakelk alkūnes ir plaštakas, palaikyk 2 s ir lėtai nuleisk. Krūtinės nekelk.', en: 'Face down, arms in a W. Squeeze shoulder blades, lift arms, hold two seconds and lower.' },
   'Adductor Rockbacks': { cue: 'Keturpėsčia, vieną koją ištiesk į šoną. Dubenį lėtai stumk atgal link kulnų ir grįžk.', en: 'One leg out to the side. Rock your hips back.' },
   'Wall Slides': { cue: 'Nugara ir dilbiai prie sienos. Slink rankomis aukštyn ir žemyn, šonkauliai ramūs.', en: 'Slide your arms up and down the wall.' },
   'Doorway Chest Stretch': { cue: 'Dilbis prie durų staktos, alkūnė peties aukštyje. Švelniai perkelk krūtinę pirmyn.', en: 'Forearm on the door frame. Lean gently forward.' },
@@ -171,7 +171,7 @@ const PREP = 10;
 // Exercise pools. Each session takes a few from each pool, starting further along every
 // time that kind of session is done, so the exercises keep changing.
 const POOL = {
-  mobility: [W('Cat-Cow', 40), W('Quadruped Hip CARs', 50, { side: true }), W('Wall Tibialis Raises', 40), W('World’s Greatest Stretch', 50, { side: true }), W('Thread the Needle', 50, { side: true }), W('Adductor Rockbacks', 50, { side: true }), W('Wall Slides', 40), W('Open Book Rotations', 50, { side: true }), W('Shoulder CARs', 40, { side: true }), W('Prone Thoracic Extension', 40)],
+  mobility: [W('Cat-Cow', 40), W('Quadruped Hip CARs', 50, { side: true }), W('Prone W Raises', 40), W('World’s Greatest Stretch', 50, { side: true }), W('Thread the Needle', 50, { side: true }), W('Adductor Rockbacks', 50, { side: true }), W('Wall Slides', 40), W('Open Book Rotations', 50, { side: true }), W('Shoulder CARs', 40, { side: true }), W('Prone Thoracic Extension', 40)],
   hamstring: [W('Hamstring Sweeps', 40, { alt: true }), W('Active Hamstring Stretch', 50, { side: true }), W('Standing Elevated Hamstring Stretch', 50, { side: true }), W('Seated Single Leg Hamstring Stretch', 50, { side: true }), W('Half Split Stretch', 50, { side: true }), W('Supine Hamstring Stretch', 50, { side: true })],
   hip: [W('Half-Kneeling Hip Flexor Stretch', 60, { side: true }), W('Pigeon Stretch', 60, { side: true }), W('Supine Figure Four Stretch', 60, { side: true }), W('Butterfly Stretch', 45), W('Standing Quad Stretch', 50, { side: true })],
   upper: [W('Doorway Chest Stretch', 50, { side: true }), W('Child’s Pose with Side Reach', 50, { side: true }), W('Puppy Pose', 40)],
@@ -194,7 +194,7 @@ const SESSION = {
   REC: { title: 'Atsigavimas', tag: 'Sekmadienis · ramiai' }
 };
 const PRE_FLOW = {
-  A: [W('Cat-Cow', 40), W('Wall Tibialis Raises', 40), W('Quadruped Hip CARs', 50, { side: true }), W('Adductor Rockbacks', 50, { side: true }), W('Wall Slides', 40), W('Thread the Needle', 50, { side: true }), W('Half-Kneeling Hip Flexor Stretch', 60, { side: true }), W('Child’s Pose with Side Reach', 50, { side: true }), W('Downward Dog', 40)],
+  A: [W('Cat-Cow', 40), W('Prone W Raises', 40), W('Quadruped Hip CARs', 50, { side: true }), W('Adductor Rockbacks', 50, { side: true }), W('Wall Slides', 40), W('Thread the Needle', 50, { side: true }), W('Half-Kneeling Hip Flexor Stretch', 60, { side: true }), W('Child’s Pose with Side Reach', 50, { side: true }), W('Downward Dog', 40)],
   B: [W('Cat-Cow', 40), W('Hamstring Sweeps', 40, { alt: true }), W('Quadruped Hip CARs', 50, { side: true }), W('World’s Greatest Stretch', 50, { side: true }), W('Open Book Rotations', 50, { side: true }), W('Wall Slides', 40), W('Half-Kneeling Hip Flexor Stretch', 60, { side: true }), W('Butterfly Stretch', 45), W('Downward Dog', 40)]
 };
 const REC_FLOW = [W('Diaphragmatic Breathing', 60), W('Supine Windshield Wipers', 40, { alt: true }), W('Supine Figure Four Stretch', 60, { side: true }), W('Supine Hamstring Stretch', 50, { side: true }), W('Happy Baby Pose', 45), W('Puppy Pose', 40), W('Sphinx Pose', 30), W('Legs Up the Wall', 90)];
@@ -452,7 +452,7 @@ const MEDIA = Object.fromEntries(Object.entries({
   'Legs Up the Wall': 29,
   'Dumbbell Bent-over Row': 30,
   'Bear Plank Shoulder Taps': 31,
-  'Wall Tibialis Raises': 79,
+  'Prone W Raises': 80,
   'Adductor Rockbacks': 33,
   'Wall Slides': 34,
   'Doorway Chest Stretch': 35,
@@ -526,7 +526,7 @@ document.addEventListener('click', e => {
   // In portrait, stack wide motion pairs so each pose uses the full screen width.
   const id = Number(img.src.match(/(\d+)\.webp$/)?.[1]);
   if (matchMedia('(orientation: portrait)').matches &&
-      [1,7,8,9,10,11,12,15,16,24,26,31,33,41,42,48,61,66,67,71,77].includes(id)) {
+      [1,7,8,9,10,11,12,15,16,24,26,31,33,41,42,48,61,66,67,71,77,80].includes(id)) {
     const split = id === 7 ? 46.9 : id === 8 ? 48.6 : 50;
     for (const width of [split, 100 - split]) {
       const frame = document.createElement('div');
