@@ -1,6 +1,6 @@
 /* stefit service worker for the main address (/stefit/). It replaces the v1 worker: removes the v1 caches, keeps its own (svroot-). */
-const CACHE = 'svroot-cache-2.4.2';
-const SHELL = ['./', './index.html', './v2/style.css?v=2.4.0', './v2/app.js?v=2.4.2', './manifest.json', './v2/icon.svg', './v2/icon-180.png', './v2/icon-512.png', './data.js?v=2'];
+const CACHE = 'svroot-cache-2.4.3';
+const SHELL = ['./', './index.html', './v2/style.css?v=2.4.0', './v2/app.js?v=2.4.3', './manifest.json', './v2/icon.svg', './v2/icon-180.png', './v2/icon-512.png', './data.js?v=2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
