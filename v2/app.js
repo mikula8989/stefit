@@ -3,7 +3,7 @@
    Data lives under "stefit2"; v1 history ("stefit.app.v1") is copied once, never modified. */
 (() => {
 'use strict';
-const VERSION = '4.2.0';
+const VERSION = '4.2.1';
 const PL = window.StefitPlan, timeline = PL.timeline;
 const KEY = 'stefit2', V1KEY = 'stefit.app.v1';
 // The app runs at /stefit/ (main address) and still at /stefit/v2/; shared files live at the repo root.
@@ -561,18 +561,22 @@ function resumeHTML() {
   const T = timeline(a.plan), el = elapsed(a);
   return `<div class="card resume"><p class="eyebrow" style="color:rgba(255,255,255,.7)">Nebaigta treniruotė</p><h2>${esc(a.plan.title)}</h2><p class="sub">Liko ${clock(T.total - el)}</p><div class="btnrow" style="margin-top:14px"><button class="btn white" data-act="resume">Tęsti</button><button class="btn ghost" style="color:#fff" data-act="quitAsk">Baigti</button></div></div>`;
 }
+let homeOpen = false;
 function homeHTML(k) {
   const m = peek(k).morning;
   if (S.active) return '';
   if (m?.done) return `<div class="hero"><p class="eyebrow">Namie</p><h2>${esc(m.title || 'Treniruotė namie')}</h2><div class="done-badge" style="margin-top:14px">✓ ${m.done === true ? 'Atlikta' : 'Dalinai atlikta'} · ${mins(m.sec || 0)} min</div>${m.done !== true ? `<button class="btn ghost" data-act="start">Pakartoti nuo pradžių</button>` : '<p class="sub" style="margin-top:12px">Kita treniruotė bus sudaryta rytoj pagal tai, ką padarei.</p>'}</div>`;
   const T = homePlan(k), tl = timeline(T), names = exercisesOf(T), later = !!peek(k).gymLater, noJump = !!peek(k).noJump;
   const rounds = T.blocks ? `${T.blocks.length} blokai po ${T.blocks[0].rounds} ratus` : T.circuit ? `${T.circuit.rounds} ratai` : '';
-  return `<div class="hero"><p class="eyebrow">Namie · ${esc(T.tag)}</p><h2>${esc(T.title)}</h2><p class="sub">${esc(T.why)}</p>
-    <div class="meta"><span class="pill">⏱ ${mins(tl.total)} min</span>${rounds ? `<span class="pill">${rounds}</span>` : ''}${T.yoga ? `<span class="pill">${T.type === 'YOGA' ? `${T.yoga.segs.length} pozos` : 'joga pabaigoje'}</span>` : ''}</div>
-    <div class="preview">${(T.type === 'YOGA' ? T.yoga.flow : [...new Set([...stationsOf(T).map(b => b.name), ...names])]).map(n => `<span class="chip">${esc(n)}</span>`).join('')}</div>
+  const info = [`${mins(tl.total)} min`, rounds, T.yoga ? (T.type === 'YOGA' ? `${T.yoga.segs.length} pozos` : 'joga') : ''].filter(Boolean).join(' · ');
+  // Short on purpose: both start buttons have to fit on the first screen. The rest opens on tap.
+  return `<div class="hero slim"><p class="eyebrow">Namie</p><h2>${esc(T.title)}</h2><p class="sub">${esc(info)}</p>
     <button class="btn white" data-act="start">▶ Namie</button>
+    <button class="more" data-act="homeMore" aria-expanded="${homeOpen}">Pratimai ir pasirinkimai<i aria-hidden="true">${homeOpen ? '▴' : '▾'}</i></button>
+    <div class="more-in"${homeOpen ? '' : ' hidden'}><p class="sub">${esc(T.why)}</p>
+    <div class="preview">${(T.type === 'YOGA' ? T.yoga.flow : [...new Set([...stationsOf(T).map(b => b.name), ...names])]).map(n => `<span class="chip">${esc(n)}</span>`).join('')}</div>
     ${peek(k).gym ? '' : `<button class="later" role="switch" aria-checked="${later}" data-act="gymLater"><span>Šiandien dar eisiu į salę</span><i class="toggle" aria-hidden="true"></i></button>`}
-    ${T.jumps || noJump ? `<button class="later" role="switch" aria-checked="${noJump}" data-act="noJump"><span>Šiandien be šuolių</span><i class="toggle" aria-hidden="true"></i></button>` : ''}</div>`;
+    ${T.jumps || noJump ? `<button class="later" role="switch" aria-checked="${noJump}" data-act="noJump"><span>Šiandien be šuolių</span><i class="toggle" aria-hidden="true"></i></button>` : ''}</div></div>`;
 }
 function gymCardHTML(k) {
   const d = peek(k), plan = nextPlan(k), P = GYM[plan], n = last7(k).gym, lastK = lastGymBefore(k), ago = lastK ? diffDays(k, lastK) : null;
@@ -581,9 +585,9 @@ function gymCardHTML(k) {
   else if (d.gym) body = `<h2>${esc(P.title)} vyksta</h2><p class="sub">${esc(P.focus)} · ${esc(P.extra)}</p><div class="btnrow"><button class="btn grad" data-act="gymOpen">Tęsti salę</button></div>`;
   else {
     const hint = ago === 1 ? 'Salėje buvai vakar, šiandien geriau namie.' : n >= 2 ? `Per 7 dienas jau ${n} kartai, tikslas pasiektas.` : ago == null ? '' : `Paskutinį kartą prieš ${ago} d., per 7 dienas ${n} iš 2.`;
-    body = `<h2>${esc(P.title)}</h2><p class="sub">${esc(P.focus)} · ${esc(P.extra)}. Apie 50 min. ${esc(hint)}</p><div class="btnrow"><button class="btn grad" data-act="gymStart">▶ Salė</button></div>`;
+    body = `<h2>${esc(P.title)}</h2><p class="sub">${esc(P.focus)} · ~50 min</p>${hint ? `<p class="small">${esc(hint)}</p>` : ''}<div class="btnrow"><button class="btn grad" data-act="gymStart">▶ Salė</button></div>`;
   }
-  return `<div class="card gymcard"><span class="tag">SALĖ</span>${body}</div>`;
+  return `<div class="card gymcard slim"><span class="tag">SALĖ</span>${body}</div>`;
 }
 /* ---------- priorities ---------- */
 // The next 7 days with these priorities, if she goes to the gym on the same weekdays as last week.
@@ -1151,6 +1155,7 @@ document.addEventListener('click', e => {
     case 'prio': prioSheet(); break;
     case 'prioSet': S.prio = { ...S.prio, [b.dataset.id]: +b.dataset.v }; save(); prioSheet(); keepScroll(); break;
     case 'prioReset': S.prio = {}; save(); prioSheet(); keepScroll(); break;
+    case 'homeMore': homeOpen = !homeOpen; keepScroll(); break;
     case 'balMore': balOpen = !balOpen; keepScroll(); break;
     case 'zoneSwap': swapSheet('gym', b.dataset.id); break;
     case 'zoneStart': startZone(b.dataset.mode); break;

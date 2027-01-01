@@ -1,6 +1,6 @@
 /* stefit v2 service worker. Cache name must not start with "stefit-": the v1 worker deletes those. */
-const CACHE = 'sv2-cache-4.2.0';
-const SHELL = ['./', './index.html', './style.css?v=4.2.0', './yoga.js?v=4.2.0', './plan.js?v=4.2.0', './app.js?v=4.2.0', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-512.png', '../data.js?v=2'];
+const CACHE = 'sv2-cache-4.2.1';
+const SHELL = ['./', './index.html', './style.css?v=4.2.1', './yoga.js?v=4.2.1', './plan.js?v=4.2.1', './app.js?v=4.2.1', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-512.png', '../data.js?v=2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));

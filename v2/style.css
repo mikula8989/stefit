@@ -356,3 +356,14 @@ body.gymmode #app{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .week7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px}
 .w7{border-radius:12px;padding:8px 0;text-align:center;background:var(--lilac);color:var(--plum);min-width:0}.w7 small,.w7 b{display:block}.w7 b{font-size:11px;margin-top:3px}
 .w7.HIT{background:#FFD9DF;color:#9A1E45}.w7.GYM{background:#2B1830;color:#fff}.w7.CORE{background:#FFE6D3;color:#8A3C10}
+
+/* compact start cards: Namie and Salė on one screen */
+.hero.slim{padding:16px 18px 4px;border-radius:26px;margin-bottom:12px}
+.hero.slim .eyebrow{margin-bottom:2px}.hero.slim h2{font-size:22px}.hero.slim .sub{margin-top:3px;font-size:14px}
+.hero.slim .btn{margin-top:12px;min-height:50px}
+.more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;color:#fff;font-size:14px;font-weight:700;position:relative;z-index:1}.more i{font-style:normal}
+.more-in{padding-bottom:10px}.more-in .preview{margin:12px -18px 4px;padding:0 18px}
+.gymcard.slim{position:relative;padding:16px 18px;margin-bottom:12px}
+.gymcard.slim .tag{position:absolute;right:16px;top:16px;margin:0}
+.gymcard.slim h2{padding-right:60px}.gymcard.slim .sub{font-size:14px}.gymcard.slim .small{margin:2px 0 0}
+.gymcard.slim .btnrow{margin-top:12px}.gymcard.slim .btn{min-height:50px}
