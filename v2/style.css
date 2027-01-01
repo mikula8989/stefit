@@ -346,3 +346,13 @@ body.gymmode #app{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .exrow .noimg div,.zrow .noimg div{display:flex;align-items:center;justify-content:center;gap:10px}
 .zrow .noimg{aspect-ratio:auto;padding:12px;border-radius:14px}
 .zrow .noimg svg{width:28px;height:28px}
+
+/* priorities */
+.prio-open{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--lilac);color:var(--plum);border-radius:16px;padding:12px 16px;margin:12px 0 14px}
+.prio-open span{min-width:0}.prio-open b,.prio-open small{display:block}.prio-open small{font-size:13px;margin-top:2px;color:var(--ink2)}.prio-open i{font-style:normal;font-size:24px}
+.prio{margin-top:14px}.prio .seg{margin-bottom:0}.prio .seg button{font-size:14px;min-height:44px}
+.prio-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px;flex-wrap:wrap}.prio-h small{font-size:13px;color:var(--ink2)}
+.prio-t{margin:20px 0 8px}
+.week7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px}
+.w7{border-radius:12px;padding:8px 0;text-align:center;background:var(--lilac);color:var(--plum);min-width:0}.w7 small,.w7 b{display:block}.w7 b{font-size:11px;margin-top:3px}
+.w7.HIT{background:#FFD9DF;color:#9A1E45}.w7.GYM{background:#2B1830;color:#fff}.w7.CORE{background:#FFE6D3;color:#8A3C10}

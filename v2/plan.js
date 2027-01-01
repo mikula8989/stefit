@@ -70,6 +70,21 @@ const GOAL = {
   coreF: { t: 9, p: 2.5, label: 'Pilvo priekis', of: 'pilvo priekiui' }, coreS: { t: 10, p: 2.5, label: 'Šonai', of: 'šonams' }, coreB: { t: 7, p: 2.5, label: 'Nugaros apačia', of: 'nugaros apačiai' }, hipS: { t: 9, p: 2.5, label: 'Klubų šonai', of: 'klubų šonams' }, hipF: { t: 6, p: 2.5, label: 'Klubų priekis', of: 'klubų priekiui' },
   mobility: { t: 35, p: 1, label: 'Joga ir mobilumas', of: 'mobilumui' }
 };
+// What matters more or less to her: -1 less, 0 normal, 1 more. Changes the weekly goals and the mix of days.
+const PRIO = [
+  { id: 'sweat', label: 'Prakaitas ir pulsas', groups: ['pulse'] },
+  { id: 'legs', label: 'Kojos ir sėdmenys', groups: ['glutes', 'quads', 'hams'] },
+  { id: 'upper', label: 'Rankos, pečiai ir nugara', groups: ['back', 'chest', 'shoulders'] },
+  { id: 'core', label: 'Core ir klubai', groups: CORE },
+  { id: 'yoga', label: 'Joga ir lankstumas', groups: ['mobility'] }
+];
+// The same answer everywhere means no priority at all.
+const levels = prio => { const v = PRIO.map(x => Math.sign(prio?.[x.id] || 0)), same = v.every(x => x === v[0]); return Object.fromEntries(PRIO.map((x, i) => [x.id, same ? 0 : v[i]])); };
+function goals(prio) {
+  const lv = levels(prio), out = {};
+  for (const x of PRIO) for (const g of x.groups) { const k = { '-1': .6, 0: 1, 1: 1.5 }[lv[x.id]]; out[g] = { ...GOAL[g], t: Math.round(GOAL[g].t * k), p: GOAL[g].p * k }; }
+  return Object.fromEntries(Object.keys(GOAL).map(g => [g, out[g]]));
+}
 const LEGS = ['quads', 'glutes', 'hams'];
 const dayNum = k => Math.round(Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)) / 864e5);
 function tagSets(sets) { const o = {}; for (const [n, c] of Object.entries(sets || {})) for (const [t, v] of Object.entries(TAGS[n] || {})) o[t] = (o[t] || 0) + v * c; return o; }
@@ -102,7 +117,7 @@ function state(date, history) {
   const count = t => [0, 1, 2, 3, 4, 5, 6].filter(a => kinds[a]?.includes(t)).length;
   return { done, last, rest, kinds, yoga, hits: count('HIT') + count('STR'), gyms: count('GYM'), jumpOk: !jumpDays.has(0) && !jumpDays.has(1) && jumpDays.size < 3, gymToday: gym(0), gymYesterday: gym(1), light: hardRun >= 3 || run >= 6 };
 }
-const balance = (date, history) => { const s = state(date, history); return Object.entries(GOAL).map(([id, g]) => ({ id, label: g.label, done: Math.round((s.done[id] || 0) * 10) / 10, target: g.t })); };
+const balance = (date, history, prio) => { const s = state(date, history); return Object.entries(goals(prio)).map(([id, g]) => ({ id, label: g.label, done: Math.round((s.done[id] || 0) * 10) / 10, target: g.t })); };
 
 /* ---------- timing ---------- */
 function timeline(T) {
@@ -176,6 +191,7 @@ const PRE = {
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ir ' + a[a.length - 1];
 // o: { date, history, active(name) → bool, gymLater, gymPlan }
 function build(o) {
+  const goal = goals(o.prio), lv = levels(o.prio);
   const st = state(o.date, o.history), r = rng(o.date), jit = {};
   const on = {}; for (const g of HOME) { on[g.id] = g.items.filter(i => isOn(o.active, i.name)); g.items.forEach(i => { jit[i.name] = r(); }); }
   const used = new Set();
@@ -201,38 +217,44 @@ function build(o) {
   if (st.light && !st.gymToday) return yogaDay('Kelias dienas iš eilės dirbai sunkiai, todėl šiandien kūnas atsigauna.');
   if (st.gymToday) return yogaDay(restTxt + ', todėl namie tik joga. Ji nebūtina.');
 
-  const def = {}; for (const [g, x] of Object.entries(GOAL)) def[g] = Math.max(0, x.t - (st.done[g] || 0));
-  const short = Object.keys(GOAL).filter(g => g !== 'mobility' && def[g] >= 1).sort((a, b) => GOAL[b].p * def[b] / GOAL[b].t - GOAL[a].p * def[a] / GOAL[a].t);
+  const def = {}; for (const [g, x] of Object.entries(goal)) def[g] = Math.max(0, x.t - (st.done[g] || 0));
+  const short = Object.keys(goal).filter(g => g !== 'mobility' && def[g] >= 1).sort((a, b) => goal[b].p * def[b] / goal[b].t - goal[a].p * def[a] / goal[a].t);
   const coreAll = CORE.flatMap(g => on[g]);
+  // Also when a goal is already met: a bit more of what she wants more, less of what she wants less.
+  const like = n => { let w = 0, all = 0; for (const [t, v] of Object.entries(TAGS[n])) { const l = lv[PRIO.find(x => x.groups.includes(t)).id]; all += v; w += v * (l > 0 ? .35 : l < 0 ? -.5 : 0); } return w / all; };
   const gain = (i, rounds) => {
-    let g = .02; for (const [t, v] of Object.entries(TAGS[i.name])) g += GOAL[t].p * Math.min(v * rounds, def[t]) / GOAL[t].t;
+    let g = .02; for (const [t, v] of Object.entries(TAGS[i.name])) g += goal[t].p * Math.min(v * rounds, def[t]) / goal[t].t;
+    g *= 1 + like(i.name);
     const s = since(i.name); return g * (s <= 1 ? .3 : s === 2 ? .6 : s === 3 ? .85 : 1 + Math.min(s - 4, 12) * .06) * (.96 + .08 * jit[i.name]);
   };
   const best = (arr, rounds) => {
     const c = arr.filter(i => !used.has(i.name)).map(i => ({ i, g: gain(i, rounds) })).sort((a, b) => b.g - a.g)[0];
     if (!c) return null; used.add(c.i.name); for (const [t, v] of Object.entries(TAGS[c.i.name])) def[t] = Math.max(0, def[t] - v * rounds); return c.i;
   };
-  const y = st.kinds[1] || [], need = gs => gs.reduce((a, g) => a + Math.max(0, GOAL[g].t - (st.done[g] || 0)) / GOAL[g].t, 0) / gs.length;
+  const y = st.kinds[1] || [], need = gs => gs.reduce((a, g) => a + Math.max(0, goal[g].t - (st.done[g] || 0)) / goal[g].t, 0) / gs.length;
 
   // Complexes: the heart rate goes up, the whole body works. Never the day after the gym or another hard day.
-  if (!resting && !st.rest.back && !st.rest.chest && !st.rest.shoulders && st.hits < 4 - Math.min(3, st.gyms)) {
+  if (!resting && !st.rest.back && !st.rest.chest && !st.rest.shoulders && st.hits < Math.max(1, 4 - Math.min(3, st.gyms) + lv.sweat)) {
     const jumps = st.jumpOk && !o.noJump, pulse = on.pulse.filter(i => jumps || !i.jump);
     const a = best(on.complex, 2), b = best(on.complex.filter(i => mainTag(i.name) !== mainTag(a?.name)), 2) || best(on.complex, 2);
     const c = best([...on.complex, ...on.legs, ...on.push, ...on.pull], 2);
     const p = oldest(pulse.some(i => i.jump) ? pulse.filter(i => i.jump) : pulse, 1)[0];
+    const p2 = lv.sweat > 0 ? oldest(pulse.filter(i => !i.jump), 1)[0] : null;
     const c1 = best(coreAll, 2), c2 = best(coreAll.filter(i => GROUP_OF[i.name] !== GROUP_OF[c1?.name]), 2);
     const block = items => ({ rounds: 2, rest: 20, roundRest: 20, items: items.filter(Boolean).map(i => ({ ...i, sec: Math.min(i.sec, 40) })) });
-    const T = { type: 'HIT', title: 'Kompleksai visam kūnui', tag: 'Pulsas · jėga · joga', why: `Per 7 dienas labiausiai trūksta darbo ${list((short.length ? short : ['pulse']).slice(0, 2).map(g => GOAL[g].of))}. Du blokai po 2 ratus, pabaigoje joga.`, jumps: !!p?.jump,
-      warm: oldest(on.mobility, 2), blocks: [block([p, a, c1]), block([b, c, c2])] };
-    T.yoga = makeYoga({ seed: o.date, last: st.yoga, active: o.active, target: 290, peaks: 1, calm: true });
+    const T = { type: 'HIT', title: 'Kompleksai visam kūnui', tag: 'Pulsas · jėga · joga', why: `Per 7 dienas labiausiai trūksta darbo ${list((short.length ? short : ['pulse']).slice(0, 2).map(g => goal[g].of))}. Du blokai po 2 ratus, pabaigoje joga.`, jumps: !!p?.jump,
+      warm: oldest(on.mobility, 2), blocks: [block([p, a, c1]), block([p2, b, c, c2])] };
+    T.yoga = makeYoga({ seed: o.date, last: st.yoga, active: o.active, target: lv.yoga > 0 ? 400 : lv.yoga < 0 ? 200 : 290, peaks: 1, calm: true });
     return out(T);
   }
 
   const ago = t => Math.min(99, ...Object.keys(st.kinds).filter(a => st.kinds[a].includes(t)).map(Number));
   const wasYoga = y.some(t => ['YOGA', 'FLEX', 'REC'].includes(t));
-  if (!y.includes('CORE') && (wasYoga || need(CORE) > need(['mobility']) || (need(CORE) === need(['mobility']) && ago('CORE') >= Math.min(ago('YOGA'), ago('FLEX'))))) {
+  const lean = lv.core - lv.yoga, moreCore = need(CORE) > need(['mobility']) || (need(CORE) === need(['mobility']) && ago('CORE') >= Math.min(ago('YOGA'), ago('FLEX')));
+  // Yoga first: a core day only when the last one is long ago. Core first: every time, except two days in a row.
+  if (!y.includes('CORE') && (lean > 0 || (lean < 0 ? ago('CORE') >= 6 : wasYoga || moreCore))) {
     // one exercise from every part of the core, the weakest part first
-    const items = CORE.map(g => ({ g, n: def[g] / GOAL[g].t })).sort((a, b) => b.n - a.n).map(x => best(on[x.g], 3)).filter(Boolean);
+    const items = CORE.map(g => ({ g, n: def[g] / goal[g].t })).sort((a, b) => b.n - a.n).map(x => best(on[x.g], 3)).filter(Boolean);
     const T = { type: 'CORE', title: 'Core ir klubai', tag: 'Priekis · šonai · nugara · klubai', why: `${restTxt ? restTxt + ', todėl šiandien' : 'Šiandien'} core iš visų pusių: pilvas, šonai, nugaros apačia ir klubai.`, warm: oldest(on.mobility, 1), circuit: { rounds: 3, rest: 15, roundRest: 20, items }, cool: [...oldest([...sub('ham'), ...sub('hip')], 1), ...oldest([...sub('upper'), ...sub('flow')], 1)] };
     return out(fill(T, 'cool', MIN));
   }
@@ -248,6 +270,6 @@ const ALIAS = { TONE: 'STR', G1: 'STR', G2: 'STR', COMP: 'STR', PIL: 'CORE', MOB
 const kindOf = t => ALIAS[t] || t;
 function oldSets(tpl, partial) { const o = { ...(OLD[kindOf(tpl)] || OLD.FLEX) }; if (partial) for (const k in o) o[k] /= 2; return o; }
 
-const api = { CORE, ZONE, YOGA, yogaName, makeYoga, HOME, ITEM, GROUP_OF, TAGS, GOAL, LEGS, mainTag, tagSets, state, balance, timeline, build, kindOf, oldSets };
+const api = { PRIO, levels, goals, CORE, ZONE, YOGA, yogaName, makeYoga, HOME, ITEM, GROUP_OF, TAGS, GOAL, LEGS, mainTag, tagSets, state, balance, timeline, build, kindOf, oldSets };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.StefitPlan = api;
 })(typeof window !== 'undefined' ? window : this);

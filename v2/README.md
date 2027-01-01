@@ -12,6 +12,7 @@ Savaitės dienų nėra. Yra du mygtukai:
   - **Core ir klubai** (`CORE`): po vieną pratimą iš 5 dalių (pilvo priekis, šonai, nugaros apačia, klubų šonai, klubų priekis ir vidinė šlaunų pusė), 3 ratai, pirma tai, ko labiausiai trūksta.
   - **Joga** (`YOGA`): ~16 min seka iš `v2/yoga.js`: pradžia → saulės pasveikinimas → pagrindinės dalys į abi puses → pabaiga, su tikrais perėjimais. Po 3 sunkių dienų iš eilės visada joga.
   - „Šiandien dar eisiu į salę“ – namie lieka tik trumpas mobilumas.
+- **Prioritetai** („Savaitės balansas“ → „Keisti prioritetus“): 5 sritys, kiekvienai mažiau / normaliai / daugiau (`PRIO`, `goals`). Keičiasi savaitės tikslai ir dienų tipai, lange matosi artimiausios 7 dienos. Visur tas pats = po lygiai. Treniruoklių sąrašas salėje nesikeičia, „daugiau pulso“ zonoje siūlo 4 ratus.
 - **Šuoliai**: visada bloko pradžioje, iki 30 s, daugiausia 3 dienos per savaitę ir niekada dvi dienas iš eilės, namie ir salėje kartu. „Šiandien be šuolių“ juos pakeičia.
 
 ## Paveikslėliai

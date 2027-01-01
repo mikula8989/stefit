@@ -5,13 +5,13 @@ const GYM = { A: { 'Leg Press': 3, 'Assisted Pull-ups': 3, 'Seated Leg Curl': 2,
 const dk = i => new Date(Date.UTC(2027, 0, 4 + i)).toISOString().slice(0, 10);
 const setsOf = T => { const s = {}; P.timeline(T).ph.forEach(p => { if (p.kind === 'work') { const k = p.yoga ? 'Yoga' : p.ex; s[k] = (s[k] || 0) + 1; } }); return s; };
 const stations = T => (T.blocks || (T.circuit ? [T.circuit] : [])).flatMap(c => c.items);
-function simulate(gymDays, days = 42, active, noJump) {
+function simulate(gymDays, days = 42, active, noJump, prio) {
   const h = [], out = []; let plan = 'A';
   for (let i = 0; i < days; i++) {
     const date = dk(i);
     if (gymDays.includes(i % 7)) { const sets = { ...GYM[plan] }; if (sets['Box Jumps'] && !P.state(date, h).jumpOk) { delete sets['Box Jumps']; sets['Box Step-overs'] = 3; } h.push({ date, kind: 'gym', sets }); out.push({ gym: true, hard: true, jump: !!sets['Box Jumps'] }); plan = plan === 'A' ? 'B' : 'A'; }
     else {
-      const T = P.build({ date, history: h, active, noJump }), sets = setsOf(T);
+      const T = P.build({ date, history: h, active, noJump, prio }), sets = setsOf(T);
       h.push({ date, kind: 'home', type: T.type, sets, yoga: T.yoga?.ids });
       out.push({ T, sets, total: P.timeline(T).total, hard: T.type === 'HIT', jump: Object.keys(sets).some(n => P.ITEM[n]?.jump) });
     }
@@ -77,3 +77,15 @@ test('gym later today keeps the morning light', () => {
   assert.equal(T.type, 'PRE'); assert.ok(P.timeline(T).total < 660);
 });
 test('same day, same plan', () => assert.deepEqual(P.build({ date: dk(3), history: [] }), P.build({ date: dk(3), history: [] })));
+const volume = (g, prio) => { const d = simulate(g, 56, null, false, prio).slice(7), out = {}; d.forEach(x => { if (!x.T) return; const t = P.tagSets(x.sets); out.yoga = (out.yoga || 0) + P.timeline(x.T).ph.filter(p => p.kind === 'work' && (p.yoga || P.mainTag(p.ex) === 'mobility')).reduce((a, p) => a + p.dur, 0) / 60; for (const p of P.PRIO) if (p.id !== 'yoga') out[p.id] = (out[p.id] || 0) + p.groups.reduce((a, k) => a + (t[k] || 0), 0); }); return out; };
+for (const g of [[], [0, 3]]) for (const { id } of P.PRIO) test(`priority ${id}, gym ${g.length}: more gives more, less gives less`, () => {
+  const lo = volume(g, { [id]: -1 })[id], mid = volume(g, {})[id], hi = volume(g, { [id]: 1 })[id];
+  assert.ok(lo < mid && mid < hi, `${Math.round(lo)} < ${Math.round(mid)} < ${Math.round(hi)}`);
+});
+test('any mix of priorities keeps sessions short, rest days and jump limits', () => {
+  for (let n = 0; n < 243; n += 7) {
+    const prio = Object.fromEntries(P.PRIO.map((x, i) => [x.id, Math.floor(n / 3 ** i) % 3 - 1])), d = simulate([0, 3], 21, null, false, prio);
+    d.forEach((x, i) => { if (x.T) { assert.ok(x.total >= 800 && x.total <= 1440, x.total + JSON.stringify(prio)); if (i) { assert.ok(!(d[i - 1].hard && x.hard)); assert.ok(!(d[i - 1].jump && x.jump)); } } });
+  }
+});
+test('the same answer everywhere is no priority', () => assert.deepEqual(P.goals(Object.fromEntries(P.PRIO.map(x => [x.id, 1]))), P.goals()));

@@ -3,7 +3,7 @@
    Data lives under "stefit2"; v1 history ("stefit.app.v1") is copied once, never modified. */
 (() => {
 'use strict';
-const VERSION = '4.0.0';
+const VERSION = '4.1.0';
 const PL = window.StefitPlan, timeline = PL.timeline;
 const KEY = 'stefit2', V1KEY = 'stefit.app.v1';
 // The app runs at /stefit/ (main address) and still at /stefit/v2/; shared files live at the repo root.
@@ -288,7 +288,7 @@ function history(k) {
 }
 function homePlan(k = today()) {
   if (S.active?.date === k && S.active.plan && !S.active.gym) return S.active.plan;
-  return PL.build({ date: k, history: history(k).filter(e => !(e.date === k && e.kind === 'home')), active: homeOn, gymLater: !!peek(k).gymLater, noJump: !!peek(k).noJump, gymPlan: nextPlan(k) });
+  return PL.build({ date: k, history: history(k).filter(e => !(e.date === k && e.kind === 'home')), active: homeOn, prio: S.prio, gymLater: !!peek(k).gymLater, noJump: !!peek(k).noJump, gymPlan: nextPlan(k) });
 }
 
 /* ---------- weekly goals ---------- */
@@ -585,14 +585,45 @@ function gymCardHTML(k) {
   }
   return `<div class="card gymcard"><span class="tag">SALĖ</span>${body}</div>`;
 }
+/* ---------- priorities ---------- */
+// The next 7 days with these priorities, if she goes to the gym on the same weekdays as last week.
+function projectWeek(k) {
+  const h = history(k).filter(e => !(e.date === k && e.kind === 'home')), days = [], sum = {}; let plan = nextPlan(k), yogaSec = 0;
+  for (let i = 0; i < 7; i++) {
+    const date = addDays(k, i), gymNow = i ? !!peek(addDays(date, -7)).gym : !!peek(k).gym; let sets, type = 'GYM';
+    if (gymNow) {
+      sets = h.find(e => e.date === date && e.kind === 'gym')?.sets;
+      if (!sets) { sets = {}; for (const it of GYM[plan].items) if (slotOn(plan, it) && (isLift(it) || isStation(it))) sets[slotName(plan, it)] = it.sets || zoneRounds(); h.push({ date, kind: 'gym', sets }); plan = plan === 'A' ? 'B' : 'A'; }
+    } else {
+      const T = PL.build({ date, history: h, active: homeOn, prio: S.prio }); type = T.type; sets = {};
+      for (const p of timeline(T).ph) if (p.kind === 'work') { const n = p.yoga ? 'Yoga' : p.ex; sets[n] = (sets[n] || 0) + 1; if (p.yoga || PL.mainTag(p.ex) === 'mobility') yogaSec += p.dur; }
+      h.push({ date, kind: 'home', type, sets, yoga: T.yoga?.ids });
+    }
+    for (const [t, v] of Object.entries(PL.tagSets(sets))) sum[t] = (sum[t] || 0) + v;
+    days.push({ date, type });
+  }
+  return { days, sum, yogaMin: Math.round(yogaSec / 60) };
+}
+const DAY_KIND = { GYM: 'Salė', HIT: 'Pulsas', CORE: 'Core', YOGA: 'Joga', PRE: 'Joga' };
+const prioText = () => { const lv = PL.levels(S.prio), on = PL.PRIO.filter(x => lv[x.id]); return on.length ? on.map(x => `${x.label} ${lv[x.id] > 0 ? '↑' : '↓'}`).join(' · ') : 'Visos sritys po lygiai'; };
+function prioSheet() {
+  const w = projectWeek(today()), lv = S.prio || {};
+  const rows = PL.PRIO.map(x => {
+    const n = Math.round(x.groups.reduce((a, g) => a + (w.sum[g] || 0), 0)), what = x.id === 'yoga' ? `~${w.yogaMin} min` : x.id === 'sweat' ? `~${n} min` : `~${n} ser.`;
+    return `<div class="prio"><div class="prio-h"><b>${x.label}</b><small>${what} per sav.</small></div><div class="seg" role="group" aria-label="${x.label}">${[[-1, 'Mažiau'], [0, 'Normaliai'], [1, 'Daugiau']].map(([v, t]) => `<button type="button" class="${(lv[x.id] || 0) === v ? 'on' : ''}" aria-pressed="${(lv[x.id] || 0) === v}" data-act="prioSet" data-id="${x.id}" data-v="${v}">${t}</button>`).join('')}</div></div>`;
+  }).join('');
+  const y = $('#sheet').hidden ? 0 : $('#sheetBody').scrollTop, names = ['Pr', 'An', 'Tr', 'Kt', 'Pn', 'Št', 'Sk'];
+  sheet('Prioritetai', `<p class="sub">Kas tau dabar svarbiausia? Savaitė persidėlioja iškart.</p>${rows}<h3 class="prio-t">Artimiausios 7 dienos</h3><div class="week7">${w.days.map(d => `<div class="w7 ${d.type}"><small>${names[wd(d.date)]}</small><b>${DAY_KIND[d.type]}</b></div>`).join('')}</div><p class="small">Salė rodoma tomis dienomis, kuriomis buvai praėjusią savaitę. Nuėjus kitą dieną planas prisitaiko pats.</p><button class="btn grad" data-act="closeSheet">Gerai</button>${prioText() === 'Visos sritys po lygiai' ? '' : '<button class="btn ghost" data-act="prioReset">Viskas po lygiai</button>'}`);
+  $('#sheetBody').scrollTop = y;
+}
 let balOpen = false;
 function balanceHTML(k) {
-  const all = PL.balance(k, history(k)), core = all.filter(b => PL.CORE.includes(b.id));
+  const all = PL.balance(k, history(k), S.prio), core = all.filter(b => PL.CORE.includes(b.id));
   const row = (label, done, target, cls = '', p = done / target) => { const ok = p >= .995; return `<div class="bal${ok ? ' ok' : ''}${cls}"><span>${label}</span><i><u style="width:${Math.round(Math.min(1, p) * 100)}%"></u></i><b>${Math.round(done)}/${target}${ok ? ' ✓' : ''}</b></div>`; };
   // The core row counts each part only up to its goal, so a lot of abs cannot hide missing hips.
   const t = core.reduce((a, b) => a + b.target, 0), d = core.reduce((a, b) => a + Math.min(b.done, b.target), 0);
   const coreRow = `<button class="balbtn" data-act="balMore" aria-expanded="${balOpen}">${row(`Core ir klubai ${balOpen ? '▴' : '▾'}`, d, t)}</button>${balOpen ? core.map(b => row(esc(b.label), b.done, b.target, ' sub')).join('') : ''}`;
-  return `<div class="card"><h3>Savaitės balansas</h3><p class="small">Serijos per paskutines 7 dienas, namie ir salėje kartu. Treniruotė namie renkasi tai, ko trūksta.</p>${all.map(b => b.id === 'coreF' ? coreRow : PL.CORE.includes(b.id) ? '' : row(esc(b.label), b.done, b.target)).join('')}</div>`;
+  return `<div class="card"><h3>Savaitės balansas</h3><p class="small">Serijos per paskutines 7 dienas, namie ir salėje kartu. Treniruotė namie renkasi tai, ko trūksta.</p><button class="prio-open" data-act="prio"><span><b>Keisti prioritetus</b><small>${esc(prioText())}</small></span><i aria-hidden="true">›</i></button>${all.map(b => b.id === 'coreF' ? coreRow : PL.CORE.includes(b.id) ? '' : row(esc(b.label), b.done, b.target)).join('')}</div>`;
 }
 function moveHTML(k, st) {
   const d = peek(k), has = src => (d.cardio || []).find(c => c.src === src), left = Math.max(0, st.goal - st.cardio);
@@ -746,7 +777,7 @@ function gymItems(rec) {
   }
   return out;
 }
-const zoneRounds = () => S.zoneRounds === 4 ? 4 : 3;
+const zoneRounds = () => S.zoneRounds || (PL.levels(S.prio).sweat > 0 ? 4 : 3);
 function zonePlan(stations, mode) {
   if (mode === 'cardio') return { type: 'ZONE', title: 'Kardio intervalai', circuit: INTERVALS };
   return { type: 'ZONE', title: 'Laisva zona', circuit: { rounds: zoneRounds(), rest: ZONE_REST, roundRest: ZONE_REST, items: stations.map(n => { const { extra, sub, jump, ...x } = PL.ITEM[n]; return { ...x, sec: Math.min(x.sec, 40) }; }) } };
@@ -1117,6 +1148,9 @@ document.addEventListener('click', e => {
     case 'gymBack': S.view = null; S.viewGymDate = null; S.rest = null; save(); setTab('today'); break;
     case 'gymLater': { const d = day(k); d.gymLater = !d.gymLater; save(); render(); break; }
     case 'noJump': { const d = day(k); d.noJump = !d.noJump; save(); keepScroll(); break; }
+    case 'prio': prioSheet(); break;
+    case 'prioSet': S.prio = { ...S.prio, [b.dataset.id]: +b.dataset.v }; save(); prioSheet(); keepScroll(); break;
+    case 'prioReset': S.prio = {}; save(); prioSheet(); keepScroll(); break;
     case 'balMore': balOpen = !balOpen; keepScroll(); break;
     case 'zoneSwap': swapSheet('gym', b.dataset.id); break;
     case 'zoneStart': startZone(b.dataset.mode); break;
