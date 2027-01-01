@@ -11,13 +11,14 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-180.png">
-<link rel="stylesheet" href="./style.css?v=2.4.0">
+<link rel="stylesheet" href="./style.css?v=3.0.0">
 </head>
 <body>
 <div id="app" aria-live="polite"></div>
 
 <nav id="tabbar" class="tabbar" aria-label="Skiltys">
   <button type="button" data-tab="today" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span>Šiandien</span></button>
+  <button type="button" data-tab="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5M6 7v10M18 7v10M21 9.5v5M6 12h12"/></svg><span>Pratimai</span></button>
   <button type="button" data-tab="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V11M10 19V5M16 19v-6M22 19H2"/></svg><span>Progresas</span></button>
   <button type="button" data-tab="food"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></svg><span>Maistas</span></button>
 </nav>
@@ -33,6 +34,7 @@
 <div id="toast" class="toast" role="status" hidden></div>
 
 <script src="../data.js?v=2"></script>
-<script src="./app.js?v=2.4.3"></script>
+<script src="./plan.js?v=3.0.0"></script>
+<script src="./app.js?v=3.0.0"></script>
 </body>
 </html>
