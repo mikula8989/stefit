@@ -14,7 +14,7 @@ Savaitės dienų nėra. Yra du mygtukai:
 
 ## Pratimai
 - Varnelė – ar pratimas programoje. „Pakeisti“ – kitas tos pačios grupės pratimas. „Komentuoti“ – pastaba prie pratimo.
-- Komentarai ir pratimų pasirinkimas siunčiami į privačią repozitoriją `mikula8989/workout-history`, failas `stefit/comments.json`. Į viešą repozitoriją nesiunčiama. Svoris, matavimai ir treniruotės lieka telefone. Raktas saugomas tik telefone ir nepatenka į atsarginę kopiją.
+- Komentarai ir pratimų pasirinkimas siunčiami į privačią repozitoriją `mikula8989/workout-history`, failas `stefit/comments.json`. Į viešą repozitoriją nesiunčiama. Svoris, matavimai ir treniruotės lieka telefone. Raktas saugomas tik telefone ir nepatenka į atsarginę kopiją. Kitam telefonui galima paruošti nuorodą su raktu (Nustatymai → „Paruošti nuorodą kitam telefonui“), ten lieka vienas paspaudimas.
 
 ## Testai
 `node --test tests/*.cjs`

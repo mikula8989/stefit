@@ -3,7 +3,7 @@
    Data lives under "stefit2"; v1 history ("stefit.app.v1") is copied once, never modified. */
 (() => {
 'use strict';
-const VERSION = '3.0.0';
+const VERSION = '3.1.0';
 const PL = window.StefitPlan, timeline = PL.timeline;
 const KEY = 'stefit2', V1KEY = 'stefit.app.v1';
 // The app runs at /stefit/ (main address) and still at /stefit/v2/; shared files live at the repo root.
@@ -925,16 +925,47 @@ async function ghPush(manual) {
   if (ghAgain) { ghAgain = false; gh.dirty = true; return ghPush(); }
   if (sent && manual) toast('Komentarai išsiųsti.');
 }
-async function ghConnect() {
-  const t = $('#ghToken').value.trim(); if (!t) return toast('Įklijuok raktą.');
-  gh.token = t; gh.repo = $('#ghRepo').value.trim() || gh.repo; gh.dirty = true; ghSave();
-  await ghPush(true); if (!$('#sheet').hidden && $('#ghStatus')) settingsSheet();
+// One phone prepares a link with the key, the other opens it and taps once. The key sits after #, so it never reaches a server.
+const ghLink = (repo, token) => new URL(ROOT, location.href.split('#')[0]).href + '#k=' + b64(JSON.stringify({ r: repo, t: token })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+function ghParse(text) {
+  const m = /#k=([\w-]+)/.exec(text || '');
+  if (m) { try { const x = JSON.parse(unb64(m[1].replace(/-/g, '+').replace(/_/g, '/'))); if (/^[\w.-]+\/[\w.-]+$/.test(x.r) && /^\w{10,}$/.test(x.t)) return { repo: x.r, token: x.t }; } catch {} return null; }
+  const t = /\b(github_pat_\w+|ghp_\w+)\b/.exec(text || ''); return t ? { repo: '', token: t[1] } : null;
+}
+async function ghInput() {
+  let t = $('#ghToken')?.value.trim();
+  if (!t) try { t = (await navigator.clipboard.readText()).trim(); } catch {}
+  const x = ghParse(t); if (!x) { toast('Rakto neradau. Nukopijuok raktą ar nuorodą ir bandyk dar kartą.', 3800); return null; }
+  return { token: x.token, repo: x.repo || $('#ghRepo')?.value.trim() || gh.repo };
+}
+async function ghUse(x) { gh.token = x.token; gh.repo = x.repo; gh.dirty = true; ghSave(); await ghPush(true); }
+async function ghConnect() { const x = await ghInput(); if (!x) return; await ghUse(x); if (!$('#sheet').hidden && $('#ghStatus')) settingsSheet(); }
+// Checks the key first, so a wrong one is not sent to the other phone. Does not connect this phone.
+async function ghShare() {
+  const x = await ghInput(); if (!x) return;
+  try {
+    const res = await fetch('https://api.github.com/repos/' + x.repo, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + x.token } });
+    if (!res.ok) throw new Error('raktas netinka šiai repozitorijai'); const j = await res.json();
+    if (!j.private) throw new Error('repozitorija vieša'); if (!j.permissions?.push) throw new Error('raktui trūksta teisės „Contents: Read and write“');
+  } catch (e) { return toast('Nepavyko: ' + e.message, 4000); }
+  const url = ghLink(x.repo, x.token);
+  sheet('Nuoroda paruošta', `<p class="sub">Nusiųsk ją tik tam žmogui, kurio telefoną jungi. Nuorodoje yra raktas.</p><textarea id="ghUrl" readonly aria-label="Nuoroda">${esc(url)}</textarea>${navigator.share ? '<button class="btn grad" data-act="ghSend">Siųsti</button>' : ''}<button class="btn soft" data-act="ghCopy">Kopijuoti</button>`);
+}
+async function ghCopy() { const el = $('#ghUrl'); try { await navigator.clipboard.writeText(el.value); } catch { el.select(); document.execCommand('copy'); } toast('Nukopijuota.'); }
+function ghFromLink() {
+  if (!location.hash.startsWith('#k=')) return;
+  const url = location.href, x = ghParse(url); window.history.replaceState(null, '', location.pathname);
+  if (!x) return toast('Nuoroda sugadinta. Paprašyk atsiųsti dar kartą.', 4000);
+  // On iPhone the home-screen app does not share data with Safari, so the link has to be pasted there.
+  if (/iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone) return sheet('Liko du paspaudimai', `<p class="sub">1. Paspausk „Kopijuoti“.<br>2. Atidaryk „stefit“ iš telefono ekrano, tada krumpliaratis → „Įklijuoti ir prijungti“.</p><textarea id="ghUrl" readonly aria-label="Nuoroda">${esc(url)}</textarea><button class="btn grad" data-act="ghCopy">Kopijuoti</button>`);
+  ghFromLink.x = x;
+  sheet('Prijungti komentarus?', `<p class="sub">Tavo komentarai prie pratimų patys keliaus į privačią vietą (${esc(x.repo)}), pagal juos bus taisoma programėlė. Svoris, matavimai ir treniruotės lieka tik telefone.</p><button class="btn grad" style="margin-top:16px" data-act="ghAccept">Prijungti</button><button class="btn ghost" data-act="closeSheet">Ne dabar</button>`);
 }
 function ghHTML() {
   return `<div class="opt" style="display:block"><b>Komentarų siuntimas</b><small>Siunčiami tik komentarai ir pratimų pasirinkimas. Svoris, matavimai ir treniruotės lieka telefone.</small>
   ${gh.token ? `<div class="btnrow" style="margin-top:10px"><button class="btn soft sm" data-act="ghSync">Siųsti dabar</button><button class="btn soft sm" data-act="ghOff">Atjungti</button></div>`
-    : `<ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=stefit&expires_in=366&contents=write" target="_blank" rel="noopener noreferrer">Sukurk raktą GitHub ↗</a>: „Only select repositories“ → <b>workout-history</b>, teisė „Contents: Read and write“.</li><li>Įklijuok jį čia.</li></ol>
-    <div class="field"><label for="ghRepo">Privati repozitorija</label><input id="ghRepo" value="${esc(gh.repo)}" autocomplete="off" spellcheck="false"></div><div class="field" style="margin-top:8px"><label for="ghToken">Raktas</label><input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…"></div><button class="btn soft sm" style="margin-top:10px" data-act="ghConnect">Prijungti</button>`}
+    : `<ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=stefit&expires_in=366&contents=write" target="_blank" rel="noopener noreferrer">Sukurk raktą GitHub ↗</a>: „Only select repositories“ → <b>workout-history</b>, teisė „Contents: Read and write“.</li><li>Nukopijuok jį ir spausk „Įklijuoti ir prijungti“.</li></ol>
+    <div class="field"><label for="ghRepo">Privati repozitorija</label><input id="ghRepo" value="${esc(gh.repo)}" autocomplete="off" spellcheck="false"></div><div class="field" style="margin-top:8px"><label for="ghToken">Raktas</label><input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…"></div><div class="btnrow" style="margin-top:10px"><button class="btn soft sm" data-act="ghConnect">Įklijuoti ir prijungti</button></div><button class="btn ghost" data-act="ghShare">Paruošti nuorodą kitam telefonui</button>`}
   <p class="small" id="ghStatus" style="margin:8px 0 0">${esc(gh.status)}</p></div>`;
 }
 window.addEventListener('online', () => { if (gh.dirty) ghPush(); });
@@ -980,6 +1011,10 @@ document.addEventListener('click', e => {
     case 'note': noteSheet(b.dataset.name); break;
     case 'noteSave': noteSave(b.dataset.name); break;
     case 'ghConnect': ghConnect(); break;
+    case 'ghShare': ghShare(); break;
+    case 'ghCopy': ghCopy(); break;
+    case 'ghSend': navigator.share({ title: 'stefit', url: $('#ghUrl').value }).catch(() => {}); break;
+    case 'ghAccept': closeSheet(); if (ghFromLink.x) ghUse(ghFromLink.x).then(() => render()); break;
     case 'ghSync': ghPush(true); break;
     case 'ghOff': gh.token = ''; gh.status = ''; ghSave(); settingsSheet(); break;
     case 'gymToggle': gymOpen = gymOpen === b.dataset.id ? '__none' : b.dataset.id; renderGymKeep(); break;
@@ -1053,6 +1088,7 @@ function boot() {
       if (reg.active) send(); else navigator.serviceWorker.ready.then(send);
     }).catch(() => {});
   }
+  ghFromLink(); window.addEventListener('hashchange', ghFromLink);
   window.STEFIT2 = { S: () => S, timeline, homePlan, history, last7, advise, gymItems, weekStats, importV1, version: VERSION };
 }
 boot();
