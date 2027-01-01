@@ -6,11 +6,16 @@ Adresas: `https://mikula8989.github.io/stefit/v2/`. Sena versija (`/stefit/`) li
 
 ## Namie ir Salė
 Savaitės dienų nėra. Yra du mygtukai:
-- **Salė** – A ir B keičiasi automatiškai, po kiekvienos 20 min kardio. Svorių patarimai pagal praėjusį kartą.
-- **Namie** – 15–20 min treniruotė, kaskart sudaroma iš paskutinių 7 dienų (`v2/plan.js`): ko labiausiai trūksta iki tikslo (`GOAL`), kas ilsisi ir kas seniausiai daryta.
-  - Prioritetas: kojos ir sėdmenys, nugara, pilvas; tada krūtinė ir pečiai; mobilumas po truputį kaskart.
-  - Kojos nedirba dvi dienas iš eilės. Po 3 sunkių dienų iš eilės – lengva diena.
+- **Salė** (~50 min) – A ir B keičiasi automatiškai. Pirma 3–4 treniruokliai iš eilės, svorių patarimai pagal praėjusį kartą. Tada laisva zona: 4 pratimai ratu vienoje vietoje, 40 s darbo, 20 s poilsio, 3–4 ratai, su laikmačiu. Jei zona užimta – 14 min kardio intervalai. Pabaigoje 5 min ramiai.
+- **Namie** (15–20 min) – kaskart sudaroma iš paskutinių 7 dienų (`v2/plan.js`): ko trūksta iki tikslo (`GOAL`), kas ilsisi, kas seniausiai daryta. Dienų tipai:
+  - **Kompleksai** (`HIT`): apšilimas, du blokai po 2 ratus (pulsas, kompleksas, core) ir ~5 min jogos. Ne kitą dieną po salės ir ne dvi dienas iš eilės.
+  - **Core ir klubai** (`CORE`): po vieną pratimą iš 5 dalių (pilvo priekis, šonai, nugaros apačia, klubų šonai, klubų priekis ir vidinė šlaunų pusė), 3 ratai, pirma tai, ko labiausiai trūksta.
+  - **Joga** (`YOGA`): ~16 min seka iš `v2/yoga.js`: pradžia → saulės pasveikinimas → pagrindinės dalys į abi puses → pabaiga, su tikrais perėjimais. Po 3 sunkių dienų iš eilės visada joga.
   - „Šiandien dar eisiu į salę“ – namie lieka tik trumpas mobilumas.
+- **Šuoliai**: visada bloko pradžioje, iki 30 s, daugiausia 3 dienos per savaitę ir niekada dvi dienas iš eilės, namie ir salėje kartu. „Šiandien be šuolių“ juos pakeičia.
+
+## Paveikslėliai
+Naujo pratimo failas: `assets/anatomy/<pavadinimas-mažosiomis-su-brūkšneliais>.webp`, jogos pozos: `assets/anatomy/yoga-<pose>.webp`. Įkėlus failą programėlė jį randa pati. Kol failo nėra, rodoma kortelė su nuoroda į pavyzdį.
 
 ## Pratimai
 - Varnelė – ar pratimas programoje. „Pakeisti“ – kitas tos pačios grupės pratimas. „Komentuoti“ – pastaba prie pratimo.
@@ -22,7 +27,7 @@ Savaitės dienų nėra. Yra du mygtukai:
 ## Ekranai
 - **Šiandien:** Namie, Salė, savaitės balansas, 7 dienų žiedai ir judėjimas.
 - **Pratimai:** visas sąrašas su paveikslėliais.
-- **Salė:** be laikmačio. Kiekvienai serijai įrašai kg ir pakartojimus, tada spaudi ✓.
+- **Salė:** treniruokliai be laikmačio. Kiekvienai serijai įrašai kg ir pakartojimus, tada spaudi ✓.
   - Programa pasako, kada pridėti svorio.
   - Po serijos paleidžiamas poilsio laikmatis, bet jo galima nepaisyti.
   - Galima pasirinkti alternatyvų pratimą.

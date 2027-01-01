@@ -326,3 +326,23 @@ body.gymmode #app{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .s-note{font-size:14px;margin:8px 6px 0;text-align:center;background:rgba(255,255,255,.2);border-radius:12px;padding:6px 12px;overflow-wrap:anywhere}
 .opt ol b{display:inline;font-size:inherit}
 .exrow .check:not(.on){color:transparent}
+
+/* v4: complexes, yoga, free zone */
+.balbtn{display:block;width:100%;text-align:left}
+.bal.sub{padding-left:12px;font-size:13px;color:var(--ink2)}
+.zrow{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.zhead{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;margin-bottom:6px}
+.zhead label{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;flex:none}
+.zhead input{width:64px;height:44px;border-radius:12px;border:2px solid var(--line);background:#FFFBF8;text-align:center;font-size:16px;font-weight:800}
+.gx-body .seg{margin:0 0 10px}
+.gx-body .btn+.btn{margin-top:8px}
+.exrow .noimg{aspect-ratio:auto;padding:12px;border-radius:14px}
+.exrow .noimg svg{width:28px;height:28px}
+.exrow.off .noimg{opacity:.45}
+.s-media .noimg{aspect-ratio:auto;padding:22px}
+.later.zj{background:var(--line);color:inherit;border-radius:14px;padding:10px 14px;margin:10px 0 0;width:100%}
+.zj .toggle{background:#0002}
+.exrow .noimg b,.zrow .noimg b{display:none}
+.exrow .noimg div,.zrow .noimg div{display:flex;align-items:center;justify-content:center;gap:10px}
+.zrow .noimg{aspect-ratio:auto;padding:12px;border-radius:14px}
+.zrow .noimg svg{width:28px;height:28px}

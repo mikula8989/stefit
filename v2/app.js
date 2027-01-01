@@ -3,7 +3,7 @@
    Data lives under "stefit2"; v1 history ("stefit.app.v1") is copied once, never modified. */
 (() => {
 'use strict';
-const VERSION = '3.1.0';
+const VERSION = '4.0.0';
 const PL = window.StefitPlan, timeline = PL.timeline;
 const KEY = 'stefit2', V1KEY = 'stefit.app.v1';
 // The app runs at /stefit/ (main address) and still at /stefit/v2/; shared files live at the repo root.
@@ -103,6 +103,42 @@ const INFO = {
   'Supine Hamstring Stretch': { cue: 'Gulėdama kelk tiesią koją aukštyn, laikyk už šlaunies ar su diržu. Kita koja ant grindų. Po signalo kita koja.', en: 'Lift your straight leg. Relax into it.' },
   'Standing Quad Stretch': { cue: 'Laikykis atramos, suimk čiurną ir trauk kulną link sėdmenų. Keliai šalia, dubenį šiek tiek pakišk. Po signalo kita koja.', en: 'Heel to glute. Knees together.' },
   'Downward Dog to Upward Dog Flow': { cue: 'Iš šuns galva žemyn lėtai pereik į šunį galva aukštyn ir atgal. Prireikus – keliai ant grindų, žema kobra.', en: 'Flow slowly between the two poses.' },
+  // complexes: two movements joined, the whole body works
+  'Reverse Lunge to Overhead Press': { cue: 'Hanteliai prie pečių. Ženk atgal į įtūpstą, atsistok ir iškart išspausk hantelius virš galvos. Kojas keisk pakaitomis. Šonkauliai žemyn.', en: 'Step back and lunge. Stand up and press overhead.', inc: 1 },
+  'Squat to Overhead Press': { cue: 'Hanteliai prie pečių. Pritūpk, o stodamasi vienu judesiu išspausk hantelius virš galvos. Juosmens neriesk.', en: 'Squat down. Drive up and press overhead.', inc: 1 },
+  'Romanian Deadlift to Row': { cue: 'Dubenį atgal, hanteliai slenka palei kojas. Apačioje nugara tiesi: pritrauk hantelius prie šonkaulių, nuleisk ir atsitiesk suspausdama sėdmenis.', en: 'Hinge, row, lower, then stand and squeeze.', inc: 1 },
+  'Walkout to Push-up': { cue: 'Pasilenk, rankomis nueik į lentą, padaryk atsispaudimą (gali nuo kelių), grįžk rankomis prie pėdų ir atsistok.', en: 'Walk your hands out. Push up. Walk back and stand.' },
+  'Renegade Row': { cue: 'Aukšta lenta, delnai ant hantelių, pėdos plačiai. Pakaitomis trauk hantelį prie klubo, dubuo nejuda. Lengviau – nuo kelių.', en: 'Plank. Row one side, then the other. Keep hips still.', inc: 1 },
+  'Glute Bridge with Floor Press': { cue: 'Gulėdama pakelk dubenį ir laikyk. Viršuje spausk hantelius nuo krūtinės aukštyn, alkūnės lėtai žemyn iki grindų.', en: 'Hold your hips high. Press the weights up.', inc: 1 },
+  'Lunge with Rotation': { cue: 'Vieną hantelį laikyk prie krūtinės. Ženk pirmyn į įtūpstą ir pasuk krūtinę priekinės kojos pusėn. Grįžk ir keisk koją.', en: 'Lunge forward and rotate over your front leg.', inc: 1 },
+  'Lateral Lunge to Curl': { cue: 'Plačiai ženk į šoną ir sėsk ant tos kojos, kita tiesi. Grįždama į vidurį sulenk rankas su hanteliais. Keisk puses.', en: 'Step wide and sit. Return and curl.', inc: 1 },
+  // heart rate
+  'Jump Squats': { cue: 'Negiliai pritūpk ir pašok. Nusileisk tyliai ant visos pėdos, keliai minkšti. Be šuolio: greiti pritūpimai pasistiebiant.', en: 'Squat and jump. Land softly.' },
+  'Skater Jumps': { cue: 'Šok į šoną nuo vienos kojos ant kitos, kaip čiuožėja. Nusileisk minkštai. Be šuolio: platūs žingsniai į šonus.', en: 'Leap side to side. Land softly.' },
+  'Jumping Jacks': { cue: 'Šuoliu kojos plačiai, rankos virš galvos, ir atgal. Be šuolio: kojas statyk į šoną po vieną.', en: 'Arms and legs out, and back.' },
+  'Mountain Climbers': { cue: 'Aukšta lenta, pečiai virš delnų. Greitai trauk kelius prie krūtinės pakaitomis, dubuo žemai.', en: 'Drive your knees in, fast.' },
+  'Low-Impact Burpees': { cue: 'Delnai ant grindų, kojomis ženk atgal į lentą, grįžk, atsistok ir pasistiebk rankas aukštyn. Be šuolio.', en: 'Hands down, step back, step in, stand and reach.' },
+  'Lateral Steps with Reach': { cue: 'Greitai ženk į šoną ir siek ranka aukštyn, tada į kitą pusę. Keliai minkšti, tempas greitas.', en: 'Quick steps side to side. Reach up.' },
+  // core from every side
+  'Plank Shoulder Taps': { cue: 'Aukšta lenta, pėdos plačiai. Pakaitomis paliesk priešingą petį, dubuo nejuda. Lengviau – nuo kelių.', en: 'High plank. Tap opposite shoulders.' },
+  'Hollow Hold': { cue: 'Gulėdama prispausk juosmenį prie grindų, pakelk pečius ir kojas. Lengviau – keliai sulenkti. Jei juosmuo atsikelia, kojas kelk aukščiau.', en: 'Lower back down. Lift shoulders and legs, and hold.' },
+  'Side Plank Hip Lifts': { cue: 'Šoninė lenta ant dilbio. Lėtai nuleisk dubenį ir vėl pakelk aukštai. Lengviau – nuo kelių. Po signalo kita pusė.', en: 'Side plank. Lower your hips and lift.' },
+  'Russian Twist': { cue: 'Sėdėdama palink atgal tiesia nugara. Hantelį lėtai vesk nuo vieno šono prie kito, sukasi krūtinė, ne tik rankos. Kulnai gali likti ant žemės.', en: 'Lean back. Rotate your chest side to side.', inc: 1 },
+  'Superman Hold': { cue: 'Gulėdama ant pilvo švelniai pakelk rankas, krūtinę ir kojas. Ištįsk į ilgį, kaklas ilgas. Nesiek kilti kuo aukščiau.', en: 'Lift arms, chest and legs. Reach long and hold.' },
+  'Prone Back Extension': { cue: 'Gulėdama ant pilvo, rankos prie šonų. Lėtai pakelk krūtinę, 1 s palaikyk ir nuleisk. Pėdos ant grindų.', en: 'Lift your chest slowly. Lower with control.' },
+  'Fire Hydrant': { cue: 'Keturpėsčia, kelis sulenktas. Kelk koją į šoną, dubuo lieka tiesiai. Viršuje 1 s palaikyk. Po signalo kita koja.', en: 'Lift your knee out to the side. Keep hips level.' },
+  'Clamshell': { cue: 'Gulėk ant šono, keliai sulenkti, pėdos kartu. Atverk viršutinį kelį, dubens nesuk atgal. Po signalo kita pusė.', en: 'Feet together. Open your top knee.' },
+  'Side-Lying Leg Raise': { cue: 'Gulėk ant šono, viršutinė koja tiesi, pirštai pirmyn. Kelk ir lėtai leisk, dubuo nejuda. Po signalo kita pusė.', en: 'Lift your top leg. Lower slowly.' },
+  'Seated Straight-Leg Lift': { cue: 'Sėdėk tiesiai, kojos ištiestos, delnai ant grindų. Pakelk tiesią koją kelis centimetrus, lėtai nuleisk. Kojas keisk.', en: 'Sit tall. Lift one straight leg at a time.' },
+  'Knee-Supported Copenhagen Plank': { cue: 'Šoninė lenta, viršutinės kojos kelis ant kėdės ar sofos. Pakelk dubenį ir laikyk, dirba vidinė šlaunų pusė. Jei skauda kirkšnį ar kelį, praleisk.', en: 'Top knee on the chair. Lift your hips and hold.' },
+  // free zone
+  'Box Jumps': { cue: 'Žema, stabili dėžė. Užšok minkštai ant visų pėdų, atsistok tiesiai ir NULIPK, nenušok. Be šuolio: greiti užlipimai.', en: 'Jump up softly. Stand tall. Step down.' },
+  'Box Step-overs': { cue: 'Užlipk ant dėžės ir nulipk kitoje pusėje, tada atgal. Tempas greitas, visa pėda ant dėžės.', en: 'Step up and over. Keep moving.' },
+  'Kettlebell Swings': { cue: 'Gira tarp kojų, dubenį atgal, nugara tiesi. Staigiai atsitiesk suspausdama sėdmenis, gira pati pakyla iki krūtinės. Rankomis nekelk.', en: 'Hinge back, then snap your hips forward.', inc: 2 },
+  'Incline Push-ups': { cue: 'Delnai ant suoliuko krašto, kūnas tiesus. Krūtinę leisk prie suoliuko ir atsistumk.', en: 'Hands on the bench. Lower and push.' },
+  'Farmer Carry': { cue: 'Sunkesni hanteliai ar giros prie šonų. Eik mažais žingsniais tiesi, pečiai žemyn, pilvas įtemptas. Nėra vietos – žygiuok vietoje.', en: 'Heavy weights at your sides. Walk tall.', inc: 2 },
+  'Greitai': { cue: 'Toks tempas, kad kalbėti būtų sunku: didesnis greitis, įkalnė ar pasipriešinimas.', en: 'Fast. Push the pace.' },
+  'Lėtai': { cue: 'Atsikvėpk, bet nesustok.', en: 'Easy. Catch your breath.' },
   // not in the programme until ticked in "Pratimai"
   'Supported Cossack Squats': { cue: 'Laikykis atramos, kojos plačiai. Leiskis ant vienos kojos, kita lieka tiesi. Kulnas ant žemės. Kojas keisk pakaitomis.', en: 'Shift to one side and sit down. Keep the other leg straight.' },
   'Bodyweight Good Mornings': { cue: 'Rankos prie galvos, keliai minkšti. Dubenį stumk atgal, nugara tiesi, ir atsitiesk suspausdama sėdmenis.', en: 'Push your hips back. Squeeze your glutes to stand.' },
@@ -148,49 +184,56 @@ const info = n => INFO[n] || {};
 // kind: warm (✓ only) | lift (kg × reps) | body (reps only) | cardio (minutes)
 const lift = (id, name, sets, lo, hi, o = {}) => ({ id, name, sets, lo, hi, kind: 'lift', rest: 75, ...o });
 // Gym = machines and equipment only, nothing on a mat (mat work is for home).
-// main: muscle groups the session loads hardest; the next morning avoids them.
+// First the machines, one after another. Then the free zone: everything in one place, timed rounds.
+const COOL = 'Lėtas ėjimas ir tempimas';
+const station = (id, name, alts) => ({ id, name, kind: 'station', alts });
+const ZONE_REST = 20, INTERVALS = { rounds: 7, rest: 0, roundRest: 0, items: [{ name: 'Greitai', sec: 60 }, { name: 'Lėtai', sec: 60 }] };
 const GYM = {
-  A: { title: 'Gym A', focus: 'Kojos · nugara · krūtinė', extra: 'pilvas', main: ['legs'], items: [
+  A: { title: 'Gym A', focus: 'Kojos · nugara · krūtinė', extra: 'zona su dėže ir gira', items: [
     { id: 'warm', name: 'Stationary Bike / Elliptical', kind: 'warm', note: '5 min lengvai' },
-    { id: 'act', name: 'Bodyweight Squats', kind: 'warm', note: '1 × 15 be svorio – sušildyk kojas' },
     lift('press', 'Leg Press', 3, 10, 12, { rest: 90, alts: ['Hack Squat'] }),
-    lift('abd', 'Hip Abduction Machine', 2, 15, 20, { rest: 60, alts: ['Cable Hip Abduction'] }),
-    lift('curl', 'Seated Leg Curl', 2, 12, 15, { rest: 60, alts: ['Lying Leg Curl'] }),
     lift('pull', 'Assisted Pull-ups', 3, 8, 12, { rest: 75, alts: ['Lat Pulldown', 'Single-Arm Cable Pulldown'] }),
+    lift('curl', 'Seated Leg Curl', 2, 12, 15, { rest: 60, alts: ['Lying Leg Curl'] }),
     lift('chest', 'Machine Chest Press', 2, 10, 12, { rest: 60, alts: ['Dumbbell Bench Press'] }),
-    lift('abs', 'Pallof Press', 2, 10, 12, { rest: 45, side: true, alts: ['Cable Crunch'] }),
-    { id: 'cardio', name: 'Kardio po salės', kind: 'cardio', min: 20 }
+    station('z1', 'Box Jumps', ['Box Step-overs', 'Jump Squats', 'Skater Jumps']),
+    station('z2', 'Kettlebell Swings', ['Romanian Deadlift to Row']),
+    station('z3', 'Squat to Overhead Press', ['Reverse Lunge to Overhead Press']),
+    station('z4', 'Renegade Row', ['Plank Shoulder Taps', 'Mountain Climbers']),
+    { id: 'cool', name: COOL, kind: 'warm', note: '5 min ramiai, tada šlaunys, klubai ir krūtinė' }
   ]},
-  B: { title: 'Gym B', focus: 'Kojos · nugara · pečiai', extra: 'pilvas', main: ['legs'], items: [
+  B: { title: 'Gym B', focus: 'Kojos · nugara · klubai', extra: 'zona su dėže ir hanteliais', items: [
     { id: 'warm', name: 'Stationary Bike / Elliptical', kind: 'warm', note: '5 min lengvai' },
-    { id: 'act', name: 'Standing Leg Swings', kind: 'warm', note: '10 kiekviena koja pirmyn–atgal ir 10 į šonus' },
     lift('rdl', 'Dumbbell Romanian Deadlift', 3, 10, 12, { rest: 90, alts: ['Cable Pull-through', 'Supported Single-Leg RDL'] }),
-    lift('step', 'Step-ups', 2, 8, 10, { rest: 60, side: true, alts: ['Supported Split Squat', 'Dumbbell Reverse Lunges'] }),
-    lift('row', 'Seated Cable Row', 2, 10, 12, { rest: 60, alts: ['Chest-Supported Dumbbell Row', 'Single-Arm Dumbbell Row'] }),
-    lift('shoulder', 'Machine Shoulder Press', 2, 10, 12, { rest: 60, alts: ['Seated Dumbbell Shoulder Press'] }),
-    { id: 'abs', name: 'Captain’s Chair Knee Raises', kind: 'body', sets: 2, lo: 10, hi: 15, rest: 45, alts: ['Wall Bar Knee Raises'] },
-    { id: 'cardio', name: 'Kardio po salės', kind: 'cardio', min: 20 }
+    lift('row', 'Seated Cable Row', 3, 10, 12, { rest: 60, alts: ['Chest-Supported Dumbbell Row', 'Single-Arm Dumbbell Row'] }),
+    lift('abd', 'Hip Abduction Machine', 3, 15, 20, { rest: 60, alts: ['Cable Hip Abduction'] }),
+    station('z1', 'Dumbbell Step-ups', ['Box Step-overs', 'Box Jumps']),
+    station('z2', 'Reverse Lunge to Overhead Press', ['Squat to Overhead Press', 'Lunge with Rotation']),
+    station('z3', 'Incline Push-ups', ['Push-ups', 'Walkout to Push-up']),
+    station('z4', 'Farmer Carry', ['Russian Twist', 'Side Plank Hip Lifts']),
+    { id: 'cool', name: COOL, kind: 'warm', note: '5 min ramiai, tada šlaunys, klubai ir nugara' }
   ]}
 };
 const BODYWEIGHT = new Set(['Glute Bridge', 'Push-ups', 'Reverse Crunch', 'Lying Knee Raises', 'Captain’s Chair Knee Raises', 'Wall Bar Knee Raises']);
 
-const GYM_NAMES = new Set([...Object.values(GYM).flatMap(p => p.items.flatMap(i => [i.name, ...(i.alts || [])])), 'Dumbbell Step-ups']);
+const GYM_NAMES = new Set([...Object.values(GYM).flatMap(p => p.items.filter(i => i.kind === 'lift').flatMap(i => [i.name, ...(i.alts || [])])), 'Dumbbell Step-ups', 'Step-ups', 'Goblet Squat', 'Machine Shoulder Press', 'Seated Dumbbell Shoulder Press', 'Pallof Press', 'Cable Crunch', 'Captain’s Chair Knee Raises', 'Wall Bar Knee Raises', 'Supported Split Squat', 'Dumbbell Reverse Lunges']);
+const ZONE_NAMES = [...PL.ZONE.map(i => i.name), ...PL.HOME.filter(g => ['complex', 'pulse'].includes(g.id)).flatMap(g => g.items.map(i => i.name)), 'Dumbbell Step-ups', 'Goblet Squat', 'Push-ups', 'Plank Shoulder Taps', 'Russian Twist', 'Side Plank Hip Lifts'];
 const ONE_SIDED = new Set(['Step-ups', 'Dumbbell Step-ups', 'Supported Split Squat', 'Dumbbell Reverse Lunges', 'Supported Single-Leg RDL', 'Pallof Press', 'Cable Hip Abduction', 'Single-Arm Cable Pulldown', 'Single-Arm Dumbbell Row']);
 
 /* ---------- which exercises are in the programme ---------- */
 const homeOn = n => S.ex.home[n] ?? !PL.ITEM[n]?.extra;
-const isLift = it => it.kind === 'lift' || it.kind === 'body';
+const isLift = it => it.kind === 'lift' || it.kind === 'body', isStation = it => it.kind === 'station';
 const slotKey = (p, it) => p + ':' + it.id;
 const slotOn = (p, it) => !S.ex.gymOff[slotKey(p, it)];
-function slotName(p, it) { const n = S.ex.gymPick[slotKey(p, it)]; return n && GYM_NAMES.has(n) ? n : it.name; }
+function slotName(p, it) { const n = S.ex.gymPick[slotKey(p, it)]; return n && (isStation(it) ? ZONE_NAMES.includes(n) : GYM_NAMES.has(n)) ? n : it.name; }
 // What can replace a gym exercise: its own alternatives first, then others for the same muscles that this workout does not use yet.
 function slotOptions(p, it) {
-  if (!isLift(it)) return [it.name];
+  if (!isLift(it) && !isStation(it)) return [it.name];
   const own = [it.name, ...(it.alts || [])], busy = new Set(GYM[p].items.filter(x => x !== it && x.id !== it.id).map(x => slotName(p, x)));
-  const more = [...GYM_NAMES].filter(n => !own.includes(n) && PL.mainTag(n) && PL.mainTag(n) === PL.mainTag(it.name));
+  const more = isStation(it) ? ZONE_NAMES.filter(n => !own.includes(n)) : [...GYM_NAMES].filter(n => !own.includes(n) && PL.mainTag(n) && PL.mainTag(n) === PL.mainTag(it.name));
   return [...own, ...more].filter(n => !busy.has(n));
 }
-const exercisesOf = T => [...new Set([...(T.warm || []), ...(T.flow || []), ...(T.circuit?.items || []), ...(T.cool || [])].map(b => b.name))];
+const stationsOf = T => (T.blocks || (T.circuit ? [T.circuit] : [])).flatMap(c => c.items);
+const exercisesOf = T => [...new Set([...(T.warm || []), ...(T.flow || []), ...stationsOf(T), ...(T.cool || [])].map(b => b.name))];
 
 /* ---------- v1 import (read-only) ---------- */
 function importV1(force = false) {
@@ -229,9 +272,9 @@ function nextPlan(k) {
 }
 function gymSets(g) {
   const out = {};
-  for (const [id, e] of Object.entries(g.ex || {})) { const n = (e.sets || []).filter(s => s.ok).length; const name = e.name || GYM[g.plan]?.items.find(i => i.id === id)?.name; if (n && name) out[name] = (out[name] || 0) + n; }
+  for (const [id, e] of Object.entries(g.ex || {})) { const n = (e.sets || []).filter(s => s.ok).length; const name = e.name || GYM[g.plan]?.items.find(i => i.id === id)?.name; if (n && name) out[name] = (out[name] || 0) + n; for (const [z, c] of Object.entries(e.zone || {})) out[z] = (out[z] || 0) + c; }
   // A visit saved without any ticked sets still happened: count the plan.
-  if (!Object.keys(out).length && g.status === 'done') for (const it of GYM[g.plan].items) if (isLift(it)) out[slotName(g.plan, it)] = it.sets;
+  if (!Object.keys(out).length && g.status === 'done') for (const it of GYM[g.plan].items) if (isLift(it) || isStation(it)) out[slotName(g.plan, it)] = it.sets || 3;
   return out;
 }
 function history(k) {
@@ -239,13 +282,13 @@ function history(k) {
   for (let i = 0; i <= 20; i++) {
     const x = addDays(k, -i), d = peek(x);
     if (d.gym) { const sets = gymSets(d.gym); if (Object.keys(sets).length) out.push({ date: x, kind: 'gym', sets }); }
-    if (d.morning?.done) out.push({ date: x, kind: 'home', type: PL.kindOf(d.morning.tpl), sets: d.morning.sets || PL.oldSets(d.morning.tpl, d.morning.done !== true) });
+    if (d.morning?.done) out.push({ date: x, kind: 'home', type: PL.kindOf(d.morning.tpl), sets: d.morning.sets || PL.oldSets(d.morning.tpl, d.morning.done !== true), yoga: d.morning.yoga });
   }
   return out;
 }
 function homePlan(k = today()) {
-  if (S.active?.date === k && S.active.plan) return S.active.plan;
-  return PL.build({ date: k, history: history(k).filter(e => !(e.date === k && e.kind === 'home')), active: homeOn, gymLater: !!peek(k).gymLater, gymPlan: nextPlan(k) });
+  if (S.active?.date === k && S.active.plan && !S.active.gym) return S.active.plan;
+  return PL.build({ date: k, history: history(k).filter(e => !(e.date === k && e.kind === 'home')), active: homeOn, gymLater: !!peek(k).gymLater, noJump: !!peek(k).noJump, gymPlan: nextPlan(k) });
 }
 
 /* ---------- weekly goals ---------- */
@@ -255,7 +298,7 @@ function cardioGoal(k = today()) {
 }
 function dayCardio(k) {
   const d = peek(k);
-  return (d.cardio || []).reduce((t, c) => t + (c.min || 0), 0) + (d.gym?.status === 'done' ? (d.gym.cardioMin || 0) : 0);
+  return (d.cardio || []).reduce((t, c) => t + (c.min || 0), 0) + (d.morning?.cardioMin || 0) + (d.gym?.status === 'done' ? (d.gym.cardioMin || 0) : 0);
 }
 function weekStats(k = today()) {
   const m = mondayOf(k); let cardio = 0, gym = 0, morning = 0;
@@ -393,19 +436,28 @@ const MEDIA = Object.fromEntries(Object.entries({
   'Lying Knee Raises': 77,
   'Kardio po salės': 78
 }).map(([name, id]) => [name, { images: ['./assets/anatomy/' + id + '.webp'] }]));
-for (const [name, file] of Object.entries({ 'Supported Cossack Squats': 'generated/supported-cossack-squats', 'Bodyweight Good Mornings': 'v12/bodyweight-good-morning-peak', '90/90 Hip Switches': 'v12/90-90-switch-peak', 'Arm Circles': 'generated/arm-circles', 'Calf Stretch': 'generated/calf-stretch', 'Standing Side Bend': 'v12/standing-side-bend-main' })) MEDIA[name] = { images: ['./assets/exercises/' + file + '.webp'] };
+// New artwork is found by file name; until a picture is there, a text card is shown.
+const slug = n => n.toLowerCase().replace(/[’']/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const OLD_ART = { 'Supported Cossack Squats': 'generated/supported-cossack-squats', 'Bodyweight Good Mornings': 'v12/bodyweight-good-morning-peak', '90/90 Hip Switches': 'v12/90-90-switch-peak', 'Arm Circles': 'generated/arm-circles', 'Calf Stretch': 'generated/calf-stretch', 'Standing Side Bend': 'v12/standing-side-bend-main' };
+for (const name of Object.keys(PL.ITEM)) if (!MEDIA[name] && !PL.ITEM[name].yoga) MEDIA[name] = { images: [OLD_ART[name] ? './assets/exercises/' + OLD_ART[name] + '.webp' : './assets/anatomy/' + slug(name) + '.webp'] };
+MEDIA['Greitai'] = MEDIA['Lėtai'] = MEDIA[COOL] = MEDIA['Kardio po salės'];
+const POSE_ART = { catcow: 12, thread: 16, adductor: 33, downward: 23, puppy: 28, 'figure-four': 19, 'open-book': 24, 'half-split': 45 };
+const poseSrc = id => './assets/anatomy/' + (POSE_ART[id] || 'yoga-' + id) + '.webp';
+for (const p of PL.YOGA.phases) if (p.kind === 'peak') MEDIA[PL.yogaName(p)] = { images: [poseSrc(p.segs.find(g => !PL.YOGA.base.includes(g.pose)).pose)] };
 
-function media(name, compact = false) {
-  const src = MEDIA[name]?.images[0];
-  if (src) {
-    return `<div class="media${compact ? ' compact' : ''}"><button type="button" class="pose" aria-label="Padidinti – ${esc(name)}"><img src="${esc(asset(src))}" alt="${esc(name)}" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>`;
-  }
-  const q = encodeURIComponent(name + ' exercise how to');
-  return `<div class="noimg"><div>${ICON.spark}<b>${esc(name)}</b><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener noreferrer">Žiūrėti pavyzdį ↗</a></div></div>`;
+const sideLt = n => n.replace(' — Left', ' · kairė').replace(' — Right', ' · dešinė');
+const noImage = name => `<div class="noimg"><div>${ICON.spark}<b>${esc(name)}</b><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(name.replace(/^Yoga – /, 'yoga ') + (/yoga/i.test(name) ? '' : ' exercise how to'))}" target="_blank" rel="noopener noreferrer">Žiūrėti pavyzdį ↗</a></div></div>`;
+const missing = new Set();
+function media(name, compact = false, pose = null) {
+  const list = (pose ? [poseSrc(pose)] : MEDIA[name]?.images || []).filter(u => !missing.has(u));
+  if (!list.length) return noImage(name);
+  return `<div class="media${compact ? ' compact' : ''}" data-name="${esc(name)}"><button type="button" class="pose" aria-label="Padidinti – ${esc(name)}"><img src="${esc(asset(list[0]))}" data-src="${esc(list[0])}" data-next="${esc(list[1] || '')}" alt="${esc(name)}" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>`;
 }
 document.addEventListener('error', e => {
-  const img = e.target; if (img?.tagName !== 'IMG' || !img.closest('.media')) return;
-  img.closest('.media').hidden = true;
+  const img = e.target; if (img?.tagName !== 'IMG') return;
+  if (img.dataset.src && navigator.onLine) missing.add(img.dataset.src);
+  if (img.dataset.next) { img.src = asset(img.dataset.next); img.dataset.src = img.dataset.next; img.dataset.next = ''; return; }
+  const box = img.closest('.media'); if (box) box.outerHTML = noImage(box.dataset.name); else img.remove();
 }, true);
 
 let detail;
@@ -419,8 +471,9 @@ document.addEventListener('click', e => {
   detail.innerHTML = '<button type="button" aria-label="Uždaryti">×</button>';
   // In portrait, stack wide motion pairs so each pose uses the full screen width.
   const id = Number(img.src.match(/(\d+)\.webp$/)?.[1]);
+  const wide = !id && img.naturalWidth > img.naturalHeight * 1.9;
   if (matchMedia('(orientation: portrait)').matches &&
-      [1,7,8,9,10,11,12,15,16,24,26,31,33,41,42,48,61,66,67,71,77,81].includes(id)) {
+      (wide || [1,7,8,9,10,11,12,15,16,24,26,31,33,41,42,48,61,66,67,71,77,81].includes(id))) {
     const split = id === 7 ? 46.9 : id === 8 ? 48.6 : 50;
     for (const width of [split, 100 - split]) {
       const frame = document.createElement('div');
@@ -443,7 +496,7 @@ function beep(kind = 'next') {
   if (!S.settings.sound) return;
   try {
     audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume?.();
-    const P = { tick: [[740, 0, .08]], go: [[660, 0, .12], [990, .16, .18]], rest: [[520, 0, .2]], side: [[880, 0, .1], [880, .16, .1]], done: [[880, 0, .14], [1046, .18, .14], [1318, .36, .24]] }[kind] || [[800, 0, .12]];
+    const P = { tick: [[740, 0, .08]], go: [[660, 0, .12], [990, .16, .18]], rest: [[520, 0, .2]], yoga: [[440, 0, .25]], side: [[880, 0, .1], [880, .16, .1]], done: [[880, 0, .14], [1046, .18, .14], [1318, .36, .24]] }[kind] || [[800, 0, .12]];
     for (const [f, d, len] of P) {
       const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + d;
       o.type = 'sine'; o.frequency.value = f;
@@ -512,12 +565,14 @@ function homeHTML(k) {
   const m = peek(k).morning;
   if (S.active) return '';
   if (m?.done) return `<div class="hero"><p class="eyebrow">Namie</p><h2>${esc(m.title || 'Treniruotė namie')}</h2><div class="done-badge" style="margin-top:14px">✓ ${m.done === true ? 'Atlikta' : 'Dalinai atlikta'} · ${mins(m.sec || 0)} min</div>${m.done !== true ? `<button class="btn ghost" data-act="start">Pakartoti nuo pradžių</button>` : '<p class="sub" style="margin-top:12px">Kita treniruotė bus sudaryta rytoj pagal tai, ką padarei.</p>'}</div>`;
-  const T = homePlan(k), tl = timeline(T), names = exercisesOf(T), later = !!peek(k).gymLater;
+  const T = homePlan(k), tl = timeline(T), names = exercisesOf(T), later = !!peek(k).gymLater, noJump = !!peek(k).noJump;
+  const rounds = T.blocks ? `${T.blocks.length} blokai po ${T.blocks[0].rounds} ratus` : T.circuit ? `${T.circuit.rounds} ratai` : '';
   return `<div class="hero"><p class="eyebrow">Namie · ${esc(T.tag)}</p><h2>${esc(T.title)}</h2><p class="sub">${esc(T.why)}</p>
-    <div class="meta"><span class="pill">⏱ ${mins(tl.total)} min</span><span class="pill">${names.length} ${names.length % 10 && (names.length < 10 || names.length > 20) ? 'pratimai' : 'pratimų'}</span>${T.circuit ? `<span class="pill">${T.circuit.rounds} ratai</span>` : ''}</div>
-    <div class="preview">${[...(T.circuit?.items || []).map(b => b.name), ...names.filter(n => !T.circuit?.items.some(b => b.name === n))].map(n => `<span class="chip">${esc(n)}</span>`).join('')}</div>
+    <div class="meta"><span class="pill">⏱ ${mins(tl.total)} min</span>${rounds ? `<span class="pill">${rounds}</span>` : ''}${T.yoga ? `<span class="pill">${T.type === 'YOGA' ? `${T.yoga.segs.length} pozos` : 'joga pabaigoje'}</span>` : ''}</div>
+    <div class="preview">${(T.type === 'YOGA' ? T.yoga.flow : [...new Set([...stationsOf(T).map(b => b.name), ...names])]).map(n => `<span class="chip">${esc(n)}</span>`).join('')}</div>
     <button class="btn white" data-act="start">▶ Namie</button>
-    ${peek(k).gym ? '' : `<button class="later" role="switch" aria-checked="${later}" data-act="gymLater"><span>Šiandien dar eisiu į salę</span><i class="toggle" aria-hidden="true"></i></button>`}</div>`;
+    ${peek(k).gym ? '' : `<button class="later" role="switch" aria-checked="${later}" data-act="gymLater"><span>Šiandien dar eisiu į salę</span><i class="toggle" aria-hidden="true"></i></button>`}
+    ${T.jumps || noJump ? `<button class="later" role="switch" aria-checked="${noJump}" data-act="noJump"><span>Šiandien be šuolių</span><i class="toggle" aria-hidden="true"></i></button>` : ''}</div>`;
 }
 function gymCardHTML(k) {
   const d = peek(k), plan = nextPlan(k), P = GYM[plan], n = last7(k).gym, lastK = lastGymBefore(k), ago = lastK ? diffDays(k, lastK) : null;
@@ -526,13 +581,18 @@ function gymCardHTML(k) {
   else if (d.gym) body = `<h2>${esc(P.title)} vyksta</h2><p class="sub">${esc(P.focus)} · ${esc(P.extra)}</p><div class="btnrow"><button class="btn grad" data-act="gymOpen">Tęsti salę</button></div>`;
   else {
     const hint = ago === 1 ? 'Salėje buvai vakar, šiandien geriau namie.' : n >= 2 ? `Per 7 dienas jau ${n} kartai, tikslas pasiektas.` : ago == null ? '' : `Paskutinį kartą prieš ${ago} d., per 7 dienas ${n} iš 2.`;
-    body = `<h2>${esc(P.title)}</h2><p class="sub">${esc(P.focus)} · ${esc(P.extra)}. Apie 50 min su kardio. ${esc(hint)}</p><div class="btnrow"><button class="btn grad" data-act="gymStart">▶ Salė</button></div>`;
+    body = `<h2>${esc(P.title)}</h2><p class="sub">${esc(P.focus)} · ${esc(P.extra)}. Apie 50 min. ${esc(hint)}</p><div class="btnrow"><button class="btn grad" data-act="gymStart">▶ Salė</button></div>`;
   }
   return `<div class="card gymcard"><span class="tag">SALĖ</span>${body}</div>`;
 }
+let balOpen = false;
 function balanceHTML(k) {
-  const rows = PL.balance(k, history(k)).map(b => { const p = Math.min(1, b.done / b.target), ok = b.done >= b.target; return `<div class="bal${ok ? ' ok' : ''}"><span>${esc(b.label)}</span><i><u style="width:${Math.round(p * 100)}%"></u></i><b>${Math.round(b.done)}/${b.target}${ok ? ' ✓' : ''}</b></div>`; }).join('');
-  return `<div class="card"><h3>Savaitės balansas</h3><p class="small">Serijos per paskutines 7 dienas, namie ir salėje kartu. Treniruotė namie renkasi tai, ko trūksta.</p>${rows}</div>`;
+  const all = PL.balance(k, history(k)), core = all.filter(b => PL.CORE.includes(b.id));
+  const row = (label, done, target, cls = '', p = done / target) => { const ok = p >= .995; return `<div class="bal${ok ? ' ok' : ''}${cls}"><span>${label}</span><i><u style="width:${Math.round(Math.min(1, p) * 100)}%"></u></i><b>${Math.round(done)}/${target}${ok ? ' ✓' : ''}</b></div>`; };
+  // The core row counts each part only up to its goal, so a lot of abs cannot hide missing hips.
+  const t = core.reduce((a, b) => a + b.target, 0), d = core.reduce((a, b) => a + Math.min(b.done, b.target), 0);
+  const coreRow = `<button class="balbtn" data-act="balMore" aria-expanded="${balOpen}">${row(`Core ir klubai ${balOpen ? '▴' : '▾'}`, d, t)}</button>${balOpen ? core.map(b => row(esc(b.label), b.done, b.target, ' sub')).join('') : ''}`;
+  return `<div class="card"><h3>Savaitės balansas</h3><p class="small">Serijos per paskutines 7 dienas, namie ir salėje kartu. Treniruotė namie renkasi tai, ko trūksta.</p>${all.map(b => b.id === 'coreF' ? coreRow : PL.CORE.includes(b.id) ? '' : row(esc(b.label), b.done, b.target)).join('')}</div>`;
 }
 function moveHTML(k, st) {
   const d = peek(k), has = src => (d.cardio || []).find(c => c.src === src), left = Math.max(0, st.goal - st.cardio);
@@ -559,7 +619,6 @@ let lastPhase = -1, lastSec = -1, lastHalf = false;
 function startMorning() {
   const k = today(), plan = homePlan(k);
   if (peek(k).morning?.done === true) { toast('Šiandien namie jau atlikta.'); return; }
-  if (!(plan.circuit || plan.flow)) return;
   S.active = { date: k, plan, startedAt: Date.now(), pausedAt: null, pausedMs: 0, offset: 0, running: true };
   save(); lastPhase = -1; beep('go'); lockScreen(); render();
 }
@@ -586,16 +645,19 @@ function tick() {
     const sess = $('#sess'); sess.className = 'session ' + p.kind;
     const nextWork = T.ph.slice(i + 1).find(x => x.kind === 'work' && x.ex !== p.ex) || null;
     $('#sLabel').textContent = p.kind === 'prep' ? 'Pasiruošk' : p.kind === 'rest' ? 'Poilsis · toliau' : (p.section || '');
-    $('#sTitle').textContent = p.ex;
+    $('#sTitle').textContent = sideLt(p.ex);
     if (detail?.open) detail.close();
-    $('#sMedia').innerHTML = media(p.ex, true);
-    $('#sCue').textContent = p.cue || info(p.ex).cue || '';
-    $('#sSay').dataset.name = p.ex; showSessionNote();
-    $('#sNext').innerHTML = p.kind === 'work' && nextWork ? `Toliau: <b>${esc(nextWork.ex)}</b>` : '';
+    $('#sMedia').innerHTML = media(p.ex.split(' — ')[0], true, p.pose);
+    $('#sCue').textContent = (a.gym && S.zoneKg?.[p.ex] ? S.zoneKg[p.ex] + ' kg. ' : '') + (p.cue || info(p.ex).cue || '');
+    $('#sSay').dataset.name = p.yoga || p.pose ? PL.yogaName({ title: a.plan.yoga?.title }) : p.ex;
+    $('#sSay').hidden = !!a.gym && !PL.ITEM[p.ex]; showSessionNote();
+    $('#sNext').innerHTML = p.kind === 'work' && nextWork ? `Toliau: <b>${esc(sideLt(nextWork.ex))}</b>` : '';
     $('#sSection').textContent = p.section || '';
     if (!first || inPh < 1) {
       if (p.kind === 'prep') { beep('rest'); say('Get ready. ' + spoken(p.ex) + '. ' + (info(p.ex).en || '')); }
       else if (p.kind === 'rest') { beep('rest'); say('Rest. Next, ' + spoken(p.ex) + '.'); }
+      else if (p.yoga) { beep('yoga'); say(spoken(p.ex.replace(' — ', ', '))); }
+      else if (!PL.ITEM[p.ex] && info(p.ex).en) { beep('go'); say(info(p.ex).en); }
       else { beep('go'); say(p.side ? 'Go. Left side.' : p.alt ? 'Go. Alternate sides.' : 'Go!'); }
     }
   }
@@ -607,7 +669,7 @@ function tick() {
     else { const second = inPh >= p.dur / 2; side.textContent = second ? 'Dešinė' : 'Kairė'; if (second && !lastHalf) { lastHalf = true; if (inPh - p.dur / 2 < 1.5) { beep('side'); say('Switch sides.'); } } }
   } else side.hidden = true;
   const sec = Math.ceil(left);
-  if (sec !== lastSec) { lastSec = sec; if (sec <= 3 && sec >= 1 && p.kind !== 'rest' && a.running && !a.pausedAt) beep('tick'); }
+  if (sec !== lastSec) { lastSec = sec; if (sec <= 3 && sec >= 1 && p.kind !== 'rest' && !p.yoga && a.running && !a.pausedAt) beep('tick'); }
   $('#sTime').textContent = clock(left);
   $('#sRing').style.strokeDashoffset = String(276.46 * (inPh / p.dur));
   $('#sLeft').textContent = 'Liko ' + clock(T.total - el);
@@ -638,9 +700,12 @@ function finishMorning(complete) {
   const a = S.active; if (!a) return;
   const T = timeline(a.plan), el = Math.min(T.total, elapsed(a));
   const done = complete || el / T.total >= .85 ? true : 'partial';
-  const sets = {};
-  T.ph.forEach((p, i) => { if (p.kind === 'work' && p.t + p.dur <= el + .5 && !a.skipped?.includes(i)) sets[p.ex] = (sets[p.ex] || 0) + 1; });
-  day(a.date).morning = { tpl: a.plan.type, title: a.plan.title, done, sets, sec: Math.round(el), at: new Date().toISOString() };
+  const sets = {}; let yogaN = 0;
+  T.ph.forEach((p, i) => { if (p.kind === 'work' && p.t + p.dur <= el + .5 && !a.skipped?.includes(i)) { const n = p.yoga ? 'Yoga' : p.ex; if (p.yoga) yogaN++; sets[n] = (sets[n] || 0) + 1; } });
+  if (a.gym) return finishZone(a, sets, el, done);
+  const yoga = a.plan.yoga && yogaN >= a.plan.yoga.segs.length / 2 ? { yoga: a.plan.yoga.ids } : {};
+  const sweat = a.plan.type === 'HIT' ? { cardioMin: Math.round(Object.entries(sets).filter(([n]) => a.plan.blocks.some(b => b.items.some(i => i.name === n))).reduce((t, [, c]) => t + c, 0)) } : {};
+  day(a.date).morning = { tpl: a.plan.type, title: a.plan.title, done, sets, ...yoga, ...sweat, sec: Math.round(el), at: new Date().toISOString() };
   S.active = null; save(); unlockScreen();
   document.body.classList.remove('playing');
   if (done === true) { beep('done'); say('Workout complete. Amazing job!'); }
@@ -656,16 +721,61 @@ function quitAsk() {
 }
 
 /* ---------- gym ---------- */
+const isFlag = it => ['warm', 'cardio', 'zone'].includes(it.kind);
+// The gym zone follows the same jump limits as home: not two days in a row, at most three days a week.
+function zoneStations(p) {
+  const calm = !PL.state(today(), history(today())).jumpOk || !!peek(today()).noJump, out = [];
+  for (const it of GYM[p].items.filter(x => isStation(x) && slotOn(p, x))) { let n = slotName(p, it); if (calm && PL.ITEM[n]?.jump) n = 'Box Step-overs'; if (!out.includes(n)) out.push(n); }
+  return out;
+}
 function gymItems(rec) {
-  const p = rec.plan, out = [];
+  const p = rec.plan, out = []; let zone = false;
   for (const it of GYM[p].items) {
+    if (isStation(it)) { if (!zone) { zone = true; const st = rec.ex?.zone?.stations || zoneStations(p); if (st.length) out.push({ id: 'zone', kind: 'zone', name: 'Laisva zona', stations: st }); } continue; }
     const e = rec.ex?.[it.id], logged = e && (e.done || (e.sets || []).some(s => s.ok || s.kg || s.reps));
     if (!logged && !slotOn(p, it)) continue;
     // What was chosen or logged in this session stays; names from older programme versions do not.
     const name = e?.name && (e.name === it.name || (isLift(it) && GYM_NAMES.has(e.name))) && (logged || e.picked) ? e.name : slotName(p, it);
     out.push({ ...it, name, side: ONE_SIDED.has(name) });
   }
+  // Exercises logged in an earlier version of the programme stay visible in that visit.
+  for (const [id, e] of Object.entries(rec.ex || {})) {
+    if (out.some(x => x.id === id) || id === 'zone') continue;
+    if (id === 'cardio' && e.done) out.push({ id, name: 'Kardio po salės', kind: 'cardio', min: e.min || 20 });
+    else if ((e.sets || []).some(s => s.ok)) out.push({ id, name: e.name, kind: BODYWEIGHT.has(e.name) ? 'body' : 'lift', sets: e.sets.length, lo: 10, hi: 12, rest: 60, side: ONE_SIDED.has(e.name) });
+  }
   return out;
+}
+const zoneRounds = () => S.zoneRounds === 4 ? 4 : 3;
+function zonePlan(stations, mode) {
+  if (mode === 'cardio') return { type: 'ZONE', title: 'Kardio intervalai', circuit: INTERVALS };
+  return { type: 'ZONE', title: 'Laisva zona', circuit: { rounds: zoneRounds(), rest: ZONE_REST, roundRest: ZONE_REST, items: stations.map(n => { const { extra, sub, jump, ...x } = PL.ITEM[n]; return { ...x, sec: Math.min(x.sec, 40) }; }) } };
+}
+function startZone(mode) {
+  const { rec } = gymRec(), z = gymItems(rec).find(x => x.id === 'zone'); if (!z) return;
+  if (S.active && !S.active.gym) return toast('Pirma užbaik pradėtą treniruotę namie.');
+  if (S.active) return resumeMorning();
+  S.rest = null; S.active = { date: today(), gym: true, mode, plan: zonePlan(z.stations, mode), startedAt: Date.now(), pausedAt: null, pausedMs: 0, offset: 0, running: true };
+  save(); lastPhase = -1; beep('go'); lockScreen(); render();
+}
+function finishZone(a, sets, el, done) {
+  const rec = peek(a.date).gym; S.active = null; unlockScreen(); document.body.classList.remove('playing');
+  if (rec) {
+    const min = Math.round(el / 60), cardio = a.mode === 'cardio'; rec.ex ||= {};
+    rec.ex.zone = { done: true, min, mode: a.mode, partial: done !== true, stations: gymItems(rec).find(x => x.id === 'zone')?.stations || [], zone: cardio ? { 'Kardio intervalai': Math.round(min / 2) } : sets };
+    gymOpen = (gymItems(rec).find(x => !isFlag(x) ? false : !rec.ex[x.id]?.done) || {}).id || '__none'; S.view = 'gym';
+  }
+  save(); beep('done'); render(); toast(`${a.plan.title}: ${mins(el)} min`);
+}
+function zoneBody(rec, it) {
+  const e = rec.ex?.zone, kg = S.zoneKg || {}, a = S.active?.gym;
+  const slotId = n => { const x = GYM[rec.plan].items.find(x => isStation(x) && slotOn(rec.plan, x) && slotName(rec.plan, x) === n); return x ? rec.plan + ':' + x.id : ''; };
+  const rows = it.stations.map((n, i) => `<div class="zrow"><div class="zhead"><b>${i + 1}. ${esc(n)}</b>${info(n).inc ? `<label><input inputmode="decimal" data-zkg="${esc(n)}" value="${esc(kg[n] || '')}" placeholder="–" aria-label="${esc(n)}, kg"> kg</label>` : ''}</div>${media(n, true)}<p class="cue">${esc(info(n).cue || '')}</p>${S.notes[n]?.t ? `<p class="mynote">${esc(S.notes[n].t)}</p>` : ''}<button class="linkbtn" data-act="note" data-name="${esc(n)}">${S.notes[n]?.t ? 'Keisti komentarą' : 'Komentuoti'}</button>${slotId(n) && !a && !e?.done ? ` <button class="linkbtn" data-act="zoneSwap" data-id="${slotId(n)}">Pakeisti</button>` : ''}</div>`).join('');
+  const jump = !a && !e?.done && (peek(today()).noJump || it.stations.some(n => PL.ITEM[n]?.jump)) ? `<button class="later zj" role="switch" aria-checked="${!!peek(today()).noJump}" data-act="noJump"><span>Šiandien be šuolių</span><i class="toggle" aria-hidden="true"></i></button>` : '';
+  const t = m => mins(timeline(zonePlan(it.stations, m)).total);
+  const go = a ? '<button class="btn grad" data-act="zoneStart">▶ Tęsti</button>' : e?.done ? `<p class="sub">✓ Atlikta, ${e.min} min</p><button class="btn soft" data-act="zoneUndo">Daryti iš naujo</button>`
+    : `<div class="seg">${[3, 4].map(n => `<button type="button" class="${zoneRounds() === n ? 'on' : ''}" aria-pressed="${zoneRounds() === n}" data-act="zoneRounds" data-n="${n}">${n} ratai</button>`).join('')}</div><button class="btn grad" data-act="zoneStart" data-mode="zone">▶ Zona · ${t('zone')} min</button><button class="btn ghost" data-act="zoneStart" data-mode="cardio">Zona užimta? Kardio intervalai · ${t('cardio')} min</button>`;
+  return `<p class="cue">Pasiimk svorius ir stok vienoje vietoje prie dėžės ar suoliuko. 40 s darbo, 20 s poilsio, laikmatis ir balsas veda.</p>${go}${jump}${rows}`;
 }
 function startGym() {
   const k = today(), d = day(k), plan = nextPlan(k);
@@ -682,11 +792,11 @@ function renderGym(dateKey) {
   document.body.classList.remove('playing');
   document.body.classList.add('gymmode');
   const items = gymItems(rec), P = GYM[rec.plan];
-  const isDone = it => { const e = rec.ex?.[it.id]; if (!e) return false; if (it.kind === 'warm' || it.kind === 'cardio') return !!e.done; return (e.sets || []).filter(s => s.ok).length >= it.sets; };
+  const isDone = it => { const e = rec.ex?.[it.id]; if (!e) return false; if (isFlag(it)) return !!e.done; return (e.sets || []).filter(s => s.ok).length >= it.sets; };
   const doneN = items.filter(isDone).length;
-  if (gymOpen == null) gymOpen = (items.find(it => !isDone(it)) || items[0]).id;
+  if (gymOpen == null) gymOpen = S.active?.gym ? 'zone' : (items.find(it => !isDone(it)) || items[0]).id;
   const cards = items.map((it, n) => gymCardHTMLItem(rec, it, n, isDone(it))).join('');
-  $('#app').innerHTML = `<div class="g-head"><button class="iconbtn" data-act="gymBack" aria-label="Atgal">‹</button><div class="mid"><h1>${esc(P.title)} · ${esc(P.focus)}</h1><small>${rec.status === 'done' ? 'Atlikta ' + esc(fmtDate(k)) + ' · gali taisyti' : `${doneN}/${items.length} atlikta · be laikmačio, savo tempu`}</small><div class="g-prog"><i style="width:${doneN / items.length * 100}%"></i></div></div></div>
+  $('#app').innerHTML = `<div class="g-head"><button class="iconbtn" data-act="gymBack" aria-label="Atgal">‹</button><div class="mid"><h1>${esc(P.title)} · ${esc(P.focus)}</h1><small>${rec.status === 'done' ? 'Atlikta ' + esc(fmtDate(k)) + ' · gali taisyti' : `${doneN}/${items.length} atlikta · savo tempu`}</small><div class="g-prog"><i style="width:${doneN / items.length * 100}%"></i></div></div></div>
     ${cards}
     ${rec.status === 'done' ? '' : `<div class="g-finish"><button class="btn grad" data-act="gymFinish">Baigti treniruotę</button></div>`}
     <div id="restSlot"></div>`;
@@ -695,11 +805,12 @@ function renderGym(dateKey) {
 function gymCardHTMLItem(rec, it, n, done) {
   const open = gymOpen === it.id, e = rec.ex?.[it.id];
   const sets = e?.sets || [];
-  let summary = it.kind === 'warm' ? it.note : it.kind === 'cardio' ? `${e?.min || it.min} min · bėgtakis įkalne / elipsinis` : `${it.sets} × ${it.lo}–${it.hi}${it.side ? ' / pusei' : ''}`;
+  let summary = it.kind === 'zone' ? (e?.done ? `✓ ${e.min} min${e.mode === 'cardio' ? ' · kardio intervalai' : ''}` : `${it.stations.length} pratimai ratu · ${zoneRounds()} ratai`) : it.kind === 'warm' ? it.note : it.kind === 'cardio' ? `${e?.min || it.min} min · bėgtakis įkalne / elipsinis` : `${it.sets} × ${it.lo}–${it.hi}${it.side ? ' / pusei' : ''}`;
   if (done && (it.kind === 'lift' || it.kind === 'body')) summary = sets.filter(s => s.ok).map(s => (s.kg ? s.kg + '×' : '') + (s.reps || '')).join(' · ');
   let body = '';
   if (open) {
-    if (it.kind === 'warm') {
+    if (it.kind === 'zone') body = zoneBody(rec, it);
+    else if (it.kind === 'warm') {
       body = `${media(it.name, true)}<p class="cue">${esc(info(it.name).cue || it.note)}</p><button class="btn ${done ? 'soft' : ''}" data-act="gymWarm" data-id="${it.id}">${done ? '✓ Atlikta' : 'Pažymėti atlikta'}</button>`;
     } else if (it.kind === 'cardio') {
       body = `${media(it.name, true)}<p class="cue">${esc(info(it.name).cue)}</p><div class="cardio-in"><input type="number" inputmode="numeric" min="1" max="180" id="cardioMin" value="${e?.min || it.min}" aria-label="Minutės"><span class="small">min</span><button class="btn ${done ? 'soft' : ''} sm" style="margin-left:auto" data-act="gymCardio" data-id="${it.id}">${done ? '✓ Įskaityta' : '✓ Atlikau'}</button></div>`;
@@ -712,12 +823,12 @@ function gymCardHTMLItem(rec, it, n, done) {
         const kgPh = sessionKg(sets, i) ?? (adv.kg != null ? fmtKg(adv.kg) : 'kg');
         r += `<div class="set${s.ok ? ' ok' : ''}" data-i="${i}"><span class="i">${i + 1}</span>${bw ? '<span></span>' : `<input inputmode="decimal" data-f="kg" data-id="${it.id}" data-i="${i}" value="${esc(s.kg ?? '')}" placeholder="${esc(kgPh)}" aria-label="Svoris, serija ${i + 1}">`}<input inputmode="numeric" data-f="reps" data-id="${it.id}" data-i="${i}" value="${esc(s.reps ?? '')}" placeholder="${adv.reps ?? ''}" aria-label="Pakartojimai, serija ${i + 1}"><button class="check${s.ok ? ' on' : ''}" data-act="setOk" data-id="${it.id}" data-i="${i}" aria-label="Serija ${i + 1} atlikta">✓</button></div>`;
       }
-      const alts = [...new Set([it.name, ...slotOptions(rec.plan, GYM[rec.plan].items.find(x => x.id === it.id))])];
+      const slot = GYM[rec.plan].items.find(x => x.id === it.id), alts = [...new Set([it.name, ...(slot ? slotOptions(rec.plan, slot) : [])])];
       body = `${media(it.name, true)}<p class="cue">${esc(info(it.name).cue || '')}</p><div class="advice">${adv.text}</div><div class="sets">${r}</div>
         <div class="gx-tools"><button class="linkbtn" data-act="addSet" data-id="${it.id}">+ serija</button>${alts.length > 1 ? `<select data-act="alt" data-id="${it.id}" aria-label="Alternatyvus pratimas">${alts.map(a => `<option${a === it.name ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select>` : ''}</div>`;
     }
   }
-  if (open) { const t = S.notes[it.name]?.t; body += `${t ? `<p class="mynote">${esc(t)}</p>` : ''}<button class="linkbtn" data-act="note" data-name="${esc(it.name)}">${t ? 'Keisti komentarą' : 'Komentuoti'}</button>`; }
+  if (open && it.kind !== 'zone') { const t = S.notes[it.name]?.t; body += `${t ? `<p class="mynote">${esc(t)}</p>` : ''}<button class="linkbtn" data-act="note" data-name="${esc(it.name)}">${t ? 'Keisti komentarą' : 'Komentuoti'}</button>`; }
   return `<div class="gx${open ? ' open' : ''}${done ? ' done' : ''}" data-id="${it.id}"><button class="gx-head" data-act="gymToggle" data-id="${it.id}" aria-expanded="${open}"><span class="gx-n">${done ? '✓' : n + 1}</span><span class="gx-t"><b>${esc(it.name)}</b><small>${esc(summary)}</small></span><span class="gx-chev">⌄</span></button>${open ? `<div class="gx-body">${body}</div>` : ''}</div>`;
 }
 // The weight used in an earlier set of this session is the best guess for the next one.
@@ -733,7 +844,7 @@ function setOk(id, i) {
   s.ok = true; e.name = it.name; save();
   const okN = e.sets.filter(x => x.ok).length;
   if (rec.status !== 'done') {
-    if (okN >= it.sets) { const items = gymItems(rec); const nx = items.find(x => { const ee = rec.ex?.[x.id]; return !(ee && (x.kind === 'warm' || x.kind === 'cardio' ? ee.done : (ee.sets || []).filter(q => q.ok).length >= x.sets)); }); if (nx) gymOpen = nx.id; startRest(it.rest, 'Kitas pratimas'); }
+    if (okN >= it.sets) { const items = gymItems(rec); const nx = items.find(x => { const ee = rec.ex?.[x.id]; return !(ee && (isFlag(x) ? ee.done : (ee.sets || []).filter(q => q.ok).length >= x.sets)); }); if (nx) gymOpen = nx.id; startRest(it.rest, 'Kitas pratimas'); }
     else startRest(it.rest, `Serija ${okN + 1}`);
   }
   renderGymKeep(id);
@@ -756,11 +867,12 @@ function renderRest() {
   };
   draw(); restTimer = setInterval(draw, 250);
 }
+const gymCardio = rec => (rec.ex?.cardio?.done ? rec.ex.cardio.min || 0 : 0) + (rec.ex?.zone?.done ? rec.ex.zone.min || 0 : 0);
 function gymFinish() {
   const { k, rec } = gymRec(); const items = gymItems(rec);
   const setsDone = Object.values(rec.ex || {}).reduce((t, e) => t + (e.sets || []).filter(s => s.ok).length, 0);
-  const left = items.filter(it => { const e = rec.ex?.[it.id]; return !(e && (it.kind === 'warm' || it.kind === 'cardio' ? e.done : (e.sets || []).filter(s => s.ok).length >= it.sets)); });
-  sheet('Baigti treniruotę?', `<div class="summary"><div><b>${setsDone}</b><small>serijų</small></div><div><b>${rec.ex?.cardio?.done ? rec.ex.cardio.min : 0}</b><small>kardio min</small></div><div><b>${items.length - left.length}/${items.length}</b><small>pratimų</small></div></div>${left.length ? `<p class="sub">Neatlikta: ${left.map(i => esc(i.name)).join(', ')}.</p>` : '<p class="sub">Viskas atlikta – super!</p>'}<div style="margin-top:16px"><button class="btn grad" data-act="gymSave">Išsaugoti</button><button class="btn ghost" data-act="closeSheet">Grįžti</button><button class="btn ghost" data-act="gymDiscard" style="color:var(--coral)">Atmesti treniruotę</button></div>`);
+  const left = items.filter(it => { const e = rec.ex?.[it.id]; return !(e && (isFlag(it) ? e.done : (e.sets || []).filter(s => s.ok).length >= it.sets)); });
+  sheet('Baigti treniruotę?', `<div class="summary"><div><b>${setsDone}</b><small>serijų</small></div><div><b>${gymCardio(rec)}</b><small>min zonoje</small></div><div><b>${items.length - left.length}/${items.length}</b><small>pratimų</small></div></div>${left.length ? `<p class="sub">Neatlikta: ${left.map(i => esc(i.name)).join(', ')}.</p>` : '<p class="sub">Viskas atlikta – super!</p>'}<div style="margin-top:16px"><button class="btn grad" data-act="gymSave">Išsaugoti</button><button class="btn ghost" data-act="closeSheet">Grįžti</button><button class="btn ghost" data-act="gymDiscard" style="color:var(--coral)">Atmesti treniruotę</button></div>`);
 }
 
 /* ---------- progress ---------- */
@@ -827,13 +939,13 @@ let exPlace = 'home', exOpen = null;
 const GENERAL = 'Bendras komentaras';
 const keepScroll = () => { const y = window.scrollY; render(); window.scrollTo(0, y); };
 function exRow(place, id, name, on, sub, canSwap) {
-  const note = S.notes[name]?.t, a = `data-place="${place}" data-id="${esc(id)}"`;
+  const note = S.notes[name]?.t, cue = PL.ITEM[id]?.yoga ? PL.ITEM[id].cue : '', a = `data-place="${place}" data-id="${esc(id)}"`;
   return `<div class="exrow${on ? '' : ' off'}">${media(name, true).replace('<img ', '<img loading="lazy" ')}
-    <div class="row"><button class="check${on ? ' on' : ''}" role="checkbox" aria-checked="${on}" aria-label="${esc(name)}" data-act="exTick" ${a}>✓</button><div><b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>
+    <div class="row"><button class="check${on ? ' on' : ''}" role="checkbox" aria-checked="${on}" aria-label="${esc(name)}" data-act="exTick" ${a}>✓</button><div><b>${esc(name)}</b>${sub || cue ? `<small>${esc([sub, cue].filter(Boolean).join(' · '))}</small>` : ''}</div></div>
     ${note ? `<p class="mynote">${esc(note)}</p>` : ''}
     <div class="tools">${on && canSwap ? `<button class="linkbtn" data-act="exSwap" ${a}>Pakeisti</button>` : ''}<button class="linkbtn" data-act="note" data-name="${esc(name)}">${note ? 'Keisti komentarą' : 'Komentuoti'}</button></div></div>`;
 }
-const gymGroups = () => Object.entries(GYM).map(([p, P]) => ({ id: p, title: P.title, rows: P.items.map(it => ({ id: slotKey(p, it), name: slotName(p, it), on: slotOn(p, it), swap: isLift(it), sub: isLift(it) ? `${it.sets} × ${it.lo}–${it.hi}${slotName(p, it) !== it.name ? ' · vietoj ' + it.name : ''}` : it.kind === 'warm' ? 'Apšilimas' : `${it.min} min` })) }));
+const gymGroups = () => Object.entries(GYM).map(([p, P]) => ({ id: p, title: P.title, rows: P.items.map(it => ({ id: slotKey(p, it), name: slotName(p, it), on: slotOn(p, it), swap: isLift(it) || isStation(it), sub: isStation(it) ? `Laisva zona${slotName(p, it) !== it.name ? ' · vietoj ' + it.name : ''}` : isLift(it) ? `${it.sets} × ${it.lo}–${it.hi}${slotName(p, it) !== it.name ? ' · vietoj ' + it.name : ''}` : it.note || '' })) }));
 const homeGroups = () => PL.HOME.map(g => ({ id: g.id, title: g.title, rows: [...g.items].sort((a, b) => homeOn(b.name) - homeOn(a.name)).map(i => ({ id: i.name, name: i.name, on: homeOn(i.name), swap: true, sub: homeOn(i.name) ? '' : 'Dabar nenaudojamas' })) }));
 function exHTML() {
   const groups = exPlace === 'home' ? homeGroups() : gymGroups(), gen = S.notes[GENERAL]?.t;
@@ -852,7 +964,8 @@ function exTick(place, id) {
     S.ex.home[id] = !on;
   } else {
     const { p, it } = findSlot(id), on = slotOn(p, it);
-    if (on && isLift(it) && GYM[p].items.filter(x => isLift(x) && slotOn(p, x)).length <= 3) return toast('Salėje turi likti bent 3 pratimai. Geriau spausk „Pakeisti“.', 3800);
+    if (on && isLift(it) && GYM[p].items.filter(x => isLift(x) && slotOn(p, x)).length <= 2) return toast('Turi likti bent 2 treniruoklių pratimai. Geriau spausk „Pakeisti“.', 3800);
+    if (on && isStation(it) && GYM[p].items.filter(x => isStation(x) && slotOn(p, x)).length <= 3) return toast('Zonoje turi likti bent 3 pratimai. Geriau spausk „Pakeisti“.', 3800);
     if (on) S.ex.gymOff[id] = true; else delete S.ex.gymOff[id];
   }
   exChanged();
@@ -860,7 +973,7 @@ function exTick(place, id) {
 function swapSheet(place, id) {
   const from = place === 'home' ? id : slotName(findSlot(id).p, findSlot(id).it);
   const opts = place === 'home' ? PL.HOME.find(x => x.id === PL.GROUP_OF[id]).items.map(i => i.name).filter(n => !homeOn(n)) : slotOptions(findSlot(id).p, findSlot(id).it).filter(n => n !== from);
-  sheet('Pakeisti kitu', `<p class="sub">Vietoj <b>${esc(from)}</b> bus:</p>${opts.map(n => `<button class="pickrow" data-act="exPick" data-place="${place}" data-id="${esc(id)}" data-to="${esc(n)}">${MEDIA[n] ? `<img src="${esc(asset(MEDIA[n].images[0]))}" alt="" loading="lazy">` : ''}<b>${esc(n)}</b><small>${esc((place === 'home' && PL.ITEM[n].cue) || info(n).cue || '')}</small></button>`).join('') || '<p class="sub" style="margin-top:12px">Visi šios grupės pratimai jau naudojami. Parašyk komentarą, kokio pratimo norėtum.</p>'}
+  sheet('Pakeisti kitu', `<p class="sub">Vietoj <b>${esc(from)}</b> bus:</p>${opts.map(n => `<button class="pickrow" data-act="exPick" data-place="${place}" data-id="${esc(id)}" data-to="${esc(n)}">${MEDIA[n] ? `<img src="${esc(asset(MEDIA[n].images[0]))}" data-src="${esc(MEDIA[n].images[0])}" data-next="${esc(MEDIA[n].images[1] || '')}" alt="" loading="lazy">` : ''}<b>${esc(n)}</b><small>${esc((place === 'home' && PL.ITEM[n].cue) || info(n).cue || '')}</small></button>`).join('') || '<p class="sub" style="margin-top:12px">Visi šios grupės pratimai jau naudojami. Parašyk komentarą, kokio pratimo norėtum.</p>'}
   <button class="btn soft" style="margin-top:14px" data-act="note" data-name="${esc(from)}">Noriu kito, parašysiu komentarą</button><button class="btn ghost" data-act="closeSheet">Atšaukti</button>`);
 }
 function exPick(place, id, to) {
@@ -1003,6 +1116,12 @@ document.addEventListener('click', e => {
     case 'gymView': S.view = 'gym'; S.viewGymDate = k; gymOpen = null; save(); render(); break;
     case 'gymBack': S.view = null; S.viewGymDate = null; S.rest = null; save(); setTab('today'); break;
     case 'gymLater': { const d = day(k); d.gymLater = !d.gymLater; save(); render(); break; }
+    case 'noJump': { const d = day(k); d.noJump = !d.noJump; save(); keepScroll(); break; }
+    case 'balMore': balOpen = !balOpen; keepScroll(); break;
+    case 'zoneSwap': swapSheet('gym', b.dataset.id); break;
+    case 'zoneStart': startZone(b.dataset.mode); break;
+    case 'zoneRounds': S.zoneRounds = +b.dataset.n; save(); renderGymKeep(); break;
+    case 'zoneUndo': { const { rec } = gymRec(); delete rec.ex.zone; save(); renderGymKeep(); break; }
     case 'exPlace': exPlace = b.dataset.place; exOpen = null; render(); window.scrollTo(0, 0); break;
     case 'exGroup': exOpen = exOpen === b.dataset.id ? null : b.dataset.id; keepScroll(); break;
     case 'exTick': exTick(b.dataset.place, b.dataset.id); break;
@@ -1025,8 +1144,8 @@ document.addEventListener('click', e => {
     case 'restAdd': if (S.rest) { S.rest.until = Math.max(S.rest.until, Date.now()) + 30000; S.rest.beeped = false; renderRest(); } break;
     case 'restStop': S.rest = null; renderRest(); break;
     case 'gymFinish': gymFinish(); break;
-    case 'gymSave': { const { rec } = gymRec(); rec.status = 'done'; rec.finished = Date.now(); rec.cardioMin = rec.ex?.cardio?.done ? rec.ex.cardio.min : 0; S.rest = null; S.view = null; save(); closeSheet(); beep('done'); setTab('today'); sheet('Salė atlikta! 💪', `<p class="sub">${esc(GYM[rec.plan].title)} išsaugota. Kitą kartą – ${rec.plan === 'A' ? 'Gym B' : 'Gym A'}. Įrašyti svoriai padės programai pasakyti, kada pridėti.</p><button class="btn" data-act="closeSheet" style="margin-top:16px">Gerai</button>`); break; }
-    case 'gymDiscard': if (confirm('Ištrinti šios dienos salės įrašą?')) { const { k: gk } = gymRec(); delete day(gk).gym; S.view = null; S.viewGymDate = null; S.rest = null; save(); closeSheet(); setTab('today'); } break;
+    case 'gymSave': { const { rec } = gymRec(); rec.status = 'done'; rec.finished = Date.now(); rec.cardioMin = gymCardio(rec); if (S.active?.gym) S.active = null; S.rest = null; S.view = null; save(); closeSheet(); beep('done'); setTab('today'); sheet('Salė atlikta! 💪', `<p class="sub">${esc(GYM[rec.plan].title)} išsaugota. Kitą kartą – ${rec.plan === 'A' ? 'Gym B' : 'Gym A'}. Įrašyti svoriai padės programai pasakyti, kada pridėti.</p><button class="btn" data-act="closeSheet" style="margin-top:16px">Gerai</button>`); break; }
+    case 'gymDiscard': if (confirm('Ištrinti šios dienos salės įrašą?')) { const { k: gk } = gymRec(); if (S.active?.gym) S.active = null; delete day(gk).gym; S.view = null; S.viewGymDate = null; S.rest = null; save(); closeSheet(); setTab('today'); } break;
     case 'cardioToggle': {
       const d = day(k); d.cardio ||= [];
       const i = d.cardio.findIndex(c => c.src === b.dataset.src);
@@ -1043,7 +1162,9 @@ document.addEventListener('click', e => {
   }
 });
 document.addEventListener('input', e => {
-  const t = e.target; if (!t.dataset?.f) return;
+  const t = e.target;
+  if (t.dataset?.zkg) { (S.zoneKg ||= {})[t.dataset.zkg] = t.value.trim(); save(); return; }
+  if (!t.dataset?.f) return;
   const { rec } = gymRec(); if (!rec) return;
   const it = gymItems(rec).find(x => x.id === t.dataset.id); const ex = exRec(rec, it);
   const s = (ex.sets[+t.dataset.i] ||= {}); s[t.dataset.f] = t.value.trim(); ex.name = it.name; save();
@@ -1077,12 +1198,12 @@ function boot() {
   if (S.active?.running) { S.active.running = false; if (!S.active.pausedAt) S.active.pausedAt = Date.now(); }
   if (S.view === 'gym' && !peek(today()).gym) { S.view = null; S.viewGymDate = null; }
   // A gym visit left open on an earlier day is closed with what was ticked.
-  for (const [x, d] of Object.entries(S.days)) if (x < today() && d.gym?.status === 'active' && Object.values(d.gym.ex || {}).some(e => (e.sets || []).some(s => s.ok))) { d.gym.status = 'done'; d.gym.cardioMin = d.gym.ex.cardio?.done ? d.gym.ex.cardio.min || 0 : 0; }
+  for (const [x, d] of Object.entries(S.days)) if (x < today() && d.gym?.status === 'active' && Object.values(d.gym.ex || {}).some(e => (e.sets || []).some(s => s.ok))) { d.gym.status = 'done'; d.gym.cardioMin = gymCardio(d.gym); }
   save(); render(); if (gh.dirty) ghPush();
   if (n) toast(`Perkelta istorija iš senos versijos (${n} įrašai).`, 3500);
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).then(reg => {
-      const imgs = Object.values(MEDIA).flatMap(x => x.images || []).filter(u => /^\.\//.test(u)).map(asset);
+      const imgs = [...Object.values(MEDIA).flatMap(x => x.images || []), ...[...PL.YOGA.phases, ...Object.values(PL.YOGA.glue).map(segs => ({ segs }))].flatMap(p => p.segs.map(g => poseSrc(g.pose)))].filter(u => /^\.\//.test(u)).map(asset);
       const send = () => (reg.active || navigator.serviceWorker.controller)?.postMessage({ type: 'cache', urls: [...new Set(imgs)] });
       navigator.serviceWorker.addEventListener('controllerchange', send);
       if (reg.active) send(); else navigator.serviceWorker.ready.then(send);
