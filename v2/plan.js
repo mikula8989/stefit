@@ -70,7 +70,7 @@ const GOAL = {
   coreF: { t: 9, p: 2.5, label: 'Pilvo priekis', of: 'pilvo priekiui' }, coreS: { t: 10, p: 2.5, label: 'Šonai', of: 'šonams' }, coreB: { t: 7, p: 2.5, label: 'Nugaros apačia', of: 'nugaros apačiai' }, hipS: { t: 9, p: 2.5, label: 'Klubų šonai', of: 'klubų šonams' }, hipF: { t: 6, p: 2.5, label: 'Klubų priekis', of: 'klubų priekiui' },
   mobility: { t: 35, p: 1, label: 'Joga ir mobilumas', of: 'mobilumui' }
 };
-// What matters more or less to her: -1 less, 0 normal, 1 more. Changes the weekly goals and the mix of days.
+// What matters more or less to her: -2 min, -1 less, 0 normal, 1 more, 2 max. Changes the weekly goals and the mix of days.
 const PRIO = [
   { id: 'sweat', label: 'Prakaitas ir pulsas', groups: ['pulse'] },
   { id: 'legs', label: 'Kojos ir sėdmenys', groups: ['glutes', 'quads', 'hams'] },
@@ -79,10 +79,10 @@ const PRIO = [
   { id: 'yoga', label: 'Joga ir lankstumas', groups: ['mobility'] }
 ];
 // The same answer everywhere means no priority at all.
-const levels = prio => { const v = PRIO.map(x => Math.sign(prio?.[x.id] || 0)), same = v.every(x => x === v[0]); return Object.fromEntries(PRIO.map((x, i) => [x.id, same ? 0 : v[i]])); };
+const levels = prio => { const v = PRIO.map(x => Math.max(-2, Math.min(2, Math.round(prio?.[x.id] || 0)))), same = v.every(x => x === v[0]); return Object.fromEntries(PRIO.map((x, i) => [x.id, same ? 0 : v[i]])); };
 function goals(prio) {
   const lv = levels(prio), out = {};
-  for (const x of PRIO) for (const g of x.groups) { const k = { '-1': .6, 0: 1, 1: 1.5 }[lv[x.id]]; out[g] = { ...GOAL[g], t: Math.round(GOAL[g].t * k), p: GOAL[g].p * k }; }
+  for (const x of PRIO) for (const g of x.groups) { const k = { '-2': .3, '-1': .6, 0: 1, 1: 1.5, 2: 2 }[lv[x.id]]; out[g] = { ...GOAL[g], t: Math.round(GOAL[g].t * k), p: GOAL[g].p * k }; }
   return Object.fromEntries(Object.keys(GOAL).map(g => [g, out[g]]));
 }
 const LEGS = ['quads', 'glutes', 'hams'];
@@ -180,7 +180,7 @@ function makeYoga({ seed, last, active, target, peaks, calm }) {
     if (!best || score < best.score) best = { score, parts, segs };
   }
   const mains = best.parts.filter(p => p.kind === 'peak');
-  return { ids: best.parts.map(p => p.id), title: mains.length > 1 ? 'visas kūnas' : mains[0].title, flow: best.parts.map(p => p.lt), segs: best.segs };
+  return { ids: best.parts.map(p => p.id), title: mains.length === 1 ? mains[0].title : mains.length ? 'visas kūnas' : 'trumpa seka', flow: best.parts.map(p => p.lt), segs: best.segs };
 }
 
 /* ---------- the planner ---------- */
@@ -221,7 +221,7 @@ function build(o) {
   const short = Object.keys(goal).filter(g => g !== 'mobility' && def[g] >= 1).sort((a, b) => goal[b].p * def[b] / goal[b].t - goal[a].p * def[a] / goal[a].t);
   const coreAll = CORE.flatMap(g => on[g]);
   // Also when a goal is already met: a bit more of what she wants more, less of what she wants less.
-  const like = n => { let w = 0, all = 0; for (const [t, v] of Object.entries(TAGS[n])) { const l = lv[PRIO.find(x => x.groups.includes(t)).id]; all += v; w += v * (l > 0 ? .35 : l < 0 ? -.5 : 0); } return w / all; };
+  const like = n => { let w = 0, all = 0; for (const [t, v] of Object.entries(TAGS[n])) { const l = lv[PRIO.find(x => x.groups.includes(t)).id]; all += v; w += v * { '-2': -.97, '-1': -.5, 0: 0, 1: .35, 2: .8 }[l]; } return w / all; };
   const gain = (i, rounds) => {
     let g = .02; for (const [t, v] of Object.entries(TAGS[i.name])) g += goal[t].p * Math.min(v * rounds, def[t]) / goal[t].t;
     g *= 1 + like(i.name);
@@ -236,15 +236,21 @@ function build(o) {
   // Complexes: the heart rate goes up, the whole body works. Never the day after the gym or another hard day.
   if (!resting && !st.rest.back && !st.rest.chest && !st.rest.shoulders && st.hits < Math.max(1, 4 - Math.min(3, st.gyms) + lv.sweat)) {
     const jumps = st.jumpOk && !o.noJump, pulse = on.pulse.filter(i => jumps || !i.jump);
-    const a = best(on.complex, 2), b = best(on.complex.filter(i => mainTag(i.name) !== mainTag(a?.name)), 2) || best(on.complex, 2);
-    const c = best([...on.complex, ...on.legs, ...on.push, ...on.pull], 2);
-    const p = oldest(pulse.some(i => i.jump) ? pulse.filter(i => i.jump) : pulse, 1)[0];
-    const p2 = lv.sweat > 0 ? oldest(pulse.filter(i => !i.jump), 1)[0] : null;
-    const c1 = best(coreAll, 2), c2 = best(coreAll.filter(i => GROUP_OF[i.name] !== GROUP_OF[c1?.name]), 2);
+    const a = best(on.complex, 2), upper = ['back', 'chest', 'shoulders'], light = lv.upper < -1 ? [...on.complex, ...on.legs].filter(i => !upper.some(t => TAGS[i.name][t])) : on.complex;
+    const b = best(light.filter(i => mainTag(i.name) !== mainTag(a?.name)), 2) || best(on.complex, 2);
+    const strong = [...(lv.legs > 1 ? on.legs : []), ...(lv.upper > 1 ? [...on.push, ...on.pull] : [])], lift = [...on.complex, ...on.legs, ...on.push, ...on.pull];
+    const c = best(strong.length ? strong : lift, 2);
+    const easyP = pulse.filter(i => !i.jump), p = lv.sweat < -1 ? null : oldest(pulse.some(i => i.jump) ? pulse.filter(i => i.jump) : pulse, 1)[0];
+    const p2 = lv.sweat > 0 ? oldest(easyP, 1)[0] : null;
+    // Two stations belong to the core. At the extremes they go to what she wants most.
+    const c1 = lv.core > -2 && (lv.sweat < 2 || lv.core > 1) ? best(coreAll, 2) : lv.sweat > 1 ? oldest(easyP, 1)[0] : best(lift, 2);
+    const c2 = strong.length && lv.core < 2 ? best(strong, 2) : best(coreAll.filter(i => GROUP_OF[i.name] !== GROUP_OF[c1?.name]), 2);
+    const c3 = lv.core > 1 ? best(coreAll, 2) : null, stretchOnly = lv.yoga < -1;
     const block = items => ({ rounds: 2, rest: 20, roundRest: 20, items: items.filter(Boolean).map(i => ({ ...i, sec: Math.min(i.sec, 40) })) });
-    const T = { type: 'HIT', title: 'Kompleksai visam kūnui', tag: 'Pulsas · jėga · joga', why: `Per 7 dienas labiausiai trūksta darbo ${list((short.length ? short : ['pulse']).slice(0, 2).map(g => goal[g].of))}. Du blokai po 2 ratus, pabaigoje joga.`, jumps: !!p?.jump,
-      warm: oldest(on.mobility, 2), blocks: [block([p, a, c1]), block([p2, b, c, c2])] };
-    T.yoga = makeYoga({ seed: o.date, last: st.yoga, active: o.active, target: lv.yoga > 0 ? 400 : lv.yoga < 0 ? 200 : 290, peaks: 1, calm: true });
+    const T = { type: 'HIT', title: 'Kompleksai visam kūnui', tag: stretchOnly ? 'Pulsas · jėga' : 'Pulsas · jėga · joga', why: `Per 7 dienas labiausiai trūksta darbo ${list((short.length ? short : ['pulse']).slice(0, 2).map(g => goal[g].of))}. Du blokai po 2 ratus, pabaigoje ${stretchOnly ? 'trumpas tempimas' : 'joga'}.`, jumps: !!p?.jump,
+      warm: oldest(on.mobility, 2), blocks: [block([p || c3, a, c1]), block([p2, b, c, c2, p && !p2 ? c3 : null])] };
+    if (stretchOnly) T.cool = [...oldest([...sub('ham'), ...sub('hip')], 1), ...oldest([...sub('upper'), ...sub('flow')], 1)];
+    else T.yoga = makeYoga({ seed: o.date, last: st.yoga, active: o.active, target: lv.yoga > 1 && !p2 && !c3 ? 480 : lv.yoga > 0 ? 400 : lv.yoga < 0 ? 200 : 290, peaks: lv.yoga < 0 ? 0 : 1, calm: true });
     return out(T);
   }
 
@@ -252,10 +258,10 @@ function build(o) {
   const wasYoga = y.some(t => ['YOGA', 'FLEX', 'REC'].includes(t));
   const lean = lv.core - lv.yoga, moreCore = need(CORE) > need(['mobility']) || (need(CORE) === need(['mobility']) && ago('CORE') >= Math.min(ago('YOGA'), ago('FLEX')));
   // Yoga first: a core day only when the last one is long ago. Core first: every time, except two days in a row.
-  if (!y.includes('CORE') && (lean > 0 || (lean < 0 ? ago('CORE') >= 6 : wasYoga || moreCore))) {
+  if (!y.includes('CORE') && (lean > 0 || (lean < 0 ? ago('CORE') >= 4 - 2 * lean : wasYoga || moreCore))) {
     // one exercise from every part of the core, the weakest part first
     const items = CORE.map(g => ({ g, n: def[g] / goal[g].t })).sort((a, b) => b.n - a.n).map(x => best(on[x.g], 3)).filter(Boolean);
-    const T = { type: 'CORE', title: 'Core ir klubai', tag: 'Priekis · šonai · nugara · klubai', why: `${restTxt ? restTxt + ', todėl šiandien' : 'Šiandien'} core iš visų pusių: pilvas, šonai, nugaros apačia ir klubai.`, warm: oldest(on.mobility, 1), circuit: { rounds: 3, rest: 15, roundRest: 20, items }, cool: [...oldest([...sub('ham'), ...sub('hip')], 1), ...oldest([...sub('upper'), ...sub('flow')], 1)] };
+    const T = { type: 'CORE', title: 'Core ir klubai', tag: 'Priekis · šonai · nugara · klubai', why: `${restTxt ? restTxt + ', todėl šiandien' : 'Šiandien'} core iš visų pusių: pilvas, šonai, nugaros apačia ir klubai.`, warm: oldest(on.mobility, 1), circuit: { rounds: lv.core > 1 ? 4 : lv.core < -1 ? 2 : 3, rest: 15, roundRest: 20, items }, cool: lv.core > 1 ? [] : [...oldest([...sub('ham'), ...sub('hip')], 1), ...oldest([...sub('upper'), ...sub('flow')], 1)] };
     return out(fill(T, 'cool', MIN));
   }
   return yogaDay(`${restTxt ? restTxt + ', todėl šiandien' : 'Šiandien'} lėta joga visam kūnui.`);

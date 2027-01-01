@@ -3,7 +3,7 @@
    Data lives under "stefit2"; v1 history ("stefit.app.v1") is copied once, never modified. */
 (() => {
 'use strict';
-const VERSION = '4.1.0';
+const VERSION = '4.2.0';
 const PL = window.StefitPlan, timeline = PL.timeline;
 const KEY = 'stefit2', V1KEY = 'stefit.app.v1';
 // The app runs at /stefit/ (main address) and still at /stefit/v2/; shared files live at the repo root.
@@ -605,12 +605,12 @@ function projectWeek(k) {
   return { days, sum, yogaMin: Math.round(yogaSec / 60) };
 }
 const DAY_KIND = { GYM: 'Salė', HIT: 'Pulsas', CORE: 'Core', YOGA: 'Joga', PRE: 'Joga' };
-const prioText = () => { const lv = PL.levels(S.prio), on = PL.PRIO.filter(x => lv[x.id]); return on.length ? on.map(x => `${x.label} ${lv[x.id] > 0 ? '↑' : '↓'}`).join(' · ') : 'Visos sritys po lygiai'; };
+const prioText = () => { const lv = PL.levels(S.prio), on = PL.PRIO.filter(x => lv[x.id]); return on.length ? on.map(x => `${x.label} ${{ '-2': 'min', '-1': '↓', 1: '↑', 2: 'max' }[lv[x.id]]}`).join(' · ') : 'Visos sritys po lygiai'; };
 function prioSheet() {
   const w = projectWeek(today()), lv = S.prio || {};
   const rows = PL.PRIO.map(x => {
     const n = Math.round(x.groups.reduce((a, g) => a + (w.sum[g] || 0), 0)), what = x.id === 'yoga' ? `~${w.yogaMin} min` : x.id === 'sweat' ? `~${n} min` : `~${n} ser.`;
-    return `<div class="prio"><div class="prio-h"><b>${x.label}</b><small>${what} per sav.</small></div><div class="seg" role="group" aria-label="${x.label}">${[[-1, 'Mažiau'], [0, 'Normaliai'], [1, 'Daugiau']].map(([v, t]) => `<button type="button" class="${(lv[x.id] || 0) === v ? 'on' : ''}" aria-pressed="${(lv[x.id] || 0) === v}" data-act="prioSet" data-id="${x.id}" data-v="${v}">${t}</button>`).join('')}</div></div>`;
+    return `<div class="prio"><div class="prio-h"><b>${x.label}</b><small>${what} per sav.</small></div><div class="seg" role="group" aria-label="${x.label}">${[[-2, 'Min'], [-1, 'Mažiau'], [0, 'Vid.'], [1, 'Daugiau'], [2, 'Max']].map(([v, t]) => `<button type="button" class="${(lv[x.id] || 0) === v ? 'on' : ''}" aria-pressed="${(lv[x.id] || 0) === v}" data-act="prioSet" data-id="${x.id}" data-v="${v}">${t}</button>`).join('')}</div></div>`;
   }).join('');
   const y = $('#sheet').hidden ? 0 : $('#sheetBody').scrollTop, names = ['Pr', 'An', 'Tr', 'Kt', 'Pn', 'Št', 'Sk'];
   sheet('Prioritetai', `<p class="sub">Kas tau dabar svarbiausia? Savaitė persidėlioja iškart.</p>${rows}<h3 class="prio-t">Artimiausios 7 dienos</h3><div class="week7">${w.days.map(d => `<div class="w7 ${d.type}"><small>${names[wd(d.date)]}</small><b>${DAY_KIND[d.type]}</b></div>`).join('')}</div><p class="small">Salė rodoma tomis dienomis, kuriomis buvai praėjusią savaitę. Nuėjus kitą dieną planas prisitaiko pats.</p><button class="btn grad" data-act="closeSheet">Gerai</button>${prioText() === 'Visos sritys po lygiai' ? '' : '<button class="btn ghost" data-act="prioReset">Viskas po lygiai</button>'}`);
