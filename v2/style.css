@@ -367,3 +367,7 @@ body.gymmode #app{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .gymcard.slim .tag{position:absolute;right:16px;top:16px;margin:0}
 .gymcard.slim h2{padding-right:60px}.gymcard.slim .sub{font-size:14px}.gymcard.slim .small{margin:2px 0 0}
 .gymcard.slim .btnrow{margin-top:12px}.gymcard.slim .btn{min-height:50px}
+/* the gym switch stays on the card: it changes the morning session at once */
+.hero.slim>.later{margin-top:8px;min-height:46px;padding:0 12px;border-radius:14px;background:rgba(255,255,255,.16)}
+.hero.slim>.more{min-height:40px}
+@media (max-height:600px){.top{margin:0 2px 12px}.top h1{font-size:27px}.hero.slim,.gymcard.slim{padding-top:12px;margin-bottom:8px}.hero.slim .btn,.gymcard.slim .btn{min-height:46px;margin-top:8px}.gymcard.slim .btnrow{margin-top:4px}.gymcard.slim .tag{top:12px}}

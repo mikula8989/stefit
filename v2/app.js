@@ -3,7 +3,7 @@
    Data lives under "stefit2"; v1 history ("stefit.app.v1") is copied once, never modified. */
 (() => {
 'use strict';
-const VERSION = '4.2.1';
+const VERSION = '4.2.2';
 const PL = window.StefitPlan, timeline = PL.timeline;
 const KEY = 'stefit2', V1KEY = 'stefit.app.v1';
 // The app runs at /stefit/ (main address) and still at /stefit/v2/; shared files live at the repo root.
@@ -572,10 +572,10 @@ function homeHTML(k) {
   // Short on purpose: both start buttons have to fit on the first screen. The rest opens on tap.
   return `<div class="hero slim"><p class="eyebrow">Namie</p><h2>${esc(T.title)}</h2><p class="sub">${esc(info)}</p>
     <button class="btn white" data-act="start">▶ Namie</button>
-    <button class="more" data-act="homeMore" aria-expanded="${homeOpen}">Pratimai ir pasirinkimai<i aria-hidden="true">${homeOpen ? '▴' : '▾'}</i></button>
+    ${peek(k).gym ? '' : `<button class="later" role="switch" aria-checked="${later}" data-act="gymLater"><span>Šiandien dar eisiu į salę</span><i class="toggle" aria-hidden="true"></i></button>`}
+    <button class="more" data-act="homeMore" aria-expanded="${homeOpen}">Kas bus šiandien<i aria-hidden="true">${homeOpen ? '▴' : '▾'}</i></button>
     <div class="more-in"${homeOpen ? '' : ' hidden'}><p class="sub">${esc(T.why)}</p>
     <div class="preview">${(T.type === 'YOGA' ? T.yoga.flow : [...new Set([...stationsOf(T).map(b => b.name), ...names])]).map(n => `<span class="chip">${esc(n)}</span>`).join('')}</div>
-    ${peek(k).gym ? '' : `<button class="later" role="switch" aria-checked="${later}" data-act="gymLater"><span>Šiandien dar eisiu į salę</span><i class="toggle" aria-hidden="true"></i></button>`}
     ${T.jumps || noJump ? `<button class="later" role="switch" aria-checked="${noJump}" data-act="noJump"><span>Šiandien be šuolių</span><i class="toggle" aria-hidden="true"></i></button>` : ''}</div></div>`;
 }
 function gymCardHTML(k) {
